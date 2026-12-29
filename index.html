@@ -321,9 +321,10 @@
   }
   .quiz-overlay.open { display: block; }
   .quiz-inner { max-width: 1000px; margin: 0 auto; padding: 16px 16px 28px 16px; }
-  /* Right-hand rail reserved beside the question for 確定答案／下一題,
-     so the button is always under the right fingers on the iPad */
-  .quiz-main { margin-right: 120px; }
+  /* Narrow right-hand rail beside the question for 確定答案／下一題:
+     the button is only a third of its old width, so the options
+     stretch further right and stay easy to tap */
+  .quiz-main { margin-right: 32px; }
   .quiz-head { display: table; width: 100%; }
   .quiz-head-title { display: table-cell; vertical-align: middle; font-size: 28px; font-weight: 700; color: #f5b942; }
   .quiz-head-close { display: table-cell; vertical-align: middle; width: 130px; text-align: right; }
@@ -355,12 +356,12 @@
   /* Fixed at the right edge, mid-height: stays beside the question and
      under the right thumb even after scrolling to read the explanation */
   .quiz-toolbar {
-    position: fixed; right: 10px; top: 36vh; width: 102px; z-index: 61;
+    position: fixed; right: 6px; top: 36vh; width: 23px; z-index: 61;
     text-align: center;
   }
   .quiz-toolbar .small-btn {
-    width: 100%; margin: 0; min-width: 0; white-space: nowrap;
-    padding: 12px 4px; font-size: 17px; line-height: 1.35; border-radius: 12px;
+    width: 100%; margin: 0; min-width: 0; white-space: normal;
+    padding: 7px 0; font-size: 15px; line-height: 1.3; border-radius: 8px;
   }
   .quiz-toolbar .quiz-next { background: #222222; color: #f5b942; border: 2px solid #f5b942; }
   /* Wide screens: keep the fixed button aligned with the centered column */
@@ -593,10 +594,10 @@
     .frame-actions .small-btn { font-size: 15px; padding: 10px 8px; }
     .frame-status { font-size: 13px; margin-top: 8px; }
     .law-open-btn { font-size: 17px; padding: 10px 6px; margin-top: 10px; }
-    /* Portrait iPad: small right-hand rail, options get the room */
-    .quiz-main { margin-right: 124px; }
-    .quiz-toolbar { width: 106px; }
-    .quiz-toolbar .small-btn { padding: 13px 4px; font-size: 18px; }
+    /* Portrait iPad: button a third of its old width, options wider */
+    .quiz-main { margin-right: 33px; }
+    .quiz-toolbar { width: 24px; }
+    .quiz-toolbar .small-btn { padding: 7px 0; font-size: 15px; }
   }
 
   /* Phone: 1 column stack, time zone still at least 1/3 tall */
@@ -645,13 +646,13 @@
     .quiz-opt { font-size: 20px; padding: 14px 15px; }
     /* Phone: question full width, next button fixed bottom-right for the thumb */
     .quiz-main { margin-right: 0; }
-    .quiz-inner { padding-bottom: 104px; }
+    .quiz-inner { padding-bottom: 128px; }
     .quiz-toolbar {
-      top: auto; right: 12px; width: 136px;
+      top: auto; right: 12px; width: 30px;
       bottom: 14px;
       bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     }
-    .quiz-toolbar .small-btn { padding: 14px 4px; font-size: 20px; }
+    .quiz-toolbar .small-btn { padding: 7px 0; font-size: 15px; }
     .city-btn { width: calc(33.333% - 8px); font-size: 19px; }
     .law-sticky-row, .law-sticky-search, .law-sticky-btns { display: block; width: auto; }
     .law-sticky-btns { text-align: center; white-space: normal; margin-top: 8px; }
@@ -859,9 +860,9 @@
       <div id="quizExplain"></div>
     </div>
     <div class="quiz-toolbar">
-      <button type="button" class="small-btn quiz-next" id="quizConfirmBtn" style="display:none;">確定答案✓</button>
-      <button type="button" class="small-btn quiz-next" id="quizNextBtn" style="display:none;">下一題▶</button>
-      <button type="button" class="small-btn quiz-next" id="quizRestartBtn" style="display:none;">再做一次</button>
+      <button type="button" class="small-btn quiz-next" id="quizConfirmBtn" style="display:none;">確<br>定<br>答<br>案<br>✓</button>
+      <button type="button" class="small-btn quiz-next" id="quizNextBtn" style="display:none;">下<br>一<br>題<br>▶</button>
+      <button type="button" class="small-btn quiz-next" id="quizRestartBtn" style="display:none;">再<br>做<br>一<br>次</button>
     </div>
   </div>
 </div>
@@ -2157,7 +2158,7 @@
     ex.className = "show";
     document.getElementById("quizConfirmBtn").style.display = "none";
     var nextBtn = document.getElementById("quizNextBtn");
-    nextBtn.innerHTML = (quizPos + 1 >= quizOrder.length) ? "看成績 ▶" : "下一題 ▶";
+    nextBtn.innerHTML = (quizPos + 1 >= quizOrder.length) ? "看<br>成<br>績<br>▶" : "下<br>一<br>題<br>▶";
     nextBtn.style.display = "inline-block";
   }
   function quizFinish() {
