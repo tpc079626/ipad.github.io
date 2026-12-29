@@ -184,7 +184,9 @@
     overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.65);
   }
   .yt-mini.open { display: block; }
-  .yt-mini.big { width: 240px; }
+  /* Choosing music / tapping play: big enough for fingers on the old iPad.
+     Once it is playing it shrinks back to the small corner window. */
+  .yt-mini.big { width: 300px; }
   .yt-mini-head { display: table; width: 100%; table-layout: fixed; background: #222222; }
   .yt-mini-title {
     display: table-cell; vertical-align: middle; white-space: nowrap;
@@ -209,6 +211,24 @@
     color: #d4d4d4; font-size: 13px; line-height: 1.4; padding: 12px 6px 0 6px;
   }
   .yt-mini-tools { padding: 6px; }
+  /* One-tap music: no leaving this page, no copying links.
+     Pick one, it plays in the corner, quiz stays open underneath. */
+  .yt-presets-label { font-size: 14px; font-weight: 700; color: #ffd7d7; margin: 2px 0 6px 2px; }
+  .yt-presets:after { content: ""; display: table; clear: both; }
+  .yt-preset-btn {
+    float: left; width: calc(50% - 3px); margin: 0 0 6px 0;
+    display: block; text-align: center; cursor: pointer;
+    background: #2b2b2b; color: #ffffff; border: 2px solid #ff6b6b;
+    font-size: 17px; font-weight: 700; font-family: inherit;
+    padding: 13px 2px; border-radius: 10px; line-height: 1.3; white-space: nowrap;
+  }
+  .yt-preset-btn:nth-child(odd) { margin-right: 6px; }
+  .yt-preset-btn:active { background: #404040; }
+  /* One short line, only while waiting for the first tap on ▶ */
+  #ytHint {
+    display: none; font-size: 14px; font-weight: 700; color: #ffd7d7;
+    line-height: 1.5; padding: 7px 10px; background: #222222;
+  }
   #ytLinkInput {
     width: 100%; background: #000000; color: #ffffff;
     border: 2px solid #4d4d4d; border-radius: 8px;
@@ -384,8 +404,11 @@
   .quiz-main { margin-right: 32px; }
   .quiz-head { display: table; width: 100%; }
   .quiz-head-title { display: table-cell; vertical-align: middle; font-size: 28px; font-weight: 700; color: #f5b942; }
-  .quiz-head-close { display: table-cell; vertical-align: middle; width: 130px; text-align: right; }
-  .quiz-head-close .small-btn { padding: 12px 16px; font-size: 18px; }
+  .quiz-head-close { display: table-cell; vertical-align: middle; width: 300px; text-align: right; white-space: nowrap; }
+  .quiz-head-close .small-btn { padding: 12px 16px; font-size: 18px; margin-left: 8px; }
+  /* Open YouTube music without closing the quiz: the player floats
+     over the questions (z-index 80) and keeps playing while answering */
+  .quiz-head-close .quiz-yt-btn { background: #222222; color: #ffd7d7; border: 2px solid #ff6b6b; }
   #quizProgress { font-size: 18px; color: #c9c9c9; margin-top: 8px; line-height: 1.5; }
   #quizProgress b { color: #d4d4d4; }
   #quizQuestion { font-size: 27px; font-weight: 700; line-height: 1.5; margin-top: 14px; }
@@ -616,7 +639,7 @@
     .fc-nav .small-btn { padding: 8px 10px; font-size: 15px; min-width: 96px; }
     .law-open-btn { padding: 10px 6px; font-size: 19px; margin-top: 8px; }
     .yt-mini { width: 124px; }
-    .yt-mini.big { width: 220px; }
+    .yt-mini.big { width: 280px; }
     .note { font-size: 13.5px; margin-top: 6px; }
     #searchInput { font-size: 19px; padding: 8px 11px; }
     .search-btn { font-size: 19px; padding: 8px 0; }
@@ -701,6 +724,9 @@
     #radioStatus { font-size: 19px; }
     .quiz-open-btn { font-size: 27px; padding: 18px 6px; }
     .quiz-card-text { font-size: 18px; }
+    .quiz-head-title { font-size: 21px; }
+    .quiz-head-close { width: 218px; }
+    .quiz-head-close .small-btn { padding: 10px 10px; font-size: 15px; margin-left: 5px; }
     #quizQuestion { font-size: 24px; }
     .quiz-opt { font-size: 20px; padding: 14px 15px; }
     /* Phone: question full width, next button fixed bottom-right for the thumb */
@@ -712,6 +738,11 @@
       bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     }
     .quiz-toolbar .small-btn { padding: 7px 0; font-size: 15px; }
+    /* Music window sits bottom-right too: lift 下一題 clear of it */
+    body.yt-open .quiz-toolbar {
+      bottom: 196px;
+      bottom: calc(196px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
     .city-btn { width: calc(33.333% - 8px); font-size: 19px; }
     .law-sticky-row, .law-sticky-search, .law-sticky-btns { display: block; width: auto; }
     .law-sticky-btns { text-align: center; white-space: normal; margin-top: 8px; }
@@ -909,7 +940,7 @@
   <div class="quiz-inner">
     <div class="quiz-head">
       <div class="quiz-head-title">考題測試 · 歷屆考題</div>
-      <div class="quiz-head-close"><button type="button" class="small-btn" id="quizCloseBtn">關閉 ✕</button></div>
+      <div class="quiz-head-close"><button type="button" class="small-btn quiz-yt-btn" id="quizYtBtn">▶ YouTube 音樂</button><button type="button" class="small-btn" id="quizCloseBtn">關閉 ✕</button></div>
     </div>
     <div id="quizProgress"></div>
     <div class="quiz-main">
@@ -926,17 +957,24 @@
   </div>
 </div>
 
-<!-- YouTube 小視窗（播放器嵌在這一頁右下角，縮小、做題、看法規時聲音繼續，像廣播） -->
+<!-- YouTube 小視窗（播放器嵌在這一頁右下角，浮在考題上面；
+     點音樂就播、播了自動縮小，做題時聲音繼續，不用關掉它） -->
 <div class="yt-mini" id="ytMini">
   <div class="yt-mini-head">
-    <div class="yt-mini-title">▶ YouTube</div>
+    <div class="yt-mini-title">▶ YouTube 音樂</div>
     <div class="yt-mini-head-btns"><button type="button" class="small-btn" id="ytSizeBtn">放大</button><button type="button" class="small-btn" id="ytCloseBtn">✕</button></div>
   </div>
   <div class="yt-mini-video empty" id="ytVideoWrap">
-    <div id="ytPlaceholder">貼連結按播放</div>
+    <div id="ytPlaceholder">點下面音樂就播</div>
     <iframe id="ytFrame" title="YouTube 播放器" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
   </div>
+  <div id="ytHint">點影片中央的 ▶ 開始播。播了它會自己縮小，音樂繼續，你做你的題目，不用關它。</div>
   <div class="yt-mini-tools" id="ytTools">
+    <div class="yt-presets-label">點一個就播，不用離開這一頁：</div>
+    <div class="yt-presets">
+      <button type="button" class="yt-preset-btn" data-yt="KjZcNcPaQm8">🎵 華語老歌</button><button type="button" class="yt-preset-btn" data-yt="eYm9f_sJibc">🎵 台語・江蕙</button><button type="button" class="yt-preset-btn" data-yt="8-_tNMv6Rhw">🎹 鋼琴輕音樂</button><button type="button" class="yt-preset-btn" data-yt="jfKfPfyJRdk">📚 讀書 Lo-Fi</button>
+    </div>
+    <div class="yt-presets-label">或貼自己想聽的影片連結：</div>
     <input type="text" id="ytLinkInput" placeholder="貼上影片連結" autocomplete="off">
     <div class="yt-mini-row">
       <button type="button" class="yt-mini-play" id="ytPlayBtn">▶ 播放</button>
@@ -2112,14 +2150,15 @@
     };
   })();
 
-  /* ===== YouTube 小視窗（右下角小窗，縮小繼續播，像廣播） =====
+  /* ===== YouTube 小視窗（右下角小窗，浮在考題上面繼續播，像廣播） =====
      播放器用 YouTube 官方 embed 嵌在這一頁，不是跳去 youtube.com，
-     所以縮小、開考題/法規蓋住首頁時，影片還在同一頁繼續播。
-     YouTube 不准把它的首頁/搜尋頁嵌進來，所以選影片是貼連結：
-     「去找影片」開新分頁找（上面打了字就直接搜那個字），
-     找到後複製連結回來貼上播放。最後播的影片記在這台 iPad
-     （localStorage，跟天氣城市同方式），下次打開小視窗直接載好，
-     不自動播，點播放器上的 ▶ 就繼續。關閉小視窗＝停止播放。 */
+     所以開考題/法規蓋住首頁時，影片還在同一頁繼續播，不用關它。
+     選音樂不用離開這一頁：四顆預設音樂點了就播（華語老歌／台語江蕙／
+     鋼琴輕音樂／讀書 Lo-Fi，都是長合輯＋循環，播完自己重來），
+     也可以貼自己的連結。選音樂時視窗放大好點，真的開始播了
+     自動縮回右下角小窗，考題整面露出來，聲音繼續。
+     最後播的影片記在這台 iPad（localStorage，跟天氣城市同方式），
+     下次打開直接載好，點播放器上的 ▶ 就繼續。按 ✕ 才停止播放。 */
   var ytHasVideo = false;
   (function ytWire() {
     var mini = document.getElementById("ytMini");
@@ -2131,6 +2170,7 @@
     var changeBtn = document.getElementById("ytChangeBtn");
     var sizeBtn = document.getElementById("ytSizeBtn");
     var heroBtn = document.getElementById("ytOpenBtn");
+    var hint = document.getElementById("ytHint");
     function ytStatus(msg) {
       status.innerHTML = msg || "";
       status.style.display = msg ? "block" : "none";
@@ -2144,10 +2184,19 @@
         heroBtn.innerHTML = "▶ YouTube";
       }
     }
+    function ytSetBig(big) {
+      mini.className = "yt-mini open" + (big ? " big" : "");
+      sizeBtn.innerHTML = big ? "縮小" : "放大";
+      if (!big) { hint.style.display = "none"; }
+    }
     function ytShowTools(show) {
       tools.style.display = show ? "block" : "none";
       changeBtn.style.display = (!show && ytHasVideo) ? "block" : "none";
+      /* Choosing music needs finger-sized buttons: open big
+         (but never reopen a window that was just closed) */
+      if (show && mini.className.indexOf("open") >= 0) { ytSetBig(true); }
     }
+    function ytShowHint() { hint.style.display = "block"; }
     function ytParse(text) {
       var t = String(text || "").replace(/^\s+|\s+$/g, "");
       var id = null, list = null, m;
@@ -2165,11 +2214,14 @@
     }
     function ytLoad(parsed, autoplay) {
       var src;
+      /* enablejsapi lets this page hear "now playing" and auto-shrink;
+         loop keeps the music going for the whole quiz session */
       if (parsed.id) {
-        src = "https://www.youtube.com/embed/" + parsed.id + "?rel=0&playsinline=1";
-        if (parsed.list) { src += "&list=" + parsed.list; }
+        src = "https://www.youtube.com/embed/" + parsed.id + "?rel=0&playsinline=1&enablejsapi=1";
+        if (parsed.list) { src += "&list=" + parsed.list + "&loop=1"; }
+        else { src += "&loop=1&playlist=" + parsed.id; }
       } else {
-        src = "https://www.youtube.com/embed/videoseries?list=" + parsed.list + "&rel=0&playsinline=1";
+        src = "https://www.youtube.com/embed/videoseries?list=" + parsed.list + "&rel=0&playsinline=1&enablejsapi=1&loop=1";
       }
       if (autoplay) { src += "&autoplay=1"; }
       frame.src = src;
@@ -2187,32 +2239,70 @@
       ytStatus("");
       ytLoad(parsed, true);
       ytShowTools(false);
+      ytSetBig(true);
+      ytShowHint();
     }
-    heroBtn.onclick = function () {
+    function ytOpenMini() {
       if (mini.className.indexOf("open") >= 0) {
-        /* 小視窗已開著：放大，播放器按鈕比較好點 */
-        if (mini.className.indexOf("big") < 0) { sizeBtn.onclick(); }
+        /* 小視窗已開著（可能正在小窗播）：放大，播放器按鈕比較好點 */
+        ytSetBig(true);
         return;
       }
       mini.className = "yt-mini open";
       document.body.className = "yt-open";
-      sizeBtn.innerHTML = "放大";
       if (!ytHasVideo) {
         var last = null;
         try { last = JSON.parse(window.localStorage.getItem("ipad-youtube-last") || "null"); } catch (e) { last = null; }
         if (last && (last.id || last.list)) {
           ytLoad(last, false);
           ytShowTools(false);
+          ytSetBig(true);
+          ytShowHint();
         } else {
           ytShowTools(true);
         }
       }
-    };
+    }
+    heroBtn.onclick = ytOpenMini;
+    /* The quiz header button calls this too, so music can start
+       mid-quiz without closing the questions */
+    window.ytOpenMini = ytOpenMini;
     sizeBtn.onclick = function () {
-      var big = mini.className.indexOf("big") >= 0;
-      mini.className = "yt-mini open" + (big ? "" : " big");
-      sizeBtn.innerHTML = big ? "放大" : "縮小";
+      ytSetBig(mini.className.indexOf("big") < 0);
     };
+    /* Preset music: one tap, plays here, quiz never closes */
+    var presetBtns = document.querySelectorAll(".yt-preset-btn");
+    for (var pi = 0; pi < presetBtns.length; pi += 1) {
+      presetBtns[pi].onclick = function () {
+        ytStatus("");
+        ytLoad({ id: this.getAttribute("data-yt"), list: null }, true);
+        ytShowTools(false);
+        ytSetBig(true);
+        ytShowHint();
+      };
+    }
+    /* When the player actually starts, shrink to the corner by itself.
+       If this signal never arrives on the old Safari, the 縮小 button
+       still does the same thing by hand. */
+    frame.onload = function () {
+      try {
+        frame.contentWindow.postMessage(JSON.stringify(
+          { event: "listening", id: "ytFrame", channel: "widget" }), "*");
+        frame.contentWindow.postMessage(JSON.stringify(
+          { event: "command", func: "addEventListener", args: ["onStateChange"] }), "*");
+      } catch (e) {}
+    };
+    window.addEventListener("message", function (e) {
+      if (!e || !e.origin || e.origin.indexOf("youtube") < 0) { return; }
+      var data = e.data;
+      if (typeof data === "string") {
+        try { data = JSON.parse(data); } catch (err) { return; }
+      }
+      if (data && data.event === "onStateChange" && data.info === 1 &&
+          mini.className.indexOf("open") >= 0) {
+        ytSetBig(false);
+      }
+    }, false);
     document.getElementById("ytCloseBtn").onclick = function () {
       mini.className = "yt-mini";
       document.body.className = "";
@@ -2220,6 +2310,7 @@
       ytHasVideo = false;
       wrap.className = "yt-mini-video empty";
       sizeBtn.innerHTML = "放大";
+      hint.style.display = "none";
       ytStatus("");
       ytShowTools(true);
       ytMarkHero();
@@ -2238,6 +2329,7 @@
     };
     changeBtn.onclick = function () {
       ytStatus("");
+      hint.style.display = "none";
       ytShowTools(true);
     };
   })();
@@ -2407,6 +2499,11 @@
   };
   document.getElementById("quizCloseBtn").onclick = function () {
     document.getElementById("quizOverlay").className = "quiz-overlay";
+  };
+  /* Music while answering: opens the YouTube window over the quiz,
+     the questions stay open and the sound keeps going */
+  document.getElementById("quizYtBtn").onclick = function () {
+    if (window.ytOpenMini) { window.ytOpenMini(); }
   };
   document.getElementById("quizConfirmBtn").onclick = function () {
     if (!quizSelected.length) {
