@@ -1,0 +1,2400 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="iPad Dashboard">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>iPad Air Dashboard</title>
+<style>
+  * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #000000;
+    background: -webkit-linear-gradient(top, #111111 0%, #000000 45%, #000000 100%);
+    background: linear-gradient(to bottom, #111111 0%, #000000 45%, #000000 100%);
+    color: #f5f5f5;
+    font-family: -apple-system, "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    padding-bottom: 4px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 4px 10px 2px 10px; }
+  .clear { display: none; }
+
+  /* Hero: clock + date — top 1/3 of the screen (iPad landscape 1024x768) */
+  .hero {
+    background: #161616;
+    border: 1px solid #333333;
+    border-radius: 20px;
+    padding: 6px 16px 8px 16px;
+    margin-bottom: 4px;
+  }
+  .hero-table { display: table; width: 100%; }
+  .hero-clock { display: table-cell; vertical-align: middle; width: 41%; padding-right: 14px; }
+  .hero-date { display: table-cell; vertical-align: middle; width: 31%; padding-right: 14px; }
+  .hero-side { display: table-cell; vertical-align: middle; width: 28%; text-align: right; }
+  #clock {
+    font-size: 72px; font-size: 9.2vh; line-height: 1; font-weight: 200; letter-spacing: 1px;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  #clock .sec { font-size: 26px; font-size: 3.4vh; color: #bdbdbd; font-weight: 300; }
+  #dateLine { font-size: 22px; font-size: 2.9vh; font-weight: 600; line-height: 1.25; }
+  #weekLine { font-size: 19px; font-size: 2.5vh; color: #f5b942; font-weight: 600; margin-top: 1px; line-height: 1.25; }
+  #greetLine { font-size: 16px; font-size: 2.1vh; color: #ffd98a; font-weight: 700; margin-top: 4px; line-height: 1.35; }
+  #lunarLine { font-size: 19px; font-size: 2.5vh; color: #d4d4d4; font-weight: 700; margin-top: 3px; line-height: 1.3; }
+  #termLine { font-size: 15.5px; font-size: 2.05vh; color: #f5b942; font-weight: 600; margin-top: 2px; line-height: 1.3; }
+  #moonLine { font-size: 15px; font-size: 2vh; color: #c9c9c9; margin-top: 2px; line-height: 1.3; }
+  /* Hero search (DuckDuckGo simple, old Safari friendly) */
+  .search-form { display: table; width: 100%; margin-top: 6px; }
+  .search-cell { display: table-cell; vertical-align: middle; }
+  .search-btn-cell { display: table-cell; vertical-align: middle; width: 104px; }
+  #searchInput {
+    width: 100%; background: #000000; color: #ffffff;
+    border: 2px solid #4d4d4d; border-radius: 12px;
+    font-size: 19px; font-family: inherit; padding: 8px 12px;
+  }
+  .search-btn {
+    width: 96px; margin-left: 8px; cursor: pointer;
+    background: #2b2b2b; color: #ffffff; border: 2px solid #d4d4d4;
+    font-size: 19px; font-weight: 700; font-family: inherit;
+    padding: 8px 0; border-radius: 12px;
+  }
+  .search-btn:active { background: #1c1c1c; }
+  /* Hero weather + photo small buttons */
+  #wxTitle { font-size: 15px; color: #d4d4d4; font-weight: 700; letter-spacing: 1.5px; margin: 0; }
+  .hero-photo-row { margin-top: 6px; white-space: nowrap; }
+  .hero-photo-btn {
+    display: inline-block; text-align: center; cursor: pointer;
+    background: #2b2b2b; color: #ffffff; border: 2px solid #d4d4d4;
+    font-size: 15px; font-weight: 700; font-family: inherit;
+    padding: 6px 10px; border-radius: 10px; margin-left: 6px; vertical-align: middle;
+  }
+  .hero-photo-btn:active { background: #1c1c1c; }
+  .hero-photo-btn.pick { background: #222222; color: #e6e6e6; border: 1px solid #4d4d4d; }
+  /* Hero small-button bar: photo frame / notebook / YouTube / radio in one row */
+  .hero-btn-row { margin-top: 7px; }
+  .hero-btn-row:after { content: ""; display: table; clear: both; }
+  .hero-btn {
+    float: left; width: calc(25% - 6px); margin: 0 3px;
+    display: block; text-align: center; text-decoration: none; cursor: pointer;
+    background: #2b2b2b; color: #ffffff; border: 2px solid #d4d4d4;
+    font-size: 18px; font-weight: 700; font-family: inherit;
+    padding: 9px 2px; border-radius: 12px; line-height: 1.3; white-space: nowrap;
+  }
+  .hero-btn:active { background: #1c1c1c; }
+  .hero-btn.yt { background: #2b2b2b; border-color: #d4d4d4; }
+  .hero-btn.yt:active { background: #1c1c1c; }
+  .hero-btn.radio { background: #222222; color: #ffd7de; border-color: #ff5c7a; }
+  .hero-btn.radio:active { background: #383838; }
+  .hero-btn.radio.playing { background: #404040; color: #ffffff; border-color: #ffd7de; }
+  #moonLine .moon-today { color: #ffffff; background: #8a5a12; border-radius: 10px; padding: 2px 12px; font-weight: 700; }
+
+  /* Bottom 2/3: 3 cards in one row, unequal widths
+     (countdown narrower, flashcards + quiz wider; float for old Safari) */
+  .col-left, .col-right { float: none; width: auto; }
+
+  .card {
+    float: left;
+    position: relative;
+    width: calc(36.5% - 8px);
+    height: calc(50vh - 8px);
+    margin: 0 4px 4px 4px;
+    overflow: hidden;
+    background: #161616;
+    border: 1px solid #333333;
+    border-radius: 16px;
+    padding: 10px 16px;
+  }
+  .card-countdown { width: calc(27% - 8px); }
+  .card-title { font-size: 20px; line-height: 1.25; color: #bdbdbd; font-weight: 700; letter-spacing: 1.5px; margin: 0 0 4px 0; white-space: nowrap; overflow: hidden; }
+  .card.group-exam { border-top: 3px solid #f5b942; }
+  .card.group-stream { border-top: 3px solid #ff5c7a; }
+  .card.group-life { border-top: 3px solid #d4d4d4; }
+  .group-exam .card-title { color: #f5b942; }
+  .group-stream .card-title { color: #ff8fa3; }
+  .group-life .card-title { color: #d4d4d4; }
+
+  /* Weather */
+  .wx-table { display: block; width: auto; }
+  .wx-main, .wx-side { display: block; width: auto; }
+  #wxTemp { font-size: 36px; font-weight: 200; line-height: 1; white-space: nowrap; display: inline-block; }
+  #wxCond { font-size: 18px; font-weight: 700; color: #d4d4d4; margin: 0 0 0 10px; display: inline-block; }
+  .wx-side { margin-top: 4px; }
+  .wx-row { font-size: 14.5px; line-height: 1.4; color: #e6e6e6; }
+  .wx-row b { color: #ffffff; }
+  #wxStatus { font-size: 11px; color: #a6a6a6; margin-top: 2px; line-height: 1.35; }
+
+  /* Exam countdown */
+  .exam-table { display: block; width: auto; margin-top: 2.5vh; }
+  .exam-num { display: block; }
+  .exam-info { display: block; margin-top: 12px; }
+  #examDays { font-size: 68px; font-weight: 200; line-height: 1; color: #f5b942; display: inline-block; }
+  .exam-unit { font-size: 17px; color: #c9c9c9; margin: 0 0 0 8px; display: inline-block; }
+  .exam-line { font-size: 18px; line-height: 1.5; color: #e6e6e6; }
+  .exam-line b { color: #ffffff; }
+  #regLine { color: #d4d4d4; font-weight: 700; }
+  .exam-edit-row { margin-top: 12px; }
+  .exam-edit-btn {
+    display: inline-block; text-align: center; cursor: pointer;
+    background: #222222; color: #f5b942; border: 1px solid #f5b942;
+    font-size: 16px; font-weight: 700; font-family: inherit;
+    padding: 8px 14px; border-radius: 10px;
+  }
+  .exam-edit-btn:active { background: #383838; }
+  .exam-hint { font-size: 13px; color: #c9c9c9; margin-left: 8px; }
+
+  /* Exam countdown editor (full screen, like the notebook) */
+  .ex-overlay {
+    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+    background: #000000; z-index: 50; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ex-overlay.open { display: block; }
+  .ex-inner { max-width: 720px; margin: 0 auto; padding: 18px 16px 24px 16px; }
+  .ex-title { font-size: 28px; font-weight: 700; color: #f5b942; margin: 0 0 4px 0; }
+  .ex-sub { font-size: 16px; color: #c9c9c9; line-height: 1.55; margin: 0 0 14px 0; }
+  .ex-label { display: block; font-size: 19px; font-weight: 700; color: #ffffff; margin: 16px 0 7px 0; }
+  .ex-input {
+    width: 100%; background: #161616; color: #ffffff;
+    border: 1px solid #4d4d4d; border-radius: 12px;
+    font-size: 24px; font-weight: 700; font-family: inherit;
+    padding: 12px 14px;
+  }
+  .ex-text-fallback { margin-top: 7px; }
+  .ex-text-fallback .ex-input { font-size: 20px; padding: 9px 14px; color: #e6e6e6; }
+  .ex-fallback-label { font-size: 14px; color: #bdbdbd; margin: 0 0 5px 2px; }
+  .ex-toolbar { margin-top: 22px; text-align: center; }
+  .ex-toolbar .small-btn { margin: 0 4px 10px 4px; min-width: 140px; padding: 13px 16px; font-size: 19px; }
+  .ex-toolbar .ex-save { background: #222222; color: #f5b942; border: 2px solid #f5b942; }
+  #exMsg { font-size: 17px; color: #d4d4d4; text-align: center; min-height: 26px; margin-top: 4px; line-height: 1.5; }
+
+  /* YouTube */
+  .yt-btn {
+    display: block; text-align: center; text-decoration: none;
+    background: #2b2b2b; color: #ffffff;
+    font-size: 30px; font-weight: 700;
+    padding: 26px 6px; border-radius: 12px; margin-top: 8px;
+  }
+  .yt-btn:active { background: #1c1c1c; }
+  .note { font-size: 17px; color: #c9c9c9; line-height: 1.55; margin-top: 12px; }
+
+  /* Photo frame + flashcards */
+  .big-btn {
+    display: block; text-align: center; cursor: pointer;
+    background: #2b2b2b; color: #ffffff; border: 2px solid #d4d4d4;
+    font-size: 16px; font-weight: 700;
+    padding: 6px 6px; border-radius: 11px; margin-top: 5px;
+  }
+  .big-btn:active { background: #1c1c1c; }
+  .small-btn {
+    display: inline-block; text-align: center; cursor: pointer;
+    background: #222222; color: #e6e6e6; border: 1px solid #4d4d4d;
+    font-size: 14px; font-weight: 700;
+    padding: 5px 10px; border-radius: 10px;
+    font-family: inherit;
+  }
+  .small-btn:active { background: #383838; }
+  .frame-open-btn {
+    display: block; width: 100%; text-align: center; cursor: pointer;
+    background: #2b2b2b; color: #ffffff; border: 2px solid #d4d4d4;
+    font-size: 25px; font-weight: 700; font-family: inherit;
+    padding: 22px 6px; border-radius: 12px; margin-top: 8px; line-height: 1.35;
+  }
+  .frame-open-btn:active { background: #1c1c1c; }
+  .frame-open-btn .frame-open-sub { display: block; font-size: 15px; font-weight: 400; color: #d9d9d9; margin-top: 4px; }
+  .frame-status { font-size: 12px; color: #c9c9c9; line-height: 1.4; margin-top: 3px; text-align: right; }
+  .frame-actions { margin-top: 8px; }
+  .frame-actions .big-btn { display: inline-block; width: 34%; margin: 0 4px 0 0; padding: 9px 2px; font-size: 16px; vertical-align: middle; }
+  .frame-actions .small-btn { vertical-align: middle; margin-right: 4px; padding: 9px 8px; font-size: 15px; }
+  .frame-actions .small-btn:last-child { margin-right: 0; }
+  #photoInput { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
+
+  /* Photo frame full screen */
+  .photo-overlay {
+    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+    background: #000000; z-index: 70; cursor: pointer;
+  }
+  .photo-overlay.open { display: block; }
+  .photo-overlay img {
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    object-fit: contain; opacity: 0;
+    -webkit-transition: opacity 0.9s ease; transition: opacity 0.9s ease;
+  }
+  .photo-overlay img.show { opacity: 1; }
+  .photo-manage { position: absolute; right: 12px; top: 12px; z-index: 5; }
+  .photo-manage .small-btn { margin-left: 8px; padding: 10px 14px; font-size: 16px; background: rgba(38,38,38,0.92); }
+  .photo-caption {
+    position: absolute; left: 0; right: 0; bottom: 0; text-align: center;
+    color: #ffffff; font-size: 19px; font-weight: 700; line-height: 1.5;
+    padding: 12px 16px 18px 16px; background: rgba(0,0,0,0.45);
+  }
+  /* Photo frame menu: pick photos / full-screen slideshow (full screen, like the radio picker) */
+  .frame-menu-overlay {
+    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+    background: #000000; z-index: 65; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .frame-menu-overlay.open { display: block; }
+  .frame-menu-inner { max-width: 860px; margin: 0 auto; padding: 16px 16px 28px 16px; }
+  .frame-menu-head { display: table; width: 100%; margin-bottom: 6px; }
+  .frame-menu-title { display: table-cell; vertical-align: middle; font-size: 30px; font-weight: 700; color: #d4d4d4; }
+  .frame-menu-close { display: table-cell; vertical-align: middle; width: 150px; text-align: right; }
+  .frame-menu-close .small-btn { padding: 13px 18px; font-size: 19px; }
+  #frameMenuStatus { font-size: 19px; color: #e6e6e6; line-height: 1.55; margin: 6px 2px 16px 2px; }
+  .frame-menu-grid:after { content: ""; display: table; clear: both; }
+  .frame-menu-btn {
+    float: left; width: calc(50% - 10px); margin: 0 5px 12px 5px;
+    display: block; text-align: center; cursor: pointer; text-decoration: none;
+    background: #2b2b2b; color: #ffffff; border: 2px solid #d4d4d4;
+    font-size: 32px; font-weight: 700; font-family: inherit;
+    padding: 44px 6px; border-radius: 16px; line-height: 1.35;
+  }
+  .frame-menu-btn:active { background: #1c1c1c; }
+  .frame-menu-btn.pick { background: #222222; color: #e6e6e6; border-color: #4d4d4d; }
+  .frame-menu-btn.pick:active { background: #383838; }
+  .frame-menu-btn .frame-menu-sub { display: block; font-size: 17px; font-weight: 400; color: #d9d9d9; margin-top: 6px; }
+  .frame-menu-btn.pick .frame-menu-sub { color: #c9c9c9; }
+  .frame-menu-toolbar { margin-top: 8px; text-align: center; }
+  .frame-menu-toolbar .small-btn { min-width: 220px; padding: 15px 20px; font-size: 21px; }
+
+  /* Radio */
+  .radio-grid { margin-top: 4px; }
+  .radio-btn {
+    float: left; width: calc(50% - 6px); margin: 0 3px 7px 3px;
+    text-align: center; cursor: pointer;
+    background: #222222; color: #ffd7de; border: 2px solid #ff5c7a;
+    font-size: 20px; font-weight: 700; font-family: inherit;
+    padding: 10px 2px; border-radius: 12px; line-height: 1.3;
+  }
+  .radio-btn .radio-sub { display: block; font-size: 13px; font-weight: 400; color: #ff8fa3; margin-top: 2px; }
+  .radio-btn.playing { background: #404040; color: #ffffff; }
+  .radio-btn.playing .radio-sub { color: #ffe3e9; }
+  .radio-btn:active { background: #383838; }
+  .radio-stop-btn {
+    display: block; width: 100%; clear: both; text-align: center; cursor: pointer;
+    background: #222222; color: #ffffff; border: 2px solid #bdbdbd;
+    font-size: 21px; font-weight: 700; font-family: inherit;
+    padding: 9px 6px; border-radius: 12px;
+  }
+  .radio-stop-btn:active { background: #383838; }
+  #radioStatus { font-size: 21px; color: #ffd7de; line-height: 1.5; margin-top: 14px; text-align: center; }
+  /* Radio station picker (full screen, like the quiz) */
+  .radio-overlay {
+    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+    background: #000000; z-index: 60; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .radio-overlay.open { display: block; }
+  .radio-inner { max-width: 860px; margin: 0 auto; padding: 16px 16px 28px 16px; }
+  .radio-head { display: table; width: 100%; margin-bottom: 16px; }
+  .radio-head-title { display: table-cell; vertical-align: middle; font-size: 30px; font-weight: 700; color: #ff8fa3; }
+  .radio-head-close { display: table-cell; vertical-align: middle; width: 150px; text-align: right; }
+  .radio-head-close .small-btn { padding: 13px 18px; font-size: 19px; }
+  .radio-overlay .radio-btn {
+    width: calc(50% - 10px); margin: 0 5px 12px 5px;
+    font-size: 31px; padding: 27px 6px; border-radius: 16px;
+  }
+  .radio-overlay .radio-btn .radio-sub { font-size: 17px; margin-top: 4px; }
+  .radio-overlay .radio-btn.playing:before { content: "\25B6  "; }
+  .radio-overlay .radio-stop-btn { font-size: 26px; padding: 18px 6px; border-radius: 16px; }
+  .radio-note { font-size: 18px; color: #c9c9c9; line-height: 1.6; text-align: center; margin-top: 14px; }
+  .radio-toolbar { margin-top: 16px; text-align: center; }
+  .radio-toolbar .small-btn { min-width: 220px; padding: 15px 20px; font-size: 21px; }
+
+  /* Quiz card + overlay */
+  .quiz-card-text { font-size: 21px; line-height: 1.55; color: #e6e6e6; margin-top: 12px; }
+  .quiz-card-text b { color: #ffffff; }
+  .quiz-open-btn {
+    display: block; width: 100%; text-align: center; cursor: pointer;
+    background: #222222; color: #f5b942; border: 2px solid #f5b942;
+    font-size: 32px; font-weight: 700; font-family: inherit;
+    padding: 26px 6px; border-radius: 14px; margin-top: 18px;
+  }
+  .quiz-open-btn:active { background: #383838; }
+  .quiz-overlay {
+    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+    background: #000000; z-index: 60; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .quiz-overlay.open { display: block; }
+  .quiz-inner { max-width: 820px; margin: 0 auto; padding: 16px 16px 28px 16px; }
+  .quiz-head { display: table; width: 100%; }
+  .quiz-head-title { display: table-cell; vertical-align: middle; font-size: 28px; font-weight: 700; color: #f5b942; }
+  .quiz-head-close { display: table-cell; vertical-align: middle; width: 130px; text-align: right; }
+  .quiz-head-close .small-btn { padding: 12px 16px; font-size: 18px; }
+  #quizProgress { font-size: 18px; color: #c9c9c9; margin-top: 8px; line-height: 1.5; }
+  #quizProgress b { color: #d4d4d4; }
+  #quizQuestion { font-size: 27px; font-weight: 700; line-height: 1.5; margin-top: 14px; }
+  .quiz-opt {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    background: #161616; color: #f5f5f5; border: 2px solid #4d4d4d;
+    font-size: 22px; font-weight: 700; font-family: inherit; line-height: 1.45;
+    padding: 15px 18px; border-radius: 14px; margin-top: 12px;
+  }
+  .quiz-opt:active { background: #222222; }
+  .quiz-opt.right { background: #12351f; border-color: #3fae62; color: #d9f5e2; }
+  .quiz-opt.wrong { background: #3a1620; border-color: #e0526e; color: #ffd7de; }
+  .quiz-opt.dim { opacity: 0.55; }
+  .quiz-opt.selected { background: #222222; border-color: #f5b942; color: #ffe9b8; }
+  #quizSource { font-size: 17px; color: #d4d4d4; font-weight: 700; margin-top: 10px; line-height: 1.5; }
+  #quizExplain {
+    display: none; margin-top: 16px; padding: 15px 18px;
+    background: #161616; border: 1px solid #333333; border-radius: 14px;
+    font-size: 20px; line-height: 1.6; color: #f0f0f0;
+  }
+  #quizExplain.show { display: block; }
+  #quizExplain .quiz-verdict { font-size: 24px; font-weight: 700; }
+  #quizExplain .quiz-verdict.ok { color: #6fe39a; }
+  #quizExplain .quiz-verdict.no { color: #ff8fa3; }
+  .quiz-toolbar { margin-top: 18px; text-align: center; }
+  .quiz-toolbar .small-btn { margin: 0 5px 10px 5px; min-width: 170px; padding: 15px 18px; font-size: 21px; }
+  .quiz-toolbar .quiz-next { background: #222222; color: #f5b942; border: 2px solid #f5b942; }
+
+  /* Weather city picker */
+  .wx-edit-btn {
+    display: inline-block; text-align: center; cursor: pointer;
+    background: #1a1a1a; color: #d4d4d4; border: 1px solid #d4d4d4;
+    font-size: 14px; font-weight: 700; font-family: inherit;
+    padding: 4px 11px; border-radius: 10px; margin-top: 4px;
+  }
+  .wx-edit-btn:active { background: #1c1c1c; }
+  .city-grid { margin-top: 6px; }
+  .city-btn {
+    float: left; width: calc(25% - 8px); margin: 0 4px 9px 4px;
+    text-align: center; cursor: pointer;
+    background: #161616; color: #f5f5f5; border: 2px solid #4d4d4d;
+    font-size: 21px; font-weight: 700; font-family: inherit;
+    padding: 15px 2px; border-radius: 13px;
+  }
+  .city-btn.current { background: #2b2b2b; border-color: #d4d4d4; color: #ffffff; }
+  .city-btn:active { background: #222222; }
+
+  .flip-wrap { -webkit-perspective: 1200px; perspective: 1200px; }
+  .flip-card {
+    position: relative; height: 180px; height: 23vh; cursor: pointer;
+    -webkit-transform-style: preserve-3d; transform-style: preserve-3d;
+    -webkit-transition: -webkit-transform 0.6s ease; transition: transform 0.6s ease;
+  }
+  .flip-card.flipped { -webkit-transform: rotateY(180deg); transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    border-radius: 12px; padding: 14px 16px; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  }
+  .flip-front { background: #222222; border: 2px solid #4d4d4d; }
+  .flip-back {
+    background: #1e1e1e; border: 2px solid #5a5a5a;
+    -webkit-transform: rotateY(180deg); transform: rotateY(180deg);
+  }
+  .fc-article { font-size: 17px; color: #f5b942; font-weight: 700; letter-spacing: 1px; }
+  .fc-question { font-size: 29px; font-weight: 700; line-height: 1.4; margin-top: 8px; }
+  .fc-hint { font-size: 15px; color: #bdbdbd; margin-top: 10px; }
+  .fc-plain { font-size: 22.5px; line-height: 1.6; color: #f0f0f0; margin-top: 8px; }
+  .fc-example { font-size: 19.5px; line-height: 1.55; color: #d9d9d9; margin-top: 10px; }
+  .fc-example b { color: #d4d4d4; }
+  .fc-nav { margin-top: 8px; text-align: center; white-space: nowrap; }
+  .fc-nav .small-btn { margin: 0 4px; min-width: 112px; padding: 9px 14px; font-size: 17px; }
+  .fc-count { display: inline-block; font-size: 16px; color: #c9c9c9; text-align: center; margin: 0 2px; min-width: 52px; vertical-align: middle; white-space: nowrap; }
+  .fc-count a { color: #d4d4d4; }
+
+  /* Class notebook card */
+  .nb-status { font-size: 18.5px; line-height: 1.5; color: #e6e6e6; }
+  .nb-status b { color: #ffffff; }
+  .nb-open-btn {
+    display: block; width: 100%; text-align: center; cursor: pointer;
+    background: #2b2b2b; color: #ffffff; border: 2px solid #d4d4d4;
+    font-size: 26px; font-weight: 700; font-family: inherit;
+    padding: 20px 6px; border-radius: 12px; margin-top: 9px;
+  }
+  .nb-open-btn:active { background: #1c1c1c; }
+  .foot { clear: both; text-align: center; font-size: 11.5px; color: #9e9e9e; padding: 1px 6px; line-height: 1.4; }
+
+  /* Notebook full-screen editor */
+  .nb-overlay {
+    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+    background: #000000; z-index: 50; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nb-overlay.open { display: block; }
+  .nb-inner { max-width: 920px; margin: 0 auto; padding: 14px 16px 20px 16px; }
+  .nb-head { display: table; width: 100%; }
+  .nb-head-title { display: table-cell; vertical-align: middle; }
+  .nb-head-close { display: table-cell; vertical-align: middle; width: 120px; text-align: right; }
+  #nbTitle {
+    width: 100%; background: #161616; color: #ffffff;
+    border: 1px solid #4d4d4d; border-radius: 12px;
+    font-size: 22px; font-weight: 700; font-family: inherit;
+    padding: 10px 14px;
+  }
+  .nb-meta { font-size: 15px; color: #c9c9c9; line-height: 1.55; margin: 10px 2px 0 2px; }
+  .nb-meta b { color: #d4d4d4; }
+  #nbBody {
+    width: 100%; height: 52vh; min-height: 280px; margin-top: 10px;
+    background: #161616; color: #f5f5f5;
+    border: 1px solid #4d4d4d; border-radius: 14px;
+    font-size: 22px; line-height: 1.65; font-family: inherit;
+    padding: 14px 16px; resize: vertical;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nb-toolbar { margin-top: 12px; text-align: center; }
+  .nb-toolbar .small-btn { margin: 0 4px 8px 4px; min-width: 128px; padding: 11px 14px; font-size: 17px; }
+  .nb-toolbar .nb-danger { border-color: #8a3a4a; color: #ffb3c0; }
+  .nb-confirm {
+    display: none; margin-top: 6px; padding: 12px 14px; text-align: center;
+    background: #222222; border: 1px solid #8a3a4a; border-radius: 12px;
+    font-size: 17px; line-height: 1.55; color: #ffd7de;
+  }
+  .nb-confirm.show { display: block; }
+  .nb-confirm .small-btn { margin: 8px 4px 0 4px; min-width: 128px; padding: 10px 14px; }
+  #nbMsg { font-size: 16px; color: #d4d4d4; text-align: center; min-height: 24px; margin-top: 6px; line-height: 1.5; }
+
+
+  /* Night dim (22:00-06:00 auto, manual override in footer) */
+  #nightDim {
+    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+    background: #000000; opacity: 0.45; z-index: 90; pointer-events: none;
+  }
+  body.night #nightDim { display: block; }
+  .night-btn {
+    display: inline-block; cursor: pointer; background: #222222; color: #e6e6e6;
+    border: 1px solid #4d4d4d; font-size: 13px; font-weight: 700; font-family: inherit;
+    padding: 4px 12px; border-radius: 9px; margin: 2px 0;
+  }
+  .foot .foot-warn { color: #c98a94; }
+
+  /* Full law reader */
+  .law-open-btn {
+    display: block; width: 100%; text-align: center; cursor: pointer;
+    background: #222222; color: #f5b942; border: 2px solid #f5b942;
+    font-size: 20px; font-weight: 700; font-family: inherit;
+    padding: 11px 6px; border-radius: 12px; margin-top: 9px; white-space: nowrap;
+  }
+  .law-open-btn:active { background: #383838; }
+  .law-overlay {
+    display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+    background: #000000; z-index: 50; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .law-overlay.open { display: block; }
+  .law-sticky {
+    position: -webkit-sticky; position: sticky; top: 0; z-index: 20;
+    background: #000000; border-bottom: 2px solid #333333;
+    padding: 10px 12px;
+  }
+  .law-sticky-row { display: table; width: 100%; max-width: 920px; margin: 0 auto; }
+  .law-sticky-search { display: table-cell; vertical-align: middle; }
+  .law-sticky-btns { display: table-cell; vertical-align: middle; width: 470px; text-align: right; white-space: nowrap; }
+  .law-sticky .small-btn { margin: 0 0 0 8px; padding: 13px 15px; font-size: 19px; }
+  .law-sticky .law-sticky-close { background: #222222; color: #f5b942; border: 2px solid #f5b942; }
+  .law-inner { max-width: 920px; margin: 0 auto; padding: 14px 16px 28px 16px; }
+  .law-title { font-size: 28px; font-weight: 700; color: #f5b942; margin: 0 0 4px 0; }
+  .law-version { font-size: 15px; color: #c9c9c9; line-height: 1.6; margin: 0 0 12px 0; }
+  .law-tools { background: #161616; border: 1px solid #333333; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+  .law-search-row { display: table; width: 100%; }
+  .law-search-cell { display: table-cell; vertical-align: middle; }
+  .law-search-btn-cell { display: table-cell; vertical-align: middle; width: 196px; text-align: right; }
+  #lawSearch {
+    width: 100%; background: #000000; color: #ffffff;
+    border: 1px solid #4d4d4d; border-radius: 11px;
+    font-size: 20px; font-family: inherit; padding: 10px 12px;
+  }
+  .law-tools .small-btn { margin: 0 0 0 8px; padding: 10px 14px; font-size: 17px; }
+  #lawMsg { font-size: 16px; color: #d4d4d4; line-height: 1.55; margin-top: 9px; min-height: 22px; }
+  .law-toc { margin-top: 4px; }
+  .law-toc-btn {
+    display: inline-block; cursor: pointer; background: #222222; color: #e6e6e6;
+    border: 1px solid #4d4d4d; font-size: 15px; font-weight: 700; font-family: inherit;
+    padding: 7px 12px; border-radius: 10px; margin: 0 6px 8px 0;
+  }
+  .law-font-row { margin-top: 2px; font-size: 15px; color: #c9c9c9; }
+  .law-book-title { font-size: 25px; font-weight: 700; color: #ffffff; margin: 22px 0 4px 0; }
+  .law-book-sub { font-size: 15px; color: #c9c9c9; line-height: 1.6; margin: 0 0 8px 0; }
+  .law-chapter {
+    font-size: 21px; font-weight: 700; color: #f5b942;
+    margin: 20px 0 10px 0; padding-top: 14px; border-top: 1px solid #333333;
+  }
+  .law-article { background: #161616; border: 1px solid #333333; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .law-art-no { font-size: 18px; font-weight: 700; color: #d4d4d4; margin: 0 0 7px 0; }
+  .law-line { line-height: 1.75; color: #f0f0f0; margin: 0 0 6px 0; }
+  .law-line:last-child { margin-bottom: 0; }
+  .law-line mark { background: #8a5a12; color: #ffffff; padding: 0 2px; border-radius: 3px; }
+  #lawBody { font-size: 19px; }
+  .law-top-row { text-align: center; margin-top: 16px; }
+  .law-top-row .small-btn { min-width: 150px; padding: 12px 16px; font-size: 18px; }
+
+  /* Wide screens: wrap is capped, so cap the clock too */
+  @media (min-width: 1124px) {
+    #clock { font-size: 104px; }
+    #clock .sec { font-size: 36px; }
+  }
+
+  /* Short landscape (iPad with Safari toolbar showing): shrink card contents, keep every button */
+  @media (min-width: 901px) and (max-height: 720px) {
+    .hero { padding: 4px 14px 6px 14px; }
+    #clock { font-size: 60px; }
+    #clock .sec { font-size: 22px; }
+    #dateLine { font-size: 19px; }
+    #weekLine, #lunarLine { font-size: 17px; }
+    #termLine, #moonLine, #greetLine { font-size: 14px; }
+    #wxTemp { font-size: 30px; }
+    .wx-row { font-size: 13.5px; line-height: 1.35; }
+    .hero-btn-row { margin-top: 5px; }
+    .card { height: calc(47vh - 8px); padding: 6px 11px; }
+    .card-title { font-size: 13px; margin-bottom: 3px; }
+    #examDays { font-size: 56px; }
+    .exam-line { font-size: 15px; line-height: 1.42; }
+    .exam-edit-btn { padding: 4px 10px; font-size: 13px; }
+    .flip-card { height: 20vh; }
+    .fc-question { font-size: 24px; }
+    .fc-nav { margin-top: 4px; }
+    .fc-nav .small-btn { padding: 8px 10px; font-size: 15px; min-width: 96px; }
+    .law-open-btn { padding: 10px 6px; font-size: 19px; margin-top: 8px; }
+    .yt-btn { font-size: 23px; padding: 13px 6px; }
+    .note { font-size: 13.5px; margin-top: 6px; }
+    #searchInput { font-size: 19px; padding: 8px 11px; }
+    .search-btn { font-size: 19px; padding: 8px 0; }
+    .hero-btn { font-size: 17px; padding: 9px 2px; }
+    .exam-table { margin-top: 2vh; }
+    .frame-open-btn { font-size: 21px; padding: 14px 6px; }
+    .frame-actions { margin-top: 6px; }
+    .frame-actions .big-btn, .frame-actions .small-btn { padding: 7px 5px; font-size: 14px; }
+    .frame-status { font-size: 12.5px; margin-top: 6px; }
+    .radio-overlay .radio-btn { font-size: 25px; padding: 18px 6px; }
+    .radio-overlay .radio-stop-btn { font-size: 21px; padding: 13px 6px; }
+    .frame-menu-btn { font-size: 27px; padding: 28px 6px; }
+    #radioStatus { font-size: 18px; margin-top: 10px; }
+    .quiz-open-btn { font-size: 28px; padding: 24px 6px; margin-top: 16px; }
+    .quiz-card-text { font-size: 20px; margin-top: 10px; }
+    .nb-open-btn { font-size: 21px; padding: 12px 6px; margin-top: 7px; }
+    .nb-status { font-size: 15px; }
+  }
+
+  /* Portrait tablet: 2 equal columns */
+  @media (max-width: 900px) {
+    #clock { font-size: 12vw; }
+    #clock .sec { font-size: 3.6vw; }
+    .card { width: calc(50% - 8px); height: 400px; }
+    .card-countdown { width: calc(50% - 8px); }
+    .card-quiz { width: calc(100% - 8px); height: 340px; }
+    .hero-btn { font-size: 16px; padding: 10px 1px; }
+    .flip-card { height: 200px; }
+    .city-btn { width: calc(33.333% - 8px); }
+    #examDays { font-size: 56px; }
+    .exam-line { font-size: 16px; line-height: 1.5; }
+    .frame-actions .big-btn { font-size: 16px; padding: 10px 2px; }
+    .frame-actions .small-btn { font-size: 15px; padding: 10px 8px; }
+    .frame-status { font-size: 13px; margin-top: 8px; }
+    .law-open-btn { font-size: 17px; padding: 10px 6px; margin-top: 10px; }
+  }
+
+  /* Phone: 1 column stack, time zone still at least 1/3 tall */
+  @media (max-width: 720px) {
+    .wrap { padding: 10px 12px 10px 12px; }
+    .hero { height: auto; min-height: 33vh; padding: 16px 18px; }
+    .hero-clock, .hero-date, .hero-side { display: block; width: 100%; text-align: left; padding-right: 0; margin-top: 10px; }
+    .frame-status { text-align: left; }
+    .hero-btn { width: calc(50% - 6px); margin: 0 3px 8px 3px; font-size: 18px; padding: 13px 2px; }
+    .frame-menu-btn { float: none; width: 100%; margin: 0 0 12px 0; font-size: 27px; padding: 30px 6px; }
+    .frame-menu-title { font-size: 24px; }
+    .frame-menu-close { width: 118px; }
+    .radio-overlay .radio-btn { font-size: 24px; padding: 20px 4px; }
+    .radio-head-title { font-size: 22px; }
+    .radio-head-close { width: 118px; }
+    #clock { font-size: 17vw; }
+    #clock .sec { font-size: 6vw; }
+    #dateLine { font-size: 25px; margin-top: 10px; }
+    #weekLine { font-size: 21px; }
+    #lunarLine { font-size: 22px; }
+    #termLine { font-size: 18px; }
+    #moonLine { font-size: 16px; }
+    #greetLine { font-size: 16px; }
+    .card, .card-countdown, .card-quiz {
+      float: none; width: auto; height: auto; overflow-y: visible;
+      margin: 0 0 12px 0; padding: 16px 18px;
+    }
+    .exam-table { margin-top: 0; }
+    .card-title { font-size: 17px; margin-bottom: 10px; }
+    #wxTemp { font-size: 56px; }
+    #wxCond { font-size: 24px; }
+    .wx-row, .exam-line { font-size: 19px; }
+    #examDays { font-size: 66px; }
+    .exam-edit-btn { font-size: 18px; padding: 9px 18px; }
+    .exam-hint { font-size: 15px; }
+    .ex-input { font-size: 22px; }
+    .ex-toolbar .small-btn { min-width: 118px; }
+    .yt-btn { font-size: 29px; padding: 18px 8px; }
+    .note { font-size: 16px; }
+    .radio-overlay .radio-btn { font-size: 24px; padding: 20px 4px; }
+    .radio-overlay .radio-stop-btn { font-size: 23px; padding: 15px 6px; }
+    #radioStatus { font-size: 19px; }
+    .quiz-open-btn { font-size: 27px; padding: 18px 6px; }
+    .quiz-card-text { font-size: 18px; }
+    #quizQuestion { font-size: 24px; }
+    .quiz-opt { font-size: 20px; padding: 14px 15px; }
+    .city-btn { width: calc(33.333% - 8px); font-size: 19px; }
+    .law-sticky-row, .law-sticky-search, .law-sticky-btns { display: block; width: auto; }
+    .law-sticky-btns { text-align: center; white-space: normal; margin-top: 8px; }
+    .law-sticky .small-btn { margin: 0 3px 4px 3px; padding: 11px 12px; font-size: 17px; }
+    .big-btn { font-size: 21px; padding: 13px 8px; margin-top: 12px; }
+    .small-btn { font-size: 18px; padding: 10px 18px; }
+    .frame-open-btn { font-size: 28px; padding: 24px 6px; }
+    .frame-status { font-size: 16px; }
+    .flip-card { height: 300px; }
+    .flip-face { padding: 20px 22px; }
+    .fc-article { font-size: 19px; }
+    .fc-question { font-size: 26px; margin-top: 14px; }
+    .fc-hint { font-size: 16px; margin-top: 14px; }
+    .fc-plain { font-size: 19px; }
+    .fc-example { font-size: 17px; }
+    .fc-nav .small-btn { min-width: 118px; padding: 11px 10px; }
+    .fc-count { font-size: 15px; }
+    .nb-status { font-size: 18px; }
+    .nb-open-btn { font-size: 23px; padding: 14px 8px; }
+    #nbTitle { font-size: 20px; }
+    #nbBody { font-size: 20px; height: 48vh; }
+    .nb-toolbar .small-btn { min-width: 104px; }
+    .exam-line { white-space: normal; }
+    .frame-actions .big-btn { font-size: 17px; padding: 11px 2px; }
+    .frame-actions .small-btn { font-size: 15px; padding: 11px 6px; }
+    .law-open-btn { font-size: 18px; padding: 12px 6px; margin-top: 12px; }
+    .law-tools .small-btn { padding: 10px 9px; font-size: 16px; margin-left: 6px; }
+    #lawSearch { font-size: 19px; padding: 13px 12px; }
+  }
+</style>
+</head>
+<body>
+<div id="nightDim"></div>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-table">
+      <div class="hero-clock">
+        <div id="clock">--:--</div>
+        <form class="search-form" action="https://html.duckduckgo.com/html/" method="get" target="_blank">
+          <div class="search-cell"><input type="text" id="searchInput" name="q" placeholder="打字搜尋網路…" autocomplete="off"></div>
+          <div class="search-btn-cell"><button type="submit" class="search-btn">🔍 搜尋</button></div>
+        </form>
+      </div>
+      <div class="hero-date">
+        <div id="dateLine">載入中…</div>
+        <div id="weekLine"></div>
+        <div id="lunarLine">農曆計算中…</div>
+        <div id="termLine"></div>
+        <div id="moonLine"></div>
+        <div id="greetLine"></div>
+      </div>
+      <div class="hero-side">
+        <p id="wxTitle">台北天氣</p>
+        <div class="wx-main">
+          <div id="wxTemp">--°</div>
+          <div id="wxCond">讀取中…</div>
+        </div>
+        <div class="wx-row" id="wxHiLo">最高 --° ／ 最低 --°</div>
+        <div class="wx-row" id="wxRain">降雨機率 --%</div>
+        <div class="wx-row" id="wxHum">濕度 --%　體感 --°</div>
+        <button type="button" class="wx-edit-btn" id="wxEditBtn">✎ 編輯地區</button>
+        <div id="wxStatus">天氣讀取中…</div>
+        <input type="file" id="photoInput" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+        <div class="frame-status" id="frameStatus">點電子相框選照片，選一次記住。</div>
+      </div>
+    </div>
+    <div class="hero-btn-row">
+      <button type="button" class="hero-btn" id="frameOpenBtn">🖼 電子相框</button><button type="button" class="hero-btn" id="nbOpenBtn">✎ 課堂筆記本</button><a class="hero-btn yt" href="https://m.youtube.com" target="_blank" rel="noopener">▶ YouTube</a><button type="button" class="hero-btn radio" id="radioOpenBtn">📻 網路廣播</button>
+    </div>
+  </div>
+
+  <!-- 底下 3 大格：倒數較窄，閃卡與考題較寬 -->
+  <div class="card group-exam card-countdown">
+    <p class="card-title" id="examTitle">職安甲級考試倒數</p>
+    <div class="exam-table">
+      <div class="exam-num">
+        <div id="examDays">--</div>
+        <div class="exam-unit" id="examUnit">天後考試</div>
+      </div>
+      <div class="exam-info">
+        <div class="exam-line" id="examDateLine">考試：<b>2027 年 7 月 4 日</b></div>
+        <div class="exam-line" id="regDateLine">報名：<b>2027/4/26</b>起，<b>5/6</b>截止</div>
+        <div class="exam-line" id="regLine">計算中…</div>
+        <div class="exam-edit-row">
+          <button type="button" class="exam-edit-btn" id="examEditBtn">✎ 編輯日期</button><span class="exam-hint">可自己改、可回復</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card group-exam">
+    <p class="card-title">法規閃卡 · 第 5～18 條</p>
+    <div class="flip-wrap">
+      <div class="flip-card" id="flipCard">
+        <div class="flip-face flip-front">
+          <div class="fc-article" id="fcArticleFront">載入中…</div>
+          <div class="fc-question" id="fcQuestion"></div>
+          <div class="fc-hint">先自己想一想，點卡片看白話解釋</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="fc-article" id="fcArticleBack"></div>
+          <div class="fc-plain" id="fcPlain"></div>
+          <div class="fc-example" id="fcExample"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button type="button" class="small-btn" id="fcPrevBtn">◀ 上一張</button><span class="fc-count" id="fcCount"></span><button type="button" class="small-btn" id="fcNextBtn">下一張 ▶</button>
+    </div>
+    <button type="button" class="law-open-btn" id="lawOpenBtn">📖 完整法規（本法＋細則）</button>
+  </div>
+
+  <div class="card group-exam card-quiz">
+    <p class="card-title">考題測試 · 近十年歷屆考題</p>
+    <div class="quiz-card-text" id="quizCardStatus">題庫共 <b>583 題</b>歷屆學科考題，每次隨機抽 <b>20 題</b>，點答案馬上知道對錯。</div>
+    <button type="button" class="quiz-open-btn" id="quizOpenBtn">✎ 開始做題</button>
+    <div class="note">單選 1 分、複選 2 分（全對才給分），做完算分數。</div>
+  </div>
+
+
+
+  <div class="foot">常亮（設定一次）：設定 → 螢幕顯示與亮度 → 自動鎖定 → 永不；Safari 分享 → 加入主畫面，插電放著即可。
+    <button type="button" class="night-btn" id="nightBtn">🌙 夜間變暗：自動（22:00–06:00）</button><br>
+    <span class="foot-warn">不要清除 Safari 網站資料，否則筆記、相框照片和自己改的設定會全部消失。</span></div>
+</div>
+
+<!-- 考試倒數編輯（存在這台 iPad，改完不用回來重做） -->
+<div class="ex-overlay" id="examOverlay">
+  <div class="ex-inner">
+    <p class="ex-title">編輯考試倒數</p>
+    <p class="ex-sub">改好按「儲存」，倒數天數馬上重算，重新整理也還在。日期選不了時，用下面打字那格，照「年-月-日」打，例如 2027-07-04。</p>
+
+    <label class="ex-label" for="exName">考試名稱</label>
+    <input type="text" class="ex-input" id="exName" value="職安甲級考試">
+
+    <label class="ex-label" for="exExamDate">考試日期</label>
+    <input type="date" class="ex-input" id="exExamDate" value="2027-07-04">
+    <div class="ex-text-fallback">
+      <p class="ex-fallback-label">打字輸入考試日期（年-月-日）</p>
+      <input type="text" class="ex-input" id="exExamDateText" value="2027-07-04" placeholder="2027-07-04">
+    </div>
+
+    <label class="ex-label" for="exRegDate">報名日期（開始報名）</label>
+    <input type="date" class="ex-input" id="exRegDate" value="2027-04-26">
+    <div class="ex-text-fallback">
+      <p class="ex-fallback-label">打字輸入報名日期（年-月-日）</p>
+      <input type="text" class="ex-input" id="exRegDateText" value="2027-04-26" placeholder="2027-04-26">
+    </div>
+
+    <label class="ex-label" for="exRegEndDate">報名截止日期</label>
+    <input type="date" class="ex-input" id="exRegEndDate" value="2027-05-06">
+    <div class="ex-text-fallback">
+      <p class="ex-fallback-label">打字輸入報名截止日期（年-月-日）</p>
+      <input type="text" class="ex-input" id="exRegEndDateText" value="2027-05-06" placeholder="2027-05-06">
+    </div>
+
+    <div class="ex-toolbar">
+      <button type="button" class="small-btn ex-save" id="exSaveBtn">儲存</button>
+      <button type="button" class="small-btn" id="exCancelBtn">取消</button>
+      <button type="button" class="small-btn" id="exResetBtn">回復預設</button>
+    </div>
+    <div id="exMsg"></div>
+    <p class="ex-sub">改好的日期只存在這台 iPad；清 Safari 資料會回到預設（2027 年 7 月 4 日考試）。</p>
+  </div>
+</div>
+
+<!-- 課堂筆記本全螢幕編輯 -->
+<div class="nb-overlay" id="nbOverlay">
+  <div class="nb-inner">
+    <div class="nb-head">
+      <div class="nb-head-title"><input type="text" id="nbTitle" value=""></div>
+      <div class="nb-head-close"><button type="button" class="small-btn" id="nbCloseBtn">關閉 ✕</button></div>
+    </div>
+    <div class="nb-meta" id="nbMeta">載入中…</div>
+    <textarea id="nbBody" placeholder="上課重點打在這裡…&#10;打字會自動存在這台 iPad，不用按儲存。"></textarea>
+    <div class="nb-toolbar">
+      <button type="button" class="small-btn" id="nbPrevDayBtn">◀ 前一天</button>
+      <button type="button" class="small-btn" id="nbTodayBtn">回到今天</button>
+      <button type="button" class="small-btn" id="nbNextDayBtn">後一天 ▶</button>
+      <button type="button" class="small-btn" id="nbCopyBtn">複製全部</button>
+      <button type="button" class="small-btn nb-danger" id="nbClearBtn">清空</button>
+    </div>
+    <div class="nb-confirm" id="nbConfirm">
+      確定要清空這一天的筆記嗎？清掉就找不回來了。
+      <br>
+      <button type="button" class="small-btn nb-danger" id="nbClearYesBtn">確定清空</button>
+      <button type="button" class="small-btn" id="nbClearNoBtn">不要，留著</button>
+    </div>
+    <div id="nbMsg"></div>
+    <div class="nb-meta">筆記只存在這台 iPad（依日期分開存）。下課後按「複製全部」，複製出來，用手機或電腦保存；清 Safari 資料或換機器，筆記會不見。</div>
+  </div>
+</div>
+
+<!-- 考題測試全螢幕 -->
+<div class="quiz-overlay" id="quizOverlay">
+  <div class="quiz-inner">
+    <div class="quiz-head">
+      <div class="quiz-head-title">考題測試 · 歷屆考題</div>
+      <div class="quiz-head-close"><button type="button" class="small-btn" id="quizCloseBtn">關閉 ✕</button></div>
+    </div>
+    <div id="quizProgress"></div>
+    <div id="quizSource"></div>
+    <div id="quizQuestion"></div>
+    <div id="quizOptions"></div>
+    <div id="quizExplain"></div>
+    <div class="quiz-toolbar">
+      <button type="button" class="small-btn quiz-next" id="quizConfirmBtn" style="display:none;">確定答案 ✓</button>
+      <button type="button" class="small-btn quiz-next" id="quizNextBtn" style="display:none;">下一題 ▶</button>
+      <button type="button" class="small-btn quiz-next" id="quizRestartBtn" style="display:none;">再做一次</button>
+    </div>
+  </div>
+</div>
+
+<!-- 網路廣播選台（全螢幕；關閉回首頁，廣播繼續播） -->
+<div class="radio-overlay" id="radioOverlay">
+  <div class="radio-inner">
+    <div class="radio-head">
+      <div class="radio-head-title">📻 網路廣播 · 選台</div>
+      <div class="radio-head-close"><button type="button" class="small-btn" id="radioCloseBtn">關閉 ✕</button></div>
+    </div>
+    <div class="radio-grid">
+      <button type="button" class="radio-btn" data-radio="0">ICRT<span class="radio-sub">英文音樂 FM100.1</span></button>
+      <button type="button" class="radio-btn" data-radio="1">警廣<span class="radio-sub">全國治安交通網</span></button>
+      <button type="button" class="radio-btn" data-radio="2">九八新聞台<span class="radio-sub">新聞談話 FM98.1</span></button>
+      <button type="button" class="radio-btn" data-radio="3">飛碟電台<span class="radio-sub">音樂談話 FM92.1</span></button>
+      <button type="button" class="radio-btn" data-radio="4">台中廣播<span class="radio-sub">台中在地 FM100.7</span></button>
+    </div>
+    <button type="button" class="radio-stop-btn" id="radioStopBtn">■ 停止播放</button>
+    <div id="radioStatus">點一台就播，再點同一台就停。</div>
+    <div class="radio-note">按「關閉」回首頁，廣播會繼續播，首頁的廣播按鈕會變色提醒。</div>
+    <div class="radio-toolbar">
+      <button type="button" class="small-btn" id="radioCloseBtn2">關閉，回首頁</button>
+    </div>
+    <audio id="radioAudio" preload="none"></audio>
+  </div>
+</div>
+
+<!-- 天氣編輯地區 -->
+<div class="ex-overlay" id="wxOverlay">
+  <div class="ex-inner">
+    <p class="ex-title" style="color:#d4d4d4;">編輯天氣地區</p>
+    <p class="ex-sub">點你住的城市，天氣馬上換過去，選一次就記住，重新整理不用重選。</p>
+    <div class="city-grid" id="cityGrid"></div>
+    <div style="clear:both;"></div>
+    <div class="ex-toolbar">
+      <button type="button" class="small-btn" id="wxCancelBtn">取消</button>
+    </div>
+    <div id="wxPickMsg"></div>
+  </div>
+</div>
+
+<!-- 電子相框選單：選照片 / 全螢幕看照片（關閉回首頁） -->
+<div class="frame-menu-overlay" id="frameMenuOverlay">
+  <div class="frame-menu-inner">
+    <div class="frame-menu-head">
+      <div class="frame-menu-title">🖼 電子相框</div>
+      <div class="frame-menu-close"><button type="button" class="small-btn" id="frameMenuCloseBtn">關閉 ✕</button></div>
+    </div>
+    <div id="frameMenuStatus">還沒有照片，先點「選照片」多選幾張，選完會記住。</div>
+    <div class="frame-menu-grid">
+      <label class="frame-menu-btn pick" for="photoInput">＋ 選照片<span class="frame-menu-sub">從相簿多選幾張，選完會記住</span></label>
+      <button type="button" class="frame-menu-btn" id="frameFullBtn">全螢幕看照片<span class="frame-menu-sub">放大整個螢幕輪播，每 10 秒換一張</span></button>
+    </div>
+    <div class="frame-menu-toolbar">
+      <button type="button" class="small-btn" id="frameMenuCloseBtn2">關閉，回首頁</button>
+    </div>
+  </div>
+</div>
+
+<!-- 電子相框全螢幕輪播（點一下回首頁） -->
+<div class="photo-overlay" id="photoOverlay">
+  <img id="photoImgA" alt="">
+  <img id="photoImgB" alt="">
+  <div class="photo-manage">
+    <button type="button" class="small-btn" id="frameDeleteBtn">刪這張</button><button type="button" class="small-btn" id="frameClearBtn">全部清除</button>
+  </div>
+  <div class="photo-caption" id="photoCaption"></div>
+</div>
+
+<!-- 完整法規（全文內嵌，離線可查） -->
+<div class="law-overlay" id="lawOverlay">
+  <div class="law-sticky">
+    <div class="law-sticky-row">
+      <div class="law-sticky-search"><input type="text" id="lawSearch" placeholder="搜尋關鍵字，例如：霸凌、安全帶、罰鍰"></div>
+      <div class="law-sticky-btns">
+        <button type="button" class="small-btn" id="lawSearchBtn">搜尋</button><button type="button" class="small-btn" id="lawClearSearchBtn">看全部</button><button type="button" class="small-btn" id="lawTopBtn2">▲ 回到頂部</button><button type="button" class="small-btn law-sticky-close" id="lawCloseBtn">關閉 ✕</button>
+      </div>
+    </div>
+  </div>
+  <div class="law-inner">
+    <div class="nb-head">
+      <div class="nb-head-title"><p class="law-title">完整法規</p></div>
+    </div>
+    <p class="law-version">《職業安全衛生法》本法全文 61 條（第 1～55 條，含 15-1、22-1～22-3、27-1、51-1 與第二章之一「職場霸凌之防治」），民國 114 年 12 月 19 日修正公布、115 年 7 月 1 日施行；《職業安全衛生法施行細則》全文 56 條（第 1～54 條，含 36-1、46-1），民國 115 年 6 月 26 日修正發布、115 年 7 月 1 日施行。來源：法務部全國法規資料庫（law.moj.gov.tw）。全文已寫進這一頁，不用連網路也能查；法規若再修訂，回來更新這一頁即可。</p>
+    <div class="law-tools">
+      <div id="lawMsg"></div>
+      <div class="law-toc" id="lawToc"></div>
+      <div class="law-font-row">字體大小：
+        <button type="button" class="small-btn" id="lawFontSmallBtn">小</button>
+        <button type="button" class="small-btn" id="lawFontMidBtn">中</button>
+        <button type="button" class="small-btn" id="lawFontBigBtn">大</button>
+        <button type="button" class="small-btn" id="lawFontHugeBtn">特大</button>
+      </div>
+    </div>
+    <div id="lawBody"></div>
+    <div class="law-top-row">
+      <button type="button" class="small-btn" id="lawTopBtn">▲ 回到最上面</button>
+      <button type="button" class="small-btn" id="lawCloseBtn2">關閉法規 ✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var WEEK = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  var QUOTES = [
+    "慢慢來，比較快；穩穩走，走得遠。",
+    "今天多懂一條，明天少怕一點。",
+    "不怕慢，只怕站著不動。",
+    "把今天過好，就是最好的準備。",
+    "努力不一定馬上看見，但不會白費。",
+    "先完成，再完美。",
+    "比昨天多前進一點，就夠了。",
+    "困難是暫時的，放棄才是長久的。",
+    "心穩了，路就穩了。",
+    "一步一步來，山也會被走完。",
+    "今天的堅持，是明天的底氣。",
+    "不用跟別人比，跟昨天的自己比。",
+    "休息是為了走更遠的路。",
+    "把小事做好，大事自然成。",
+    "相信自己，你已經走了這麼遠。",
+    "讀懂一頁，勝過翻完一本。",
+    "耐心，是最厲害的本事。",
+    "天天進步一點點，一年就很不一樣。",
+    "遇到不會的，正是學會的開始。",
+    "先深呼吸，再想辦法。",
+    "好好照顧自己，也是認真生活。",
+    "夢想不怕晚，怕的是不敢開始。",
+    "今天辛苦了，明天繼續加油。",
+    "把擔心換成行動，心就安了。",
+    "穩紮穩打，考試就不怕。",
+    "你付出的時間，都在幫你累積實力。",
+    "不急、不慌、不放棄。",
+    "每一次複習，都讓記憶更牢。",
+    "路再長，走下去就會到。",
+    "保持好奇，學習就不無聊。",
+    "今天也要對自己好一點。"
+  ];
+  function dailyQuote(now) {
+    var epochDays = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    return QUOTES[((epochDays % QUOTES.length) + QUOTES.length) % QUOTES.length];
+  }
+
+  function dayDiff(target) {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var t = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+    return Math.round((t.getTime() - today.getTime()) / 86400000);
+  }
+
+  /* ===== 考試倒數（可在頁面裡自己編輯，存這台 iPad） ===== */
+  var EXAM_DEFAULTS = {
+    name: "職安甲級考試",
+    exam: "2027-07-04",
+    regStart: "2027-04-26",
+    regEnd: "2027-05-06"
+  };
+  var examConfig = {
+    name: EXAM_DEFAULTS.name,
+    exam: EXAM_DEFAULTS.exam,
+    regStart: EXAM_DEFAULTS.regStart,
+    regEnd: EXAM_DEFAULTS.regEnd
+  };
+
+  function parseDateStr(str) {
+    if (!str) { return null; }
+    var parts = String(str).replace(/^\s+|\s+$/g, "").split("-");
+    if (parts.length !== 3) { return null; }
+    var y = parseInt(parts[0], 10);
+    var m = parseInt(parts[1], 10);
+    var d = parseInt(parts[2], 10);
+    if (isNaN(y) || isNaN(m) || isNaN(d)) { return null; }
+    if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) { return null; }
+    var date = new Date(y, m - 1, d);
+    if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) { return null; }
+    return date;
+  }
+  function fmtDateStr(date) {
+    return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+  }
+  function fmtDateChinese(date) {
+    return date.getFullYear() + " 年 " + (date.getMonth() + 1) + " 月 " + date.getDate() + " 日";
+  }
+  function examLoadConfig() {
+    try {
+      var raw = window.localStorage.getItem("ipad-exam-countdown");
+      if (!raw) { return; }
+      var data = JSON.parse(raw);
+      if (!data) { return; }
+      if (data.name) { examConfig.name = String(data.name); }
+      if (parseDateStr(data.exam)) { examConfig.exam = fmtDateStr(parseDateStr(data.exam)); }
+      if (parseDateStr(data.regStart)) { examConfig.regStart = fmtDateStr(parseDateStr(data.regStart)); }
+      if (data.regEnd === "") { examConfig.regEnd = ""; }
+      else if (parseDateStr(data.regEnd)) { examConfig.regEnd = fmtDateStr(parseDateStr(data.regEnd)); }
+    } catch (e) { /* 存不了就用預設，不擋畫面 */ }
+  }
+  function examSaveConfig() {
+    try {
+      window.localStorage.setItem("ipad-exam-countdown", JSON.stringify(examConfig));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function updateCountdown() {
+    var exam = parseDateStr(examConfig.exam) || parseDateStr(EXAM_DEFAULTS.exam);
+    var regStart = parseDateStr(examConfig.regStart);
+    var regEnd = parseDateStr(examConfig.regEnd);
+    var dExam = dayDiff(exam);
+    var el = document.getElementById("examDays");
+    var unit = document.getElementById("examUnit");
+    var reg = document.getElementById("regLine");
+
+    document.getElementById("examTitle").textContent = examConfig.name + "倒數";
+    document.getElementById("examDateLine").innerHTML =
+      "考試：<b>" + fmtDateChinese(exam) + "</b>";
+    document.getElementById("regDateLine").innerHTML = regStart ?
+      "報名：<b>" + regStart.getFullYear() + "/" + (regStart.getMonth() + 1) + "/" + regStart.getDate() + "</b>起" +
+        (regEnd ? "，<b>" + (regEnd.getMonth() + 1) + "/" + regEnd.getDate() + "</b>截止" : "") :
+      "報名：<b>未設定</b>";
+
+    if (dExam > 0) { el.innerHTML = dExam; unit.innerHTML = "天後考試"; }
+    else if (dExam === 0) { el.innerHTML = "0"; unit.innerHTML = "就是今天考試"; }
+    else { el.innerHTML = Math.abs(dExam); unit.innerHTML = "天前已考完"; }
+
+    if (dExam === 0) { reg.innerHTML = "今天考試，加油！"; }
+    else if (dExam < 0) { reg.innerHTML = "考試已過 " + Math.abs(dExam) + " 天"; }
+    else if (!regStart) { reg.innerHTML = "專心準備考試"; }
+    else if (dayDiff(regStart) > 0) { reg.innerHTML = "距離開始報名還有 " + dayDiff(regStart) + " 天"; }
+    else if (regEnd && dayDiff(regEnd) >= 0) {
+      reg.innerHTML = "現在正在報名，" + (regEnd.getMonth() + 1) + " 月 " + regEnd.getDate() + " 日截止！";
+    }
+    else if (!regEnd) { reg.innerHTML = "報名已開始，專心準備考試"; }
+    else { reg.innerHTML = "報名已結束，專心準備考試"; }
+  }
+
+  /* 編輯畫面：日期選擇器與打字輸入互相同步（舊 Safari 備援） */
+  var EXAM_FIELDS = [
+    { dateId: "exExamDate", textId: "exExamDateText", label: "考試日期" },
+    { dateId: "exRegDate", textId: "exRegDateText", label: "報名日期" },
+    { dateId: "exRegEndDate", textId: "exRegEndDateText", label: "報名截止日期" }
+  ];
+  function examFillField(field, value) {
+    document.getElementById(field.dateId).value = value || "";
+    document.getElementById(field.textId).value = value || "";
+  }
+  function examFillForm(cfg) {
+    document.getElementById("exName").value = cfg.name;
+    examFillField(EXAM_FIELDS[0], cfg.exam);
+    examFillField(EXAM_FIELDS[1], cfg.regStart);
+    examFillField(EXAM_FIELDS[2], cfg.regEnd);
+  }
+  function examFieldValue(field) {
+    var textVal = document.getElementById(field.textId).value.replace(/^\s+|\s+$/g, "");
+    var dateVal = document.getElementById(field.dateId).value;
+    return textVal || dateVal || "";
+  }
+  (function examWireFields() {
+    var i;
+    for (i = 0; i < EXAM_FIELDS.length; i += 1) {
+      (function (field) {
+        var dateEl = document.getElementById(field.dateId);
+        var textEl = document.getElementById(field.textId);
+        dateEl.onchange = function () { if (dateEl.value) { textEl.value = dateEl.value; } };
+        dateEl.oninput = dateEl.onchange;
+        textEl.oninput = function () {
+          var parsed = parseDateStr(textEl.value);
+          if (parsed) { dateEl.value = fmtDateStr(parsed); }
+        };
+      })(EXAM_FIELDS[i]);
+    }
+  })();
+
+  document.getElementById("examEditBtn").onclick = function () {
+    examFillForm(examConfig);
+    document.getElementById("exMsg").innerHTML = "";
+    document.getElementById("examOverlay").className = "ex-overlay open";
+    document.getElementById("examOverlay").scrollTop = 0;
+  };
+  document.getElementById("exCancelBtn").onclick = function () {
+    document.getElementById("examOverlay").className = "ex-overlay";
+  };
+  document.getElementById("exResetBtn").onclick = function () {
+    examFillForm(EXAM_DEFAULTS);
+    document.getElementById("exMsg").innerHTML = "已填回預設（2027 年 7 月 4 日考試），按「儲存」才會生效。";
+  };
+  document.getElementById("exSaveBtn").onclick = function () {
+    var msg = document.getElementById("exMsg");
+    var name = document.getElementById("exName").value.replace(/^\s+|\s+$/g, "");
+    var examStr = examFieldValue(EXAM_FIELDS[0]);
+    var regStr = examFieldValue(EXAM_FIELDS[1]);
+    var regEndStr = examFieldValue(EXAM_FIELDS[2]);
+    var exam = parseDateStr(examStr);
+    var regStart = parseDateStr(regStr);
+    var regEnd = regEndStr ? parseDateStr(regEndStr) : null;
+
+    if (!name) { msg.innerHTML = "考試名稱不能空白，請打上名稱再儲存。"; return; }
+    if (!exam) { msg.innerHTML = "考試日期看不懂，請照「年-月-日」打，例如 2027-07-04。"; return; }
+    if (!regStart) { msg.innerHTML = "報名日期看不懂，請照「年-月-日」打，例如 2027-04-26。"; return; }
+    if (regEndStr && !regEnd) { msg.innerHTML = "報名截止日期看不懂，請照「年-月-日」打，例如 2027-05-06；不想填可以清空。"; return; }
+    if (regEnd && regEnd.getTime() < regStart.getTime()) {
+      msg.innerHTML = "報名截止日期比開始報名還早，請檢查一下再儲存。"; return;
+    }
+    if (regStart.getTime() > exam.getTime()) {
+      msg.innerHTML = "報名日期比考試日期還晚，請檢查一下再儲存。"; return;
+    }
+
+    examConfig = {
+      name: name,
+      exam: fmtDateStr(exam),
+      regStart: fmtDateStr(regStart),
+      regEnd: regEnd ? fmtDateStr(regEnd) : ""
+    };
+    var saved = examSaveConfig();
+    updateCountdown();
+    if (saved) {
+      document.getElementById("examOverlay").className = "ex-overlay";
+    } else {
+      msg.innerHTML = "已套用新日期，但這台 iPad 現在存不起來（可能是無痕模式或空間不足），重新整理後會回到舊日期。";
+    }
+  };
+  examLoadConfig();
+
+  function updateClock() {
+    var now = new Date();
+    document.getElementById("clock").innerHTML =
+      pad(now.getHours()) + ":" + pad(now.getMinutes()) +
+      '<span class="sec">:' + pad(now.getSeconds()) + "</span>";
+    document.getElementById("dateLine").innerHTML =
+      now.getFullYear() + " 年 " + (now.getMonth() + 1) + " 月 " + now.getDate() + " 日";
+    document.getElementById("weekLine").innerHTML = WEEK[now.getDay()];
+    document.getElementById("greetLine").innerHTML = dailyQuote(now);
+  }
+
+  function wxText(code) {
+    if (code === 0) return "晴天";
+    if (code === 1 || code === 2) return "多雲";
+    if (code === 3) return "陰天";
+    if (code === 45 || code === 48) return "有霧";
+    if (code >= 51 && code <= 57) return "毛毛雨";
+    if (code >= 61 && code <= 67) return "下雨";
+    if (code >= 71 && code <= 77) return "下雪";
+    if (code >= 80 && code <= 82) return "陣雨";
+    if (code === 85 || code === 86) return "陣雪";
+    if (code >= 95) return "雷雨";
+    return "天氣不明";
+  }
+
+  function round1(n) {
+    if (n === null || n === undefined || isNaN(n)) return "--";
+    return Math.round(n * 10) / 10;
+  }
+
+  function wxApply(data, when, isCache) {
+    var cur = data.current || {};
+    var daily = data.daily || {};
+    document.getElementById("wxTemp").innerHTML = round1(cur.temperature_2m) + "°";
+    document.getElementById("wxCond").innerHTML = wxText(cur.weather_code);
+    var hi = daily.temperature_2m_max ? daily.temperature_2m_max[0] : null;
+    var lo = daily.temperature_2m_min ? daily.temperature_2m_min[0] : null;
+    var rain = daily.precipitation_probability_max ? daily.precipitation_probability_max[0] : null;
+    document.getElementById("wxHiLo").innerHTML =
+      "最高 <b>" + round1(hi) + "°</b> ／ 最低 <b>" + round1(lo) + "°</b>";
+    document.getElementById("wxRain").innerHTML =
+      "降雨機率 <b>" + (rain === null || rain === undefined ? "--" : rain) + "%</b>" +
+      (rain !== null && rain !== undefined && rain >= 50 ? "，出門記得帶傘" : "");
+    document.getElementById("wxHum").innerHTML =
+      "濕度 <b>" + (cur.relative_humidity_2m === undefined ? "--" : cur.relative_humidity_2m) + "%</b>" +
+      "　體感 <b>" + round1(cur.apparent_temperature) + "°</b>";
+    document.getElementById("wxStatus").innerHTML = isCache ?
+      "最後更新 " + pad(when.getHours()) + ":" + pad(when.getMinutes()) + "（非即時）" :
+      "Open-Meteo · 更新 " + pad(when.getHours()) + ":" + pad(when.getMinutes());
+  }
+  function wxShowCached() {
+    try {
+      var raw = window.localStorage.getItem("ipad-weather-last");
+      if (!raw) { return false; }
+      var saved = JSON.parse(raw);
+      if (!saved || !saved.data || !saved.time) { return false; }
+      if ((saved.city || "台北") !== wxCity.name) { return false; }
+      wxApply(saved.data, new Date(saved.time), true);
+      return true;
+    } catch (e) { return false; }
+  }
+  function wxFail() {
+    if (!wxShowCached()) {
+      document.getElementById("wxStatus").innerHTML = "天氣讀取失敗，請檢查 Wi-Fi，等一下會自動再試。";
+      document.getElementById("wxCond").innerHTML = "讀不到天氣";
+    }
+  }
+  var WX_CITIES = [
+    { name: "基隆", lat: 25.1276, lon: 121.7392 },
+    { name: "台北", lat: 25.033, lon: 121.5654 },
+    { name: "新北", lat: 25.0169, lon: 121.4628 },
+    { name: "桃園", lat: 24.9936, lon: 121.301 },
+    { name: "新竹市", lat: 24.8036, lon: 120.9686 },
+    { name: "新竹縣", lat: 24.8387, lon: 121.0177 },
+    { name: "苗栗", lat: 24.5602, lon: 120.8214 },
+    { name: "台中", lat: 24.1372, lon: 120.6869 },
+    { name: "彰化", lat: 24.0518, lon: 120.5161 },
+    { name: "南投", lat: 23.9609, lon: 120.9719 },
+    { name: "雲林", lat: 23.7092, lon: 120.4313 },
+    { name: "嘉義市", lat: 23.4801, lon: 120.4491 },
+    { name: "嘉義縣", lat: 23.4518, lon: 120.2555 },
+    { name: "台南", lat: 22.9999, lon: 120.227 },
+    { name: "高雄", lat: 22.6203, lon: 120.312 },
+    { name: "屏東", lat: 22.6762, lon: 120.4942 },
+    { name: "宜蘭", lat: 24.7021, lon: 121.7378 },
+    { name: "花蓮", lat: 23.9872, lon: 121.6016 },
+    { name: "台東", lat: 22.7554, lon: 121.1444 },
+    { name: "澎湖", lat: 23.5711, lon: 119.5793 },
+    { name: "金門", lat: 24.4321, lon: 118.3171 },
+    { name: "馬祖", lat: 26.1605, lon: 119.9499 }
+  ];
+  var wxCity = WX_CITIES[1];
+  (function wxLoadCity() {
+    try {
+      var raw = window.localStorage.getItem("ipad-weather-city");
+      if (!raw) { return; }
+      var data = JSON.parse(raw);
+      var i;
+      for (i = 0; i < WX_CITIES.length; i += 1) {
+        if (data && data.name === WX_CITIES[i].name) { wxCity = WX_CITIES[i]; return; }
+      }
+    } catch (e) { /* 用預設台北 */ }
+  })();
+  function wxApplyTitle() {
+    document.getElementById("wxTitle").innerHTML = wxCity.name + "天氣";
+  }
+  function loadWeather() {
+    wxApplyTitle();
+    var city = wxCity;
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + city.lat + "&longitude=" + city.lon + "" +
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code" +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&timezone=Asia%2FTaipei&forecast_days=1";
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", url, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          var now = new Date();
+          wxApply(data, now, false);
+          try {
+            window.localStorage.setItem("ipad-weather-last",
+              JSON.stringify({ data: data, time: now.getTime(), city: city.name }));
+          } catch (e2) { /* 存不了不影響顯示 */ }
+        } catch (e) { wxFail(); }
+      } else { wxFail(); }
+    };
+    xhr.onerror = function () { wxFail(); };
+    xhr.send();
+  }
+
+  (function wxWirePicker() {
+    var grid = document.getElementById("cityGrid");
+    var html = "", i;
+    for (i = 0; i < WX_CITIES.length; i += 1) {
+      html += '<button type="button" class="city-btn" data-city="' + i + '">' + WX_CITIES[i].name + "</button>";
+    }
+    grid.innerHTML = html;
+    var btns = grid.getElementsByTagName("button");
+    function markCurrent() {
+      var j;
+      for (j = 0; j < btns.length; j += 1) {
+        btns[j].className = (WX_CITIES[j].name === wxCity.name) ? "city-btn current" : "city-btn";
+      }
+    }
+    for (i = 0; i < btns.length; i += 1) {
+      btns[i].onclick = (function (idx) {
+        return function () {
+          wxCity = WX_CITIES[idx];
+          var saved = true;
+          try {
+            window.localStorage.setItem("ipad-weather-city",
+              JSON.stringify({ name: wxCity.name, lat: wxCity.lat, lon: wxCity.lon }));
+          } catch (e) { saved = false; }
+          wxApplyTitle();
+          document.getElementById("wxCond").innerHTML = "讀取中…";
+          document.getElementById("wxStatus").innerHTML = saved ?
+            "已換成" + wxCity.name + "，記住了，重新整理不用重選。天氣讀取中…" :
+            "已換成" + wxCity.name + "，但這台 iPad 現在存不起來，重新整理會回到舊地區。";
+          document.getElementById("wxOverlay").className = "ex-overlay";
+          loadWeather();
+        };
+      })(i);
+    }
+    document.getElementById("wxEditBtn").onclick = function () {
+      markCurrent();
+      document.getElementById("wxOverlay").className = "ex-overlay open";
+      document.getElementById("wxOverlay").scrollTop = 0;
+    };
+    document.getElementById("wxCancelBtn").onclick = function () {
+      document.getElementById("wxOverlay").className = "ex-overlay";
+    };
+  })();
+
+  /* ===== 農曆（離線換算，1900-2100 對照表）與節氣 ===== */
+  var LUNAR_INFO = [
+    0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+    0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+    0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+    0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+    0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+    0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+    0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+    0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+    0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+    0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+    0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+    0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+    0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+    0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+    0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+    0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+    0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+    0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+    0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+    0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+    0x0d520
+  ];
+  function lunarLeapMonth(y) { return LUNAR_INFO[y - 1900] & 0xf; }
+  function lunarLeapDays(y) {
+    if (lunarLeapMonth(y)) { return (LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29; }
+    return 0;
+  }
+  function lunarMonthDays(y, m) { return (LUNAR_INFO[y - 1900] & (0x10000 >> m)) ? 30 : 29; }
+  function lunarYearDays(y) {
+    var sum = 348, i;
+    for (i = 0x8000; i > 0x8; i >>= 1) {
+      if (LUNAR_INFO[y - 1900] & i) { sum += 1; }
+    }
+    return sum + lunarLeapDays(y);
+  }
+  function solarToLunar(dateObj) {
+    var offset = Math.round((Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()) - Date.UTC(1900, 0, 31)) / 86400000);
+    var y = 1900, yd, leap, isLeap = false, m = 1, md;
+    while (y < 2101) {
+      yd = lunarYearDays(y);
+      if (offset < yd) { break; }
+      offset -= yd; y += 1;
+    }
+    leap = lunarLeapMonth(y);
+    while (m < 13) {
+      if (leap > 0 && m === leap + 1 && !isLeap) {
+        m -= 1; isLeap = true; md = lunarLeapDays(y);
+      } else {
+        md = lunarMonthDays(y, m);
+      }
+      if (isLeap && m === leap + 1) { isLeap = false; }
+      if (offset < md) { break; }
+      offset -= md; m += 1;
+    }
+    return { year: y, month: m, day: offset + 1, isLeap: isLeap, monthDays: md };
+  }
+  var GAN = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+  var ZHI = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+  var ANIMAL = ["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
+  var LUNAR_MONTH = ["正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月"];
+  var LUNAR_DAY = ["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十",
+    "十一","十二","十三","十四","十五","十六","十七","十八","十九","二十",
+    "廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
+
+  /* 節氣日期表（2026-2028，台灣時間）：[月, 日]，順序小寒起 */
+  var TERM_NAMES = ["小寒","大寒","立春","雨水","驚蟄","春分","清明","穀雨","立夏","小滿","芒種","夏至",
+    "小暑","大暑","立秋","處暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至"];
+  var TERM_DATES = {
+    "2026": [[1,5],[1,20],[2,4],[2,18],[3,5],[3,20],[4,5],[4,20],[5,5],[5,21],[6,5],[6,21],[7,7],[7,23],[8,7],[8,23],[9,7],[9,23],[10,8],[10,23],[11,7],[11,22],[12,7],[12,22]],
+    "2027": [[1,5],[1,20],[2,4],[2,19],[3,6],[3,21],[4,5],[4,20],[5,6],[5,21],[6,6],[6,21],[7,7],[7,23],[8,8],[8,23],[9,8],[9,23],[10,8],[10,23],[11,7],[11,22],[12,7],[12,22]],
+    "2028": [[1,6],[1,20],[2,4],[2,19],[3,5],[3,20],[4,4],[4,19],[5,5],[5,20],[6,5],[6,21],[7,6],[7,22],[8,7],[8,22],[9,7],[9,22],[10,8],[10,23],[11,7],[11,22],[12,6],[12,21]]
+  };
+  function nextSolarTerm(now) {
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var y, i, list, d;
+    for (y = now.getFullYear(); y <= now.getFullYear() + 1; y += 1) {
+      list = TERM_DATES[String(y)];
+      if (!list) { continue; }
+      for (i = 0; i < list.length; i += 1) {
+        d = new Date(y, list[i][0] - 1, list[i][1]);
+        if (d.getTime() >= today.getTime()) {
+          return { name: TERM_NAMES[i], date: d, days: Math.round((d.getTime() - today.getTime()) / 86400000) };
+        }
+      }
+    }
+    return null;
+  }
+  function updateLunar() {
+    var now = new Date();
+    var lu = solarToLunar(now);
+    var gz = GAN[(lu.year - 4) % 10] + ZHI[(lu.year - 4) % 12];
+    var animal = ANIMAL[(lu.year - 4) % 12];
+    document.getElementById("lunarLine").innerHTML =
+      "農曆 " + gz + animal + "年 " + (lu.isLeap ? "閏" : "") + LUNAR_MONTH[lu.month - 1] + LUNAR_DAY[lu.day - 1];
+    var term = nextSolarTerm(now);
+    if (term) {
+      document.getElementById("termLine").innerHTML = term.days === 0 ?
+        "今天是節氣「" + term.name + "」" :
+        "下一個節氣「" + term.name + "」" + (term.date.getMonth() + 1) + " 月 " + term.date.getDate() + " 日，還有 " + term.days + " 天";
+    } else {
+      document.getElementById("termLine").innerHTML = "";
+    }
+    var nextFirst = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    document.getElementById("moonLine").innerHTML =
+      "距離下個月1號（" + (nextFirst.getMonth() + 1) + "月1日）還有 " + dayDiff(nextFirst) + " 天";
+  }
+
+  /* ===== 電子相框（縮小後存這台 iPad，重新整理不用重選，不上傳） ===== */
+  var framePhotos = [];
+  var frameIndex = 0;
+  var frameOpen = false;
+  var frameTimer = null;
+  var frameFrontIsA = true;
+  var FRAME_MAX = 30;
+  function frameSetStatus(text) {
+    document.getElementById("frameStatus").innerHTML = text;
+    var menuStatus = document.getElementById("frameMenuStatus");
+    if (menuStatus) { menuStatus.innerHTML = text; }
+  }
+  function frameSave() {
+    try {
+      window.localStorage.setItem("ipad-frame-photos", JSON.stringify(framePhotos));
+      return true;
+    } catch (e) { return false; }
+  }
+  function frameLoad() {
+    try {
+      var raw = window.localStorage.getItem("ipad-frame-photos");
+      if (!raw) { return; }
+      var data = JSON.parse(raw);
+      if (data && data.length) {
+        var i;
+        for (i = 0; i < data.length; i += 1) {
+          if (typeof data[i] === "string" && data[i].indexOf("data:image") === 0) {
+            framePhotos.push(data[i]);
+          }
+        }
+      }
+    } catch (e) { framePhotos = []; }
+  }
+  function frameCardStatus() {
+    if (!framePhotos.length) {
+      document.getElementById("frameStatus").innerHTML = "點電子相框選照片，選一次記住。";
+      document.getElementById("frameMenuStatus").innerHTML = "還沒有照片，先點「選照片」多選幾張，選完會記住。";
+    } else {
+      document.getElementById("frameStatus").innerHTML = "已記住 " + framePhotos.length + " 張，點電子相框全螢幕輪播。";
+      document.getElementById("frameMenuStatus").innerHTML = "已記住 " + framePhotos.length +
+        " 張，點「全螢幕看照片」放大輪播；想加照片就點「選照片」。";
+    }
+  }
+  function frameShow(idx) {
+    if (!framePhotos.length) { return; }
+    frameIndex = ((idx % framePhotos.length) + framePhotos.length) % framePhotos.length;
+    var showEl = document.getElementById(frameFrontIsA ? "photoImgB" : "photoImgA");
+    var hideEl = document.getElementById(frameFrontIsA ? "photoImgA" : "photoImgB");
+    showEl.src = framePhotos[frameIndex];
+    showEl.className = "show";
+    hideEl.className = "";
+    frameFrontIsA = !frameFrontIsA;
+    document.getElementById("photoCaption").innerHTML =
+      "第 " + (frameIndex + 1) + " / " + framePhotos.length + " 張 · 每 10 秒換一張 · 點一下回首頁";
+  }
+  function frameRestartTimer() {
+    if (frameTimer) { clearInterval(frameTimer); frameTimer = null; }
+    if (frameOpen && framePhotos.length > 1) {
+      frameTimer = setInterval(function () { frameShow(frameIndex + 1); }, 10000);
+    }
+  }
+  function frameOpenMenu() {
+    frameCardStatus();
+    document.getElementById("frameMenuOverlay").className = "frame-menu-overlay open";
+  }
+  function frameCloseMenu() {
+    document.getElementById("frameMenuOverlay").className = "frame-menu-overlay";
+  }
+  function frameOpenFull() {
+    if (!framePhotos.length) {
+      frameSetStatus("還沒有照片，先點「選照片」多選幾張。");
+      return;
+    }
+    frameOpen = true;
+    document.getElementById("photoOverlay").className = "photo-overlay open";
+    frameShow(frameIndex);
+    frameRestartTimer();
+  }
+  function frameCloseFull() {
+    frameOpen = false;
+    if (frameTimer) { clearInterval(frameTimer); frameTimer = null; }
+    document.getElementById("photoOverlay").className = "photo-overlay";
+    frameCardStatus();
+  }
+  document.getElementById("frameOpenBtn").onclick = frameOpenMenu;
+  document.getElementById("frameMenuCloseBtn").onclick = frameCloseMenu;
+  document.getElementById("frameMenuCloseBtn2").onclick = frameCloseMenu;
+  document.getElementById("frameFullBtn").onclick = function () {
+    if (!framePhotos.length) {
+      frameSetStatus("還沒有照片，先點「選照片」多選幾張。");
+      return;
+    }
+    frameCloseMenu();
+    frameOpenFull();
+  };
+  document.getElementById("photoOverlay").onclick = frameCloseFull;
+  document.getElementById("frameDeleteBtn").onclick = function (ev) {
+    if (ev && ev.stopPropagation) { ev.stopPropagation(); }
+    if (!framePhotos.length) { return; }
+    framePhotos.splice(frameIndex, 1);
+    frameSave();
+    if (frameIndex >= framePhotos.length) { frameIndex = 0; }
+    if (framePhotos.length) {
+      frameShow(frameIndex);
+      frameRestartTimer();
+      frameSetStatus("已刪一張，還剩 " + framePhotos.length + " 張。");
+    } else {
+      frameCloseFull();
+      frameSetStatus("照片已刪完，點電子相框再選照片。");
+    }
+  };
+  document.getElementById("frameClearBtn").onclick = function (ev) {
+    if (ev && ev.stopPropagation) { ev.stopPropagation(); }
+    framePhotos = [];
+    frameIndex = 0;
+    try { window.localStorage.removeItem("ipad-frame-photos"); } catch (e) {}
+    frameCloseFull();
+    frameSetStatus("照片已清除，點電子相框再選照片。");
+  };
+  /* 讀 JPEG 的 EXIF 方向，避免直式照片存進來變橫的（舊 Safari 不會自動轉） */
+  function frameOrientation(file, done) {
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var view;
+      try {
+        view = new DataView(e.target.result);
+        if (view.getUint16(0, false) !== 0xFFD8) { done(1); return; }
+        var offset = 2, length = view.byteLength, marker;
+        while (offset < length) {
+          marker = view.getUint16(offset, false);
+          offset += 2;
+          if (marker === 0xFFE1) {
+            if (view.getUint32(offset + 2, false) !== 0x45786966) { done(1); return; }
+            var little = view.getUint16(offset + 8, false) === 0x4949;
+            var tags = view.getUint16(offset + 16, little);
+            var i, tagOffset;
+            for (i = 0; i < tags; i += 1) {
+              tagOffset = offset + 18 + i * 12;
+              if (view.getUint16(tagOffset, little) === 0x0112) {
+                done(view.getUint16(tagOffset + 8, little));
+                return;
+              }
+            }
+            done(1); return;
+          } else if ((marker & 0xFF00) !== 0xFF00) { break; }
+          else { offset += view.getUint16(offset, false); }
+        }
+      } catch (err) { /* 讀不到就當正常方向 */ }
+      done(1);
+    };
+    reader.onerror = function () { done(1); };
+    try { reader.readAsArrayBuffer(file); } catch (e) { done(1); }
+  }
+  function frameShrink(file, done) {
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var img = new Image();
+      img.onload = function () {
+        frameOrientation(file, function (orientation) {
+          try {
+            var maxSide = 1024;
+            var w = img.width, h = img.height;
+            var scale = Math.min(1, maxSide / Math.max(w, h));
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
+            var swap = orientation >= 5 && orientation <= 8;
+            var canvas = document.createElement("canvas");
+            canvas.width = swap ? h : w;
+            canvas.height = swap ? w : h;
+            var ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#000000";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            if (orientation === 2) { ctx.transform(-1, 0, 0, 1, w, 0); }
+            else if (orientation === 3) { ctx.transform(-1, 0, 0, -1, w, h); }
+            else if (orientation === 4) { ctx.transform(1, 0, 0, -1, 0, h); }
+            else if (orientation === 5) { ctx.transform(0, 1, 1, 0, 0, 0); }
+            else if (orientation === 6) { ctx.transform(0, 1, -1, 0, h, 0); }
+            else if (orientation === 7) { ctx.transform(0, -1, -1, 0, h, w); }
+            else if (orientation === 8) { ctx.transform(0, -1, 1, 0, 0, w); }
+            ctx.drawImage(img, 0, 0, w, h);
+            done(canvas.toDataURL("image/jpeg", 0.72));
+          } catch (err) { done(null); }
+        });
+      };
+      img.onerror = function () { done(null); };
+      img.src = e.target.result;
+    };
+    reader.onerror = function () { done(null); };
+    reader.readAsDataURL(file);
+  }
+  document.getElementById("photoInput").onchange = function () {
+    var files = this.files;
+    var list = [], i;
+    if (!files || !files.length) { return; }
+    for (i = 0; i < files.length; i += 1) {
+      if (files[i].type && files[i].type.indexOf("image") === 0) { list.push(files[i]); }
+    }
+    this.value = "";
+    if (!list.length) {
+      frameSetStatus("選到的不是照片，請再選一次。照片只留在這台 iPad，不會上傳。");
+      return;
+    }
+    var added = 0, failed = 0, full = false;
+    function next(idx) {
+      if (idx >= list.length) {
+        if (added > 0) {
+          frameIndex = framePhotos.length - added;
+          frameCardStatus();
+          if (full) {
+            frameSetStatus("已加入 " + added + " 張，但 iPad 存照片的空間滿了（約 " + framePhotos.length +
+              " 張是上限），後面的沒存進去。刪掉幾張舊的再加。");
+          } else if (failed > 0) {
+            frameSetStatus("已加入 " + added + " 張並記住（共 " + framePhotos.length +
+              " 張），有 " + failed + " 張讀不到。點「全螢幕看照片」放大輪播。");
+          }
+        } else if (full) {
+          frameSetStatus("iPad 存照片的空間滿了（約 " + framePhotos.length +
+            " 張是上限），這次沒有加進去。先刪掉幾張舊的再加。");
+        } else {
+          frameSetStatus("照片讀不到，請換一張再試。照片只留在這台 iPad，不會上傳。");
+        }
+        return;
+      }
+      if (framePhotos.length >= FRAME_MAX) { full = true; next(list.length); return; }
+      frameSetStatus("處理照片中（" + (idx + 1) + " / " + list.length + "），請稍等…");
+      frameShrink(list[idx], function (dataUrl) {
+        if (!dataUrl) { failed += 1; next(idx + 1); return; }
+        framePhotos.push(dataUrl);
+        if (!frameSave()) {
+          framePhotos.pop();
+          full = true;
+          next(list.length);
+          return;
+        }
+        added += 1;
+        next(idx + 1);
+      });
+    }
+    next(0);
+  };
+  frameLoad();
+  frameCardStatus();
+
+  /* ===== 法規閃卡（職業安全衛生法第 5-18 條摘要） ===== */
+  var FLASHCARDS = [
+    { a: "第 5 條", q: "勞工安全是誰的責任？只有雇主嗎？",
+      p: "雇主讓勞工工作，要在合理可行的範圍內採取必要的預防設備或措施，讓勞工不要發生職業災害。設計、製造、輸入機器設備材料的人，和設計、施工工程的人，也要在規劃階段先做風險評估。",
+      e: "買新機台前，先想好防護罩和緊急停止按鈕，不是等出事才補。" },
+    { a: "第 6 條", q: "雇主到底要防止哪些危害？",
+      p: "法條列了 14 類：機械、爆炸或發火物質、電和熱、墜落和物體飛落、高壓氣體、化學品和缺氧、噪音振動、通道地板階梯、通風照明等等。另外還要規劃防止重複性作業傷肌肉骨骼、輪班夜間和長時間工作、職場不法侵害，並做好避難、急救、休息。",
+      e: "高處作業要有護欄和安全帶；辦公室也要防久坐重複動作，並有申訴管道。" },
+    { a: "第 7 條", q: "機器不符合安全標準，可以賣、可以裝嗎？",
+      p: "中央主管機關指定的機械、設備或器具，構造、性能和防護不符合安全標準的，不得產製運出廠場、輸入、租賃、供應或設置。符合標準的，製造者或輸入者要在指定網站登錄，並在產品明顯處貼安全標示。",
+      e: "買砂輪機先看有沒有安全標示和登錄，沒有的不要裝來用。" },
+    { a: "第 8 條", q: "哪些機器要先通過型式驗證才能賣？",
+      p: "公告列入型式驗證的機械、設備或器具，製造者或輸入者要先經認可的驗證機構驗證合格、貼上合格標章，才能產製運出或輸入。少數免驗證的情形，也要符合規定或經核准。",
+      e: "進口指定設備前，先確認驗證合格標章，沒驗證不能進來賣。" },
+    { a: "第 9 條", q: "沒有驗證，可以自己貼合格標章嗎？",
+      p: "不行。未完成網站登錄、未取得型式驗證合格，或登錄、驗證已逾期的產品，不得使用安全標示、驗證合格標章，或容易混淆的類似標示。製造者、輸入者要保存產銷資料，主管機關和勞動檢查機構可以抽驗、市場查驗，業者不得拒絕。",
+      e: "標章過期還貼著賣，就是違規，被查到要回收改正。" },
+    { a: "第 10 條", q: "危害性化學品要做哪幾件事？",
+      p: "雇主要標示、製備清單、揭示安全資料表（SDS），並採取必要的通識措施，讓大家知道危害。製造、輸入、供應的人，在提供化學品之前就要標示並提供安全資料表，資料有變動也要更新。",
+      e: "清潔劑分裝到小瓶也要貼名稱和危害標示，不能用寶特瓶裝不明液體。" },
+    { a: "第 11 條", q: "所有化學品都用同一套方法管嗎？",
+      p: "不是。雇主要依化學品的健康危害、散布狀況和使用量，評估風險等級，再採取分級管理措施。越危險、用越多、越容易散布，管得越嚴。",
+      e: "偶爾用一點點，和每天大量噴灑，防護和管理強度不一樣。" },
+    { a: "第 12 條", q: "空氣中有害物濃度，誰說了算？",
+      p: "訂有容許暴露標準的作業場所，雇主要確保勞工暴露低於標準值。指定的作業場所要訂作業環境監測計畫，由認可的監測機構實施監測，計畫和結果要公開揭示並通報中央主管機關。",
+      e: "粉塵場所要定期測量並公告結果，不是「聞起來沒味道」就算安全。" },
+    { a: "第 13 條", q: "全新的化學物質可以直接製造或輸入嗎？",
+      p: "不在中央主管機關公告化學物質清單上的新化學物質，要先繳交安全評估報告、經核准登記，才能製造或輸入含有該物質的化學品。其他法律已有規定或公告不適用的，才是例外。",
+      e: "引進沒用過的新原料前，先確認它有沒有完成登記。" },
+    { a: "第 14 條", q: "哪些化學品被特別管制？",
+      p: "指定的「管制性化學品」，未經中央主管機關許可，不得製造、輸入、供應或供工作者處置、使用。指定的「優先管理化學品」，要把運作資料報請中央主管機關備查。",
+      e: "同樣是化學品，管制性的要先拿到許可，優先管理的要報備資料。" },
+    { a: "第 15 條", q: "哪些工廠要定期做製程安全評估？",
+      p: "從事石油裂解的石化工業，以及製造、處置或使用危害性化學品數量達到規定量以上的工廠，要定期實施製程安全評估、製作報告並採取預防措施；製程修改時也要做，報告要報勞動檢查機構備查。",
+      e: "化學廠改管線、改流程，不能只改圖，要重新評估安全。" },
+    { a: "第 15 條之 1", q: "工程還沒開工，安全要先做什麼？",
+      p: "一定規模以上的工程交付規劃、設計時，要分析潛在施工危害、編製安全衛生圖說和規範、量化編列安全衛生費用，並製作安全分析報告。交付施工時，要施工者事前評估風險、納入施工計畫確實執行，事業單位還要指派人員或委託專業機構監督查證。",
+      e: "蓋廠房的預算裡要明列安全費用，不是工程剩多少錢才用多少。" },
+    { a: "第 16 條", q: "危險性機械沒檢查合格，可以先用嗎？",
+      p: "不行。指定的危險性機械或設備，要經勞動檢查機構或代行檢查機構檢查合格才能使用；使用超過規定期間，要再檢查合格才能繼續使用。",
+      e: "鍋爐、起重機先看檢查合格證和期限，過期就停用等檢查。" },
+    { a: "第 17 條", q: "工作場所的建築物，要由誰設計？",
+      p: "勞工工作場所的建築物，應由依法登記開業的建築師，依照建築法規和本法有關安全衛生的規定來設計。",
+      e: "廠房新建或改建要找合格建築師，不能自己畫圖就蓋。" },
+    { a: "第 18 條", q: "發現立即危險，勞工可以先撤退嗎？",
+      p: "可以。工作場所有立即發生危險之虞時，雇主或負責人應即令停止作業、讓勞工退避到安全場所。勞工發現立即危險時，在不危及其他工作者的情形下，可以自行停止作業、退避，並立即向直屬主管報告。雇主不得因此解僱、調職、扣停止作業期間工資或給其他不利處分。",
+      e: "聞到濃瓦斯味或牆面龜裂有異響，先撤到安全處，再通報主管。" }
+  ];
+  var fcIndex = 0;
+  function fcRender() {
+    var card = FLASHCARDS[fcIndex];
+    document.getElementById("fcArticleFront").innerHTML = "《職業安全衛生法》" + card.a;
+    document.getElementById("fcQuestion").innerHTML = card.q;
+    document.getElementById("fcArticleBack").innerHTML = card.a + " · 白話解釋";
+    document.getElementById("fcPlain").innerHTML = card.p;
+    document.getElementById("fcExample").innerHTML = "<b>例子：</b>" + card.e;
+    document.getElementById("fcCount").innerHTML =
+      (fcIndex + 1) + " / " + FLASHCARDS.length + " 張";
+    document.getElementById("flipCard").className = "flip-card";
+  }
+  function fcMove(step) {
+    fcIndex = ((fcIndex + step) % FLASHCARDS.length + FLASHCARDS.length) % FLASHCARDS.length;
+    fcRender();
+  }
+  document.getElementById("flipCard").onclick = function () {
+    this.className = (this.className.indexOf("flipped") >= 0) ? "flip-card" : "flip-card flipped";
+  };
+  document.getElementById("fcPrevBtn").onclick = function () { fcMove(-1); };
+  document.getElementById("fcNextBtn").onclick = function () { fcMove(1); };
+  (function initFlashcard() {
+    var now = new Date();
+    var epochDays = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    fcIndex = ((epochDays % FLASHCARDS.length) + FLASHCARDS.length) % FLASHCARDS.length;
+    fcRender();
+  })();
+
+  /* ===== 課堂筆記本（只存這台 iPad，localStorage 依日期分開） ===== */
+  var nbDate = new Date();           /* 目前編輯的日期 */
+  var nbSaveTimer = null;
+  var nbStorageOk = true;
+  function nbKey(d) {
+    return "ipad-note-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function nbDateLabel(d) {
+    return d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日（" + WEEK[d.getDay()] + "）";
+  }
+  function nbCount(text) { return text.replace(/\s/g, "").length; }
+  function nbLoad(d) {
+    try {
+      var raw = window.localStorage.getItem(nbKey(d));
+      if (!raw) { return null; }
+      var data = JSON.parse(raw);
+      if (!data || typeof data.body !== "string") { return null; }
+      return data;
+    } catch (e) {
+      nbStorageOk = false;
+      return null;
+    }
+  }
+  function nbSave() {
+    var title = document.getElementById("nbTitle").value;
+    var body = document.getElementById("nbBody").value;
+    var now = new Date();
+    try {
+      window.localStorage.setItem(nbKey(nbDate), JSON.stringify({
+        title: title, body: body, updated: now.getTime()
+      }));
+      nbStorageOk = true;
+    } catch (e) {
+      nbStorageOk = false;
+    }
+    nbRenderMeta(now);
+    nbRenderCard();
+  }
+  function nbScheduleSave() {
+    if (nbSaveTimer) { clearTimeout(nbSaveTimer); }
+    nbSaveTimer = setTimeout(nbSave, 500);
+  }
+  function nbRenderMeta(savedAt) {
+    var body = document.getElementById("nbBody").value;
+    var meta = document.getElementById("nbMeta");
+    var text = nbDateLabel(nbDate) + " · 共 <b>" + nbCount(body) + " 字</b>";
+    if (!nbStorageOk) {
+      text += " · <b>注意：這台 iPad 現在存不了筆記</b>（可能是無痕模式或空間不足），離開前請先按「複製全部」保存。";
+    } else if (savedAt) {
+      text += " · 已自動儲存 " + pad(savedAt.getHours()) + ":" + pad(savedAt.getMinutes()) + ":" + pad(savedAt.getSeconds());
+    } else {
+      text += " · 打字會自動儲存";
+    }
+    meta.innerHTML = text;
+  }
+  function nbRenderCard() {
+    var today = new Date();
+    var data = nbLoad(today);
+    var el = document.getElementById("nbCardStatus");
+    if (!el) { return; }
+    if (!nbStorageOk) {
+      el.innerHTML = "今日筆記：<b>這台 iPad 存不了筆記</b>，寫完記得複製保存。";
+    } else if (data && nbCount(data.body) > 0) {
+      var t = new Date(data.updated || today.getTime());
+      el.innerHTML = "今日筆記 <b>" + nbCount(data.body) + " 字</b> · 最後編輯 " +
+        pad(t.getHours()) + ":" + pad(t.getMinutes());
+    } else {
+      el.innerHTML = "今日筆記：<b>還沒寫</b>，上課點下面開始打。";
+    }
+  }
+  function nbOpenDay(d) {
+    nbDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var data = nbLoad(nbDate);
+    document.getElementById("nbTitle").value =
+      (data && data.title) ? data.title : nbDateLabel(nbDate) + " 課堂筆記";
+    document.getElementById("nbBody").value = data ? data.body : "";
+    document.getElementById("nbConfirm").className = "nb-confirm";
+    document.getElementById("nbMsg").innerHTML = "";
+    nbRenderMeta(null);
+  }
+  function nbShiftDay(step) {
+    nbSave();
+    var d = new Date(nbDate.getFullYear(), nbDate.getMonth(), nbDate.getDate() + step);
+    nbOpenDay(d);
+  }
+  document.getElementById("nbOpenBtn").onclick = function () {
+    nbOpenDay(new Date());
+    document.getElementById("nbOverlay").className = "nb-overlay open";
+    document.getElementById("nbOverlay").scrollTop = 0;
+  };
+  document.getElementById("nbCloseBtn").onclick = function () {
+    nbSave();
+    document.getElementById("nbOverlay").className = "nb-overlay";
+    nbRenderCard();
+  };
+  document.getElementById("nbBody").oninput = function () { nbRenderMeta(null); nbScheduleSave(); };
+  document.getElementById("nbTitle").oninput = nbScheduleSave;
+  document.getElementById("nbPrevDayBtn").onclick = function () { nbShiftDay(-1); };
+  document.getElementById("nbNextDayBtn").onclick = function () { nbShiftDay(1); };
+  document.getElementById("nbTodayBtn").onclick = function () { nbSave(); nbOpenDay(new Date()); };
+  document.getElementById("nbCopyBtn").onclick = function () {
+    nbSave();
+    var title = document.getElementById("nbTitle").value;
+    var bodyEl = document.getElementById("nbBody");
+    var msg = document.getElementById("nbMsg");
+    if (!bodyEl.value.replace(/\s/g, "")) {
+      msg.innerHTML = "這一天還沒有筆記，沒東西可複製。";
+      return;
+    }
+    /* 舊 Safari 相容：把標題暫時接在前面一起複製，複製完還原 */
+    var original = bodyEl.value;
+    bodyEl.value = title + "\n\n" + original;
+    bodyEl.focus();
+    bodyEl.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    bodyEl.value = original;
+    if (ok) {
+      msg.innerHTML = "已複製全部（含標題）。貼到手機或電腦上保存就可以。";
+    } else {
+      bodyEl.focus();
+      bodyEl.select();
+      msg.innerHTML = "自動複製沒成功，文字已全選，請長按選「拷貝」，再貼到手機或電腦上保存。";
+    }
+  };
+  document.getElementById("nbClearBtn").onclick = function () {
+    document.getElementById("nbConfirm").className = "nb-confirm show";
+  };
+  document.getElementById("nbClearNoBtn").onclick = function () {
+    document.getElementById("nbConfirm").className = "nb-confirm";
+  };
+  document.getElementById("nbClearYesBtn").onclick = function () {
+    document.getElementById("nbBody").value = "";
+    document.getElementById("nbConfirm").className = "nb-confirm";
+    nbSave();
+    document.getElementById("nbMsg").innerHTML = "這一天的筆記已清空。";
+  };
+  nbRenderCard();
+
+
+
+  /* ===== 網路廣播（台灣電台，點了就播；前 4 台 HTTPS 串流 2026-12-29 實測可播。
+     台中廣播 FM100.7（微微笑廣播網）只有 HTTP MP3 串流
+     http://211.20.119.101:8081/（2026-12-29 實測回 audio/mp3 可播；
+     官網播放器來源已空、無 HTTPS 版）。舊 Safari 對 http 音訊較寬容，
+     若在 iPad 上播不出來，狀態列會提示換台。 ===== */
+  var RADIO_STATIONS = [
+    { name: "ICRT", url: "https://stream.rcs.revma.com/nkdfurztxp3vv" },
+    { name: "警廣全國治安交通網", url: "https://stream.pbs.gov.tw/live/PBS/playlist.m3u8" },
+    { name: "九八新聞台", url: "https://stream.rcs.revma.com/pntx1639ntzuv" },
+    { name: "飛碟電台", url: "https://stream.rcs.revma.com/em90w4aeewzuv" },
+    { name: "台中廣播 FM100.7", url: "http://211.20.119.101:8081/" }
+  ];
+  var radioCurrent = -1;
+  var radioBtns = [];
+  (function radioWire() {
+    var audio = document.getElementById("radioAudio");
+    var status = document.getElementById("radioStatus");
+    var all = document.getElementsByTagName("button");
+    var i;
+    for (i = 0; i < all.length; i += 1) {
+      if (all[i].getAttribute("data-radio") !== null) { radioBtns.push(all[i]); }
+    }
+    function markPlaying() {
+      var j;
+      for (j = 0; j < radioBtns.length; j += 1) {
+        radioBtns[j].className = (j === radioCurrent) ? "radio-btn playing" : "radio-btn";
+      }
+      var heroBtn = document.getElementById("radioOpenBtn");
+      if (heroBtn) {
+        if (radioCurrent >= 0) {
+          heroBtn.className = "hero-btn radio playing";
+          heroBtn.innerHTML = "📻 廣播播放中";
+        } else {
+          heroBtn.className = "hero-btn radio";
+          heroBtn.innerHTML = "📻 網路廣播";
+        }
+      }
+    }
+    function radioStop(msg) {
+      radioCurrent = -1;
+      markPlaying();
+      try { audio.pause(); } catch (e) {}
+      audio.removeAttribute("src");
+      try { audio.load(); } catch (e2) {}
+      status.innerHTML = msg || "已停止。點一台就播。";
+    }
+    function radioPlay(idx) {
+      if (idx === radioCurrent) { radioStop(); return; }
+      radioCurrent = idx;
+      markPlaying();
+      status.innerHTML = "正在連接「" + RADIO_STATIONS[idx].name + "」，等一下下…";
+      audio.src = RADIO_STATIONS[idx].url;
+      var promise = null;
+      try { promise = audio.play(); } catch (e) { promise = null; }
+      if (promise && promise.catch) {
+        promise.catch(function () {
+          if (radioCurrent === idx) {
+            status.innerHTML = "「" + RADIO_STATIONS[idx].name + "」現在播不出來，檢查 Wi-Fi 後再點一次，或換一台聽。";
+          }
+        });
+      }
+    }
+    for (i = 0; i < radioBtns.length; i += 1) {
+      radioBtns[i].onclick = (function (idx) {
+        return function () { radioPlay(idx); };
+      })(i);
+    }
+    document.getElementById("radioStopBtn").onclick = function () { radioStop(); };
+    document.getElementById("radioOpenBtn").onclick = function () {
+      document.getElementById("radioOverlay").className = "radio-overlay open";
+      document.getElementById("radioOverlay").scrollTop = 0;
+    };
+    function radioClose() {
+      document.getElementById("radioOverlay").className = "radio-overlay";
+    }
+    document.getElementById("radioCloseBtn").onclick = radioClose;
+    document.getElementById("radioCloseBtn2").onclick = radioClose;
+    audio.onplaying = function () {
+      if (radioCurrent >= 0) {
+        status.innerHTML = "▶ 正在播放「" + RADIO_STATIONS[radioCurrent].name + "」。再點同一台或按停止就停。";
+      }
+    };
+    audio.onwaiting = function () {
+      if (radioCurrent >= 0) {
+        status.innerHTML = "「" + RADIO_STATIONS[radioCurrent].name + "」載入中，等一下下…";
+      }
+    };
+    audio.onerror = function () {
+      if (radioCurrent >= 0) {
+        status.innerHTML = "「" + RADIO_STATIONS[radioCurrent].name + "」現在播不出來，檢查 Wi-Fi 後再點一次，或換一台聽。";
+        radioCurrent = -1;
+        markPlaying();
+      }
+    };
+  })();
+
+  /* ===== 考題測試（職業安全管理甲級近十年歷屆學科考題） =====
+     題目取自 106-115 年各梯次學科試題（112 年試卷未取得、部分梯次缺漏，
+     未收錄）；正確答案逐題與勞動部勞動力發展署技能檢定中心公告之
+     學科測試參考資料（22000 題庫及共同科目題庫）核對一致才收錄，
+     核對不到的題目不放。共 583 題（去重後），離線可用。
+     資料格式：[題目, [選項1..4], [正確選項編號0-3], 年度, 梯次, 近十年出現次數] */
+  var QUIZ = [["下列哪些為工作場所之風險管理要項？",["建立安全衛生管理組織","危害辨識","評估危害所產生風險","實施控制方法"],[1,2,3],115,1,8],["依職業安全衛生教育訓練規則規定，雇主應對擔任下列何種具有危險性之機械操作之勞工，於事前使其接受具有危險性之機械操作人員之安全衛生教育訓練？",["高壓氣體容器操作人員","吊升荷重在3公噸以上之移動式起重機操作人員","鍋爐操作人員","荷重在1公噸以上之堆高機操作人員"],[1],115,2,6],["為確保安全績效，下列何種措施應優先採用？",["安全教育訓練","採用工程控制","縮短工作時間","提供使用個人防護具"],[1],115,1,6],["下列哪些是暴露鋼筋危害的適當防止方法？",["鋼筋尖端漆以防鏽漆","鋼筋尖端加蓋","鋼筋尖端彎曲","鋼筋尖端綁上塑膠繩"],[1,2],115,1,6],["依職業安全衛生設施規則規定，雇主不得以下列哪些情況之鋼索作為起重升降機具之吊掛用具？",["直徑減少達公稱直徑百分之7以上者","鋼索一撚間有百分之5以上素線截斷者","有顯著變形或腐蝕者","已扭結者"],[0,2,3],115,1,6],["下列那些電氣裝置為避免電路過載所產生之危害？",["無熔絲開關","保險絲","漏電斷路器","設備接地"],[0,1],114,3,6],["營造業的專案工程，在下列那一個階段考量安全，可有最佳的安全成本效益？",["試運轉","施工","發包","規劃設計"],[3],114,1,6],["依職業安全衛生教育訓練規則規定，下列那些作業勞工，雇主需對其實施特殊作業安全衛生教育訓練？",["研磨作業","荷重在1公噸以上之堆高機操作","使用起重機具從事吊掛作業","衝床作業"],[1,2],114,1,6],["關於職業安全衛生管理計畫的說明，下列那些正確？",["計畫目標應該具體且可量測","安全衛生管理計畫應該由事業單位訂定","由職業安全衛生管理單位自行訂定","計畫內容包括採購管理、承攬管理與變更管理等事項"],[0,1,3],113,2,6],["粉塵爆炸是屬於何種化學反應？",["氣相與液相","氣相與固相","固相","氣相"],[1],115,2,5],["在進入甲醇儲槽清洗時，應至少測量下列哪兩種氣體濃度？",["氮氣","氧氣","二氧化碳","可燃性氣體"],[1,3],115,2,5],["事業單位發生職業安全衛生法第37條第2項規定之職業災害時，除必要之急救、搶救外，雇主非經下列哪些機構或機關許可，不得移動或破壞現場？",["司法機關","地方主管機關","警察人員","勞動檢查機構"],[0,3],115,2,5],["下列何種情況不需修正安全作業標準？",["僱用新人時","作業流程改變時","管理制度改變時","設備改變時"],[0],115,1,5],["雇主對於室內工作場所，應依下列哪些規定設置足夠勞工使用之通道？",["主要人行道及有關安全門、安全梯應有明顯標示","應有適應其用途之寬度，其主要人行道不得小於1公尺","自路面起算2公尺高度之範圍內，不得有障礙物，但因工作之必要，經採防護措施者，不在此限","各機械間或其他設備間通道不得小於60公分"],[0,1,2],115,1,5],["為防止捲揚機吊運物料時，發生物料飛落而傷害勞工，下列哪些為職業安全衛生設施規則規定之措施？",["設置信號指揮聯絡人員","吊掛用鋼索等吊具若有異狀應即修換","設有防止過捲裝置","需經檢查機構檢查合格始准使用"],[0,1,2],115,1,5],["依機械設備器具安全標準規定，動力衝剪機械之拉開式安全裝置，對於已安裝調節配件之牽引帶，其切斷荷重應在多少公斤以上？",["150","200","250","100"],[0],115,1,5],["依職業安全衛生管理辦法規定，各項安全衛生提案應送請下列何者審議？",["職業安全衛生委員會","監事會","職業安全衛生管理單位","董事會"],[0],114,3,5],["依職業安全衛生設施規則規定，下列何者為可燃性氣體？",["汽油","氫","苯","乙醚"],[1],114,3,5],["依職業安全衛生管理辦法規定，雇主對固定式起重機於瞬間風速可能超過每秒多少公尺以上時，應實施各部安全狀況之檢點？",["15","20","25","30"],[3],114,1,5],["下列有關噪音危害之敘述何者錯誤？",["噪音會造成心理影響","長期處於噪音場所可能對聽力造成影響","高頻噪音較易導致聽力損失","超過噪音管制標準即會造成嚴重聽力損失"],[3],113,1,5],["依職業安全衛生管理辦法規定，下列那些機械應每年就整體定期實施檢查1次？",["車輛系營建機械","堆高機","固定式起重機","鍋爐"],[0,1,2],113,1,5],["研磨輪之速率試驗應按所標示最高使用周速度增加百分之多少為之？",["10","100","50","20"],[2],113,1,5],["依職業安全衛生設施規則規定，雇主對於自高度在多少公尺以上之場所投下物體有危害勞工之虞時，應設置適當之滑槽、承受設備，並指派監視人員？",["3","2","4","5"],[0],111,1,5],["依職業安全衛生設施規則規定，雇主對於物料之搬運，應儘量利用機械以代替人力，至少多少公斤以上物品，以人力車輛或工具搬運為原則？",["30","40","50","35"],[1],115,2,4],["在實施危害因子的預防管制時，如以調整暴露時間方式進行時，係屬何種管理？",["健康管理","安全管理","環境管理","作業管理"],[3],115,2,4],["作業人員發生衝床職業災害失去食指與中指之第一個關節，這項職災屬於下列何者？",["嚴重失能","暫時全失能","永久部分失能","永久全失能"],[2],115,2,4],["評估職業災害的潛在風險是職業安全衛生管理系統的重要工作之一，下列何者不是執行風險評估的時機？",["建立職業管理系統時","引進或修改製程","作業方法或條件的變更","招募新進人員"],[3],115,2,4],["雨水落入熔融鐵水槽內形成之爆炸為下列何者？",["沸騰液體膨脹蒸氣爆炸(BLEVE)","汽化爆炸","化學性爆炸","高壓氣體爆炸"],[1],115,2,4],["依鍋爐及壓力容器安全規則規定，壓力容器設有2具以上安全閥者，其中至少1具應調整最高使用壓力以下吹洩，其他安全閥最大可調整至最高使用壓力之幾倍以下吹洩？",["1.03","1.01","1.00","1.02"],[0],115,2,4],["在有爆炸之虞場所測定絕緣電阻時，應預防火花之發生，其發生原因與下列哪些有關？",["測驗完畢時之電容放電","試驗中絕緣損壞處產生電弧","連接線與未完全放電之機器碰撞","連接線之完全放電"],[0,1,2],115,2,4],["依危險性機械及設備安全檢查規則規定，雇主欲變更吊籠升降、制動或控制裝置時，應申請何種檢查？",["型式檢查","竣工檢查","使用檢查","變更檢查"],[3],115,2,4],["控制器的誤觸往往是造成事故的原因之一，下列哪些為一般所建議的防止控制器誤觸的方法？",["遮蔽控制器","增大控制器之體積","改變控制之程序","增加控制器之阻力"],[0,2,3],115,2,4],["下列何者不是設計一份適用的檢核表，所需要的要項？",["設計一份所有製程、不同操作皆可使用的檢核表","找出相關政府法規、公司安全規範及產業共同標準","有經驗的製程、設備及安全工程師","瞭解操作程序及實際操作情形"],[0],115,2,4],["下列哪些為木材加工用圓盤鋸之安全防護裝置？",["護圍","撐縫片","護罩","墊圈"],[0,1,2],115,2,4],["定期檢查及重點檢查紀錄表應陳報事業單位負責人或其代理人，其資料最少應保存幾年？",["5","2","1","3"],[3],115,2,4],["可燃性液體的蒸氣壓不受下列何者影響？",["添加物","開口容器的形狀","壓力","溫度"],[1],115,2,4],["下列何者為安全化構造中，防止人、物、能量或其他因素進入非期望區域之方法？",["閉鎖中之lock-out","閉鎖中之lock-in","連鎖(interlock)","弱連結(weaklink)"],[0],115,2,4],["因衝剪機械造成夾壓之挫傷，屬於下列何種職業災害類型？",["不當行為","墜落","被夾、被捲","感電"],[2],115,1,4],["依營造安全衛生設施標準規定，為防止屋頂作業人員墜落，應考量哪些因素？",["屋頂材料性質","屋頂材料價格","屋頂斜度","天候"],[0,2,3],115,1,4],["事業單位新購3部衝剪機械以增加產量，為了防止人員發生壓夾風險，下列何者屬於本質安全設計？",["維修保養使用掛牌上鎖","危害告知","自動化進出料","加強作業主管的監督管理"],[2],115,1,4],["依危險性機械及設備安全檢查規則規定，高壓氣體特定設備儲槽之材質為高強度鋼，熔接後於爐內實施退火時，其實施內部檢查之期限，除第一次檢查為竣工檢查後2年外，其後應為每幾年實施1次？",["3","1","2","5"],[3],115,1,4],["若電容量以C表示，電壓值以V表示，則帶電體放電火花能量為下列何者？",["CV2","CV2/2","CV/2","CV"],[1],114,3,4],["配電變壓器二次側低壓線，或中性線之接地，可簡稱為下列何者？",["二次配電接地","低壓電源系統接地","高壓或低壓之設備接地","內線系統接地"],[1],114,3,4],["危害評估之人員因素分析中，下列何者不屬於行為上因素？",["缺乏警覺","抄捷徑","喜歡冒險","知識不足"],[3],114,3,4],["6S現場管理守則是事業單位經常使用於塑造安全文化的管理方法之一，那些方法屬於6S範疇？",["整頓","整理","教育","修養"],[0,1,3],114,3,4],["當事件A發生時，事件B將作動，以使偶發事故不致發生，此為下列何種安全設計？",["阻卻","互護系統","連鎖","隔離"],[2],114,3,4],["依職業安全衛生設施規則規定，一般辦公場所之人工照明，其照度至少為多少米燭光？",["300","200","500","100"],[0],114,3,4],["依職業安全衛生法施行細則規定，下列那些屬安全衛生工作守則的內容？",["工作安全及衛生標準","急救與搶救","訪客注意要點","事業單位之安全衛生管理及各級之權責"],[0,1,3],114,3,4],["下列那些為靜電危害防止對策？",["使用導電性材料","接地","游離化","乾燥"],[0,1,2],114,3,4],["依職業安全衛生設施規則規定，對於運轉中之化學設備或其附屬設備，為防止因爆炸、火災、洩漏等造成勞工之危害，下列敘述那些為正確？",["保持溫度計、壓力計或其他計測裝置於正常操作功能","保持安全閥、緊急遮斷裝置、自動警報裝置或其他安全裝置於異常狀態時之有效運轉","確定將閥或旋塞雙重關閉或設置盲板","確定冷卻、加熱、攪拌及壓縮等裝置之正常操作"],[0,1,3],114,3,4],["依職業安全衛生設施規則規定，雇主對於建築物之工作室，其樓地板至天花板淨高應在幾公尺以上？",["2.3","2.5","2","2.1"],[3],114,3,4],["為防止壓力容器超壓而發生危害，可選那些安全設備防止壓力容器超壓？",["安全閥","自動給水裝置","破裂盤","差壓式流量計"],[0,2],114,3,4],["依職業安全衛生管理辦法規定，雇主使勞工從事缺氧危險作業時，應使該勞工就其作業有關事項實施何種檢查？",["機械設備之重點檢查","作業檢點","機械設備之作業檢點","設備之定期檢查"],[1],114,1,4],["在常用溫度下，表壓力達每平方公分幾公斤以上之壓縮乙炔氣，係屬高壓氣體勞工安全規則所稱之高壓氣體？",["5","1","2","10"],[2],114,1,4],["過氧化丁酮為危害性化學品標示及通識規則中所稱之何種危險物？",["自燃物質","爆炸性物質","易燃固體","禁水性物質"],[1],114,1,4],["下列何者不是職業安全衛生管理之主要工作？",["危害之評估","危害之經濟影響","危害之控制","危害之認知"],[1],114,1,4],["事業單位對於勞動檢查之結果，依勞動檢查法規定，應於違規場所公告幾日以上？",["14","5","10","7"],[3],114,1,4],["依據職業安全衛生教育訓練規則的要求，那些描述正確？",["職業安全衛生業務主管應接受每兩年至少12小時的在職教育訓練","在職勞工於變更工作前，應使其接受適於工作必要之一般安全衛生教育訓練","擔任有機溶劑作業主管的勞工應於事前使其接受有害作業主管之教育訓練","荷重在1公噸以上之堆高機操作人員應使其接受特殊作業教育訓練"],[1,2,3],113,2,4],["台灣西部海岸曾發生的綠牡蠣事件是與下列何種物質污染水體有關？",["銅","鎘","磷","汞"],[0],113,2,4],["事業單位與承攬人、再承攬人分別僱用勞工共同作業時，相關承攬事業間之安全衛生教育訓練指導及協助，應由下列何者負責？",["承攬人","再承攬人","當地主管機關","原事業單位"],[3],111,2,4],["為確保木材構築施工架之安全，下列那些為營造安全衛生設施標準所規定者？",["不得施以油漆","不得有損及強度之裂隙","木材應完全剝除樹皮","木材應為松木"],[0,1,2],111,2,4],["下列那些為局限空間作業場所應公告使作業勞工周知的事項？",["內部空間的大小","現場監視人員姓名","事故發生時之緊急措施及緊急聯絡方式","進入該場所時應採取之措施"],[1,2,3],111,2,4],["工廠員工以拉動手推車方式搬運貨品，當行經一路段時，有一小溝渠之蓋板覆蓋不完全，致使車輪陷入溝中而導致推車傾斜，人員頭部被掉落之貨品撞傷。請問該職業災害之媒介物為下列何者？",["貨品","蓋板","車輪","手推車"],[1],111,2,4],["對於混凝土澆置作業，下列那些為營造安全衛生設施標準之規定？",["不得以起重機具或索道吊運混凝土桶","實施混凝土澆置作業，應指定安全出入路口","澆置期間應注意避免過大之振動","禁止勞工乘坐於混凝土澆置桶上"],[1,2,3],111,1,4],["依職業安全衛生管理辦法規定，雇主對特定化學設備或其附屬設備應多久實施定期檢查一次？",["6個月","2年","1年","3年"],[1],110,3,4],["雇主依法對勞工施以從事工作及預防災變所必要之安全衛生教育訓練，勞工有接受之義務，違反時可處下列何種處分？",["有期徒刑","罰鍰","罰金","拘役"],[1],110,2,4],["經由反射或吸收能量以減少損害，使殘留量減至危害量以下之方法為何？",["變流裝置","弱連結","抑制","安全距離"],[0],115,2,3],["調查分析離地2公尺以上之高處作業墜落死亡之職業災害時，下列要因何者不應歸類為「不安全狀態」？",["工作場所開口未防護","勞工未有安全衛生教育訓練","施工架未設護欄","未有安全帶可使用"],[1],115,2,3],["下列哪些屬職業安全衛生設施規則所稱之局限空間？",["非供勞工在其內部從事經常性作業","內部空間照明充足","勞工進出方法受限制","無法以自然通風來維持充分、清淨空氣"],[0,2,3],115,2,3],["下列哪些適用於衝剪機械安全防護之安全裝置？",["拉回式裝置","撐縫片","雙手操作裝置","光電式感應開關"],[0,2,3],115,2,3],["依危險性工作場所審查及檢查辦法規定，事業單位應於甲類危險性工作場所使勞工工作幾日前，向當地勞動檢查機構申請檢查？",["30","45","40","20"],[0],115,2,3],["下列哪些人係由雇主指定之職業安全衛生委員會之委員？",["總務人員","職業安全衛生人員","工會人員","事業內各部門之主管"],[1,3],115,2,3],["依危險性機械及設備安全檢查規則規定，雇主對於停用超過檢查合格證有效期限幾個月以上之營建用提升機，如擬恢復使用時，應填具重新檢查申請書，向檢查機構申請重新檢查？",["10","12","6","8"],[1],115,2,3],["職業安全衛生顧問服務機構之服務類別包括哪些？",["工業通風技術顧問服務","企業經營管理顧問服務","勞工健康顧問服務","暴露評估技術顧問服務"],[0,2,3],115,2,3],["依職業安全衛生管理辦法規定，下列何種機械設備需於初次使用前，實施重點檢查？",["第二種壓力容器","小型鍋爐","第一種壓力容器","蒸汽鍋爐"],[0],115,2,3],["下列何者非為評估安全衛生訓練需求所做之分析？",["工作層級分析","財務分析","組織層級分析","個人層級分析"],[1],115,2,3],["下列何者不是造成全球暖化的元凶？",["種植樹木","汽機車排放的廢氣","火力發電廠所排放的廢氣","工廠所排放的廢氣"],[0],115,2,3],["職業安全衛生法所定之身體檢查，於僱用勞工從事新工作時，為識別其工作適性之檢查為下列何者？",["健康檢查","體格檢查","特定健康檢查","特殊健康檢查"],[1],115,2,3],["有關延長線及電線的使用，下列敘述何者錯誤？",["應避開火源，以免外覆塑膠熔解，致使用時造成短路","使用中之延長線如有異味產生，屬正常現象不須理會","使用老舊之延長線，容易造成短路、漏電或觸電等危險情形，應立即更換","拔下延長線插頭時，應手握插頭取下"],[1],115,2,3],["作業人員於工作中遭強酸(鹼)噴濺至身體時，應先採取下列何種措施？",["立即吞食酸或鹼性中和藥劑","立即以清水沖洗30分鐘以上，脫掉衣服後送醫院救治","立即召喚救護車緊急送醫院(或廠區醫護室處理)","立即塗佈灼傷藥膏"],[1],115,1,3],["下列何者非為安全作業標準的功用之一？",["事故調查的參考","安全教導的參考","安全觀察的參考","員工升遷的參考"],[3],115,1,3],["機器緊急停止觸控鈕之距離設計的原則，下列何者為佳？",["可調設計","平均設計","極大設計","極小設計"],[3],115,1,3],["依危險性工作場所審查及檢查辦法規定，事業單位有兩個以上場所從事製造、處置、使用危險物、有害物時，其數量依規定在多少公尺距離以內者，應合併計算？",["1000","500","5000","100"],[1],115,1,3],["依高壓氣體勞工安全規則規定，自可燃性氣體製造設備之高壓氣體設備之外面與氧氣製造設備之高壓氣體設備間，應保持多少公尺以上？",["8","1","10","5"],[2],115,1,3],["危害評估之因素不包括下列何種因素？",["管理","利潤","人員","環境"],[1],115,1,3],["下列哪些為化學性危害因子？",["游離二氧化矽","噪音","局部振動","金屬燻煙"],[0,3],115,1,3],["下列何者非為化學失控反應之原因？",["微量不純物之濃縮","原料比例錯誤","混合發熱","溫度過低"],[3],115,1,3],["下列哪些高壓氣體為高壓氣體勞工安全規則中所稱特定高壓氣體？",["液氧","壓縮氫氣","乙炔","溴甲烷"],[0,1],115,1,3],["在研定職業安全衛生管理目標時，下列哪些項目屬於主動性目標？",["訂定作業標準3件","每個月針對高風險作業進行安全觀察1件","相較去年降低災害件數30%","辦理健康促進講座12小時"],[0,1,3],115,1,3],["勞動基準法所稱之童工，係指下列何者？",["未滿十五歲","十七歲以上未滿十八歲","十六歲以上未滿十七歲","十五歲以上未滿十六歲"],[3],115,1,3],["依營造安全衛生設施標準規定，露天開挖最大深度如果為5公尺時，則開挖出之土石不得堆積於距離坡肩多少公尺範圍內？",["15","20","5","10"],[2],115,1,3],["下列何者非為安全作業標準之功用？",["選擇適當的人從事工作","防範工作場所災害之發生","職業災害補償之依據","作為安全觀察參考"],[2],114,3,3],["下列何者符合專業人員的職業道德？",["利用雇主的機具設備私自接單生產","未經顧客同意，任意散佈或利用顧客資料","未經雇主同意，於上班時間從事私人事務","盡力維護雇主及客戶的權益"],[3],114,3,3],["下列何者屬職業安全衛生設施規則所稱之危險物？",["腐蝕性物質","可燃性氣體","劇毒物質","毒性物質"],[1],114,3,3],["耳部最高敏感度之頻率範圍自3,000至5,000赫茲，一般聽力損失發生約在多少赫玆？",["2,000","4,000","1,000","8,000"],[1],114,3,3],["下列那些為事業單位製作勞工健康管理計畫應確認之事項？",["勞工之年齡分佈","事業單位作業環境有何種危害因子","勞工總人數，如為輪班者，每班次勞工人數","工作場所使用之危險性機械設備種類及數量"],[0,1,2],114,3,3],["依勞工健康保護規則規定，一般健康檢查，勞工至少年滿多少歲者，應每3年定期檢查一次？",["35","45","40","30"],[2],114,3,3],["依危險性工作場所審查及檢查辦法規定，勞動檢查機構對申請審查之丁類危險性工作場所應於受理申請後幾日內，將審查之結果以書面通知事業單位？",["60","45","20","30"],[3],114,3,3],["呼吸防護具的防護係數為10，表示該防護具能適用於污染物濃度在幾倍容許濃度以下之作業環境？",["10","100","20","15"],[0],114,3,3],["依高壓氣體勞工安全規則規定，高壓氣體設備(容器及中央主管機關規定者外)應具有以常用壓力幾倍以上壓力加壓時，不致引起降伏變形之厚度或經中央主管機關認定具有同等以上強度者？",["3","1.5","5","2"],[3],114,3,3],["風險控制執行策略中，下列何者屬於工程控制？",["修改製程設計","修改操作條件","修改操作步驟","修改操作方法"],[0],114,3,3],["化工儲槽的安全閥係屬下列何種減低危害的防護方式？",["連鎖","隔離","閉鎖","弱連接"],[3],114,3,3],["依職業安全衛生設施規則規定，有易燃性液體蒸氣或可燃性氣體存在致有爆炸之虞之作業場所，應在何時測定其濃度？",["每日","每月","作業前","作業後"],[2],114,3,3],["下列何者非事業單位製作勞工健康服務計畫應先確認之事項？",["事業單位作業環境有何種危害因子","勞工之年齡分佈","工作場所使用之危險性機械設備種類及數量","勞工總人數，如為輪班者，每班次勞工人數"],[2],114,3,3],["有關職業衛生危害之管制，應以下列何者優先？",["防護具","作業管理","發生源、製程及硬體設備改善","健康管理"],[2],114,1,3],["危害預防與控制的目的在於使工作、工具及工作環境適合員工，下列何者不為避免「振動」危害因子所造成傷害的預防之道？",["使用非黏滯性包裝材料","使用防振設備","裝設緩衝阻尼","座位與振動源分離"],[0],114,1,3],["依鍋爐及壓力容器安全規則規定，胴體內徑超過500毫米以上之豎型鍋爐或鍋爐本體外側，未加被覆物之鍋爐外側與主牆壁之間，應保留多少公分以上之距離？",["15","45","100","30"],[1],114,1,3],["大型化工廠之安全分析最宜採何種定量分析模式？",["故障樹分析","如果-結果分析","初步危害分析","檢核表"],[0],114,1,3],["下列何者適用危害性化學品標示及通識規則規定？",["菸草或菸草製品","製成品","裝有危害物質之輸送裝置","有害事業廢棄物"],[2],113,2,3],["初步危害分析在下列何階段開始施行較好？",["設計階段","建廠階段","試車階段","生產階段"],[0],113,2,3],["研磨機起動時，操作員應站在砂輪之何方較為安全？",["任何地點","側面","前面","後面"],[1],113,2,3],["危險性機械及設備安全檢查規則中所適用之營建用提升機，係指導軌或升降路之高度在多少公尺以上之營建用提升機？",["10","20","5","15"],[1],113,2,3],["下列那些屬應用弱連結之安全設計？",["自動撒水滅火系統","鍋爐水位計","警告標示","化工儲槽之破裂盤"],[0,3],113,2,3],["下列何種法令規定，雇主應擬定安全衛生作業標準？",["職業安全衛生管理辦法","職業安全衛生教育訓練規則","職業安全衛生法施行細則","勞工作業環境監測實施辦法"],[2],113,2,3],["穿戴防護衣或裝備，以防止環境危害所造成之傷害，在危害消除與控制型態屬下列何者？",["抑制","隔離","稀釋","連續"],[1],113,2,3],["下列何者為物理性爆炸？",["水蒸汽爆炸","粉塵爆炸","失控反應爆炸","核子反應"],[0],113,2,3],["實施自動檢查以後，必須採取下列何項措施始能達到防止職業災害，保障職業安全與健康之目的？",["切實改善","聘請專家指導","舉行研討會","提出檢查報告"],[0],113,2,3],["某一工廠新設一座吊升荷重為5公噸之固定式起重機，下列那些非屬該起重機所需之法定檢查？",["使用檢查","熔接檢查","型式檢查","竣工檢查"],[0,1],113,2,3],["依固定式起重機安全檢查構造標準規定，固定式起重機應以銘牌標示相關事項，包括下列那些？",["吊升荷重","製造者名稱","荷重試驗年月","製造年月"],[0,1,3],113,2,3],["依職業安全衛生法規定，安全衛生工作守則應由下列何者訂定？",["勞動部","勞工","雇主","雇主會同勞工代表"],[3],113,2,3],["依危險性工作場所審查及檢查辦法規定，對工程內容較複雜、工期較長、施工條件變動性大等特殊情況之丁類危險性工作場所，得報經下列何單位同意後，分段申請審查？",["地方主管機關","工程主辦機關","勞動檢查機構","公共工程委員會"],[2],113,1,3],["下列何者非為爆炸抑制系統之單元？",["安全閥","滅火劑","警報器","控制系統"],[2],113,1,3],["依高壓氣體勞工安全規則規定，埋設於地盤內之液化石油氣儲槽，其頂部至少應距離地面幾公分？",["60","100","30","150"],[0],113,1,3],["依職業安全衛生管理辦法規定，事業單位勞工多少人以上，雇主應訂定職業安全衛生管理規章？",["100","30","300","50"],[0],113,1,3],["下列那些為操作衝剪機械可能發生之危害？",["被夾","被切、割","感電","墜落"],[0,1,2],113,1,3],["依高壓氣體勞工安全規則規定，下列何者同時具有毒性與可燃性？",["氟","二甲醚","甲烷","硫化氫"],[3],113,1,3],["通風測定之常用測定儀器有發煙管、熱偶式風速計、皮托管(PitotTube)及液體壓力計等，其中皮托管為可測定下列何者？",["空氣成分","空氣速度","空氣濕度","含氧濃度"],[1],113,1,3],["下列何者不是職業衛生之危害因子評估所需參考事項？",["勞工作業場所容許暴露標準","環境監測","生物偵測","工作設備種類"],[3],113,1,3],["依職業安全衛生法規定，安全衛生工作守則訂定後，下列何種程序為正確？",["應報警察機關備查","應報經勞動檢查機構備查","應報經地方主管機關備查","經雇主核定後實施"],[1],113,1,3],["雇主應於機器人顯明易見之位置標示那些事項？",["最大可承受外力或力矩","型式","製造者名稱","機器人外觀尺寸"],[1,2],113,1,3],["我國技能檢定及發證相關事宜，係規範於下列何者？",["職業安全衛生法","就業服務法","勞動檢查法","職業訓練法"],[3],113,1,3],["硫化氫導致最主要之危害屬下列何者？",["物理性窒息","致癌性","致過敏性","化學性窒息"],[3],111,2,3],["依職業安全衛生設施規則規定，離地多少公尺以內之傳動帶，應裝置適當之圍柵或護網？",["2","1.8","2.5","3"],[0],111,2,3],["空氣中有害物進入人體之最主要途徑為何？",["耳朵","眼睛","頭髮","呼吸道"],[3],111,2,3],["加工物截斷，有飛散危害勞工之虞時，應於加工機械設何種防護裝置？",["護罩","欄杆","套胴","光電開關"],[0],111,2,3],["依危險性工作場所審查及檢查辦法規定，下列那些屬丁類危險性工作場所？",["建築物頂樓樓板高度在80公尺以上之建築工程","單跨橋梁之橋墩跨距在75公尺以上或多跨橋梁之橋墩跨距在50公尺以上之橋梁工程","長度500公尺未有豎坑之隧道工程","模板支撐高度在5公尺以上之工程"],[0,1],111,2,3],["各產業中耗能佔比最大的產業為",["公用事業","能源密集產業","農林漁牧業","服務業"],[1],111,2,3],["依機械設備器具安全標準規定，衝剪機械之雙手操作式安全裝置，其一按鈕之外側與其他按鈕之外側，至少應距離多少公厘以上？",["200","300","100","400"],[1],111,2,3],["輸氣管面罩屬下列何種防護具？",["無動力過濾式","供氣式","組合式","動力過濾式"],[1],111,1,3],["防止酸、鹼、化學品傷害皮膚之職業衛生防護手套，下列那些為較適合材質？",["合成纖維","皮革","棉布","天然橡膠"],[0,3],111,1,3],["依職業安全衛生管理辦法規定，職業安全衛生委員會至少應每幾個月開會1次？",["3","1","2","4"],[0],111,1,3],["關於綠色採購的敘述，下列何者錯誤？",["以精美包裝為主要首選","採購的產品對環境及人類健康有最小的傷害性","採購回收材料製造之物品","選購產品對環境傷害較少、污染程度較低者"],[0],111,1,3],["職業安全衛生法所稱有母性健康危害之虞之工作，不包括下列何種工作型態？",["駕駛運輸車輛","長時間站立姿勢作業","輪班及夜間工作","人力提舉、搬運及推拉重物"],[0],110,3,3],["依職業安全衛生管理辦法規定，職業安全衛生人員離職，應向那個單位報備？",["同業公會","當地縣（市）政府","當地警察局","當地勞動檢查機構"],[3],110,3,3],["依勞動基準法規定，女工分娩前後，雇主應給予產假幾星期？",["8","6","12","10"],[0],110,3,3],["勞動基準法第84條之1規定之工作者，因工作性質特殊，就其工作時間，下列何者正確？",["無例假與休假","勞雇間應有合理協商彈性","不另給予延時工資","完全不受限制"],[1],110,3,3],["依高壓氣體勞工安全規則規定，供進行反應、分離、精煉、蒸餾等製程之塔之高壓氣體設備，以其最高位正切線至最低位正切線間之長度在幾公尺以上者，應具能承受地震影響之耐震構造？",["2","5","4","3"],[1],110,3,3],["下列何種作業較不需要列入工作安全分析？",["傷害頻率高的工作","潛在高危害性的工作","低危害重複性的生產工作","臨時性的工作"],[2],110,3,3],["下列有關健康檢查結果評估及處理之事項，那些正確？",["每次健檢後進行整體性之評估","將特殊健康檢查結果報告及第三級管理以上之勞工資料陳報中央主管機關","依照醫師之建議適當配置勞工於工作場所作業","對健康檢查發現健康異常之勞工，由部門主管判定是否與職業原因有關"],[0,1,2],110,3,3],["依職業安全衛生法規定，下列何項機械或設備之操作人員，雇主應僱用經技術士技能檢定或訓練合格人員充任之？",["簡易提升機","升降機","鍋爐","圓盤鋸"],[2],110,3,3],["風險評估的四大實施步驟，(a)風險判定(b)危害評估(c)危害辨識(d)擬定風險控制計畫，其實施步驟依序為下列何者？",["b→c→d→a","a→b→c→d","d→a→b→c","c→b→a→d"],[3],110,3,3],["請有工作安全評估經驗的專家，對工廠各方面進行一般性的檢查，其範圍很廣，而所需的時間較短，此種危害評估技術，屬於下列何者？",["故障樹分析","初步危害分析","危害與可操作性分析","影響分析"],[1],110,3,3],["如果馬桶有不正常的漏水問題，下列何者處理方式是錯誤的？",["因為馬桶還能正常使用，所以不用著急，等到不能用時再報修即可","通知水電行或檢修人員來檢修，徹底根絕漏水問題","滴幾滴食用色素到水箱裡，檢查有無有色水流進馬桶，代表可能有漏水","立刻檢查馬桶水箱零件有無鬆脫，並確認有無漏水"],[0],110,2,3],["下列何種方法係指一種由上而下的方析方式，回溯發展模式，演繹或推論後果至其原因將各種不欲發生之故障情況？",["初步危害分析法","失誤樹分析法","原因後果分析法","共同原因分析法"],[1],110,2,3],["職業安全衛生設施規則所稱之車輛機械，包括下列那些？",["鏟土機","刮運機","固定式起重機","手推車"],[0,1],110,2,3],["依危險性機械及設備安全檢查規則規定，雇主於移動式起重機檢查合格證有效期限屆滿前幾個月，應填具移動式起重機定期檢查申請書申請定期檢查；逾期未申請檢查或檢查不合格者，不得繼續使用？",["3","1","4","2"],[1],110,1,3],["依高壓氣體勞工安全規則規定，製造壓力超過每平方公分幾公斤之壓縮乙炔時，應添加稀釋劑？",["30","2","10","25"],[3],110,1,3],["依勞工健康保護規則規定，特殊健康檢查結果部分或全部項目異常，經醫師綜合判定為部分或全部異常，而與工作無關者，屬於下列何級健康管理？",["第二級","第一級","第四級","第三級"],[0],109,3,3],["事業單位所聘僱外國人連續曠職幾日失去聯繫時，雇主應通報主管機關？",["4","2","3","1"],[2],109,2,3],["依職業安全衛生管理辦法規定，事業單位以其事業之全部或部分交付承攬時，如該承攬人使用之機械、設備或器具係由原事業單位提供者，該機械、設備或器具如無特別規定，應由下列何者實施定期檢查及重點檢查？",["承攬人","原事業單位","再承攬人","最後承攬人"],[1],109,1,3],["下列何者非屬失能傷害？",["損失日數1日","損失日數未滿1日","損失日數2日","損失勞保給付日數3日"],[1],109,1,3],["依高壓氣體勞工安全規則規定，高壓氣體貯存區周圍在多少公尺內不得有煙火或放置危險物質？",["2","5","3","4"],[0],109,1,3],["依危險性機械及設備安全檢查規則規定，第一種壓力容器在下列那些情形需申請重新檢查？",["經禁止使用擬恢復使用者","遷移裝置地點而重新裝設者","從國外進口者","補強支撐有變動者"],[0,1,2],109,1,3],["機械、設備、器具、原料、材料等物件設計、製造或輸入者及工程之設計施工者，致力防止發生職業災害，應於那些階段實施風險評估？",["輸入","施工規劃","設計、製造","使用"],[0,1,2],108,3,3],["某一工廠新設一座吊升荷重為5公噸之固定式起重機，下列那些非屬其所需之法定檢查？",["熔接檢查","竣工檢查","型式檢查","使用檢查"],[0,3],108,3,3],["依職業安全衛生管理辦法規定，下列那些檢查需要訂定自動檢查計畫？",["作業檢點","機械、設備之重點檢查","機械、設備之作業檢查","機械之定期檢查"],[1,2,3],108,3,3],["依鍋爐及壓力容器安全規則規定，雇主於鍋爐房儲存固體燃料應距離鍋爐外側多少公尺以上？",["1.5","1.2","1","2"],[1],115,2,2],["依職業安全衛生設施規則規定，離地幾公尺以內的轉軸應置適當的圍柵、掩蓋、護網或套管？",["1.5","1","2","2.5"],[2],115,2,2],["依職業安全衛生管理辦法規定，第一類事業單位勞工人數在幾人以上者，應設直接隸屬雇主之專責一級管理單位？",["200","30","100","50"],[2],115,2,2],["下列何者是訂定職業安全衛生管理計畫，先要確立的重點？",["計畫期間","基本方針","計畫目標","計畫項目"],[1],115,2,2],["將車床集中成車床班，鑽床集中成鑽床班，是屬於下列何種佈置的形式？",["固定式","功能式","製程式","混合式"],[1],115,2,2],["機械在轉動、銳邊及帶電部分加以防護，屬於下列何種防護方法？",["對應","隔離","閉鎖","連鎖"],[1],115,2,2],["槽內作業，1人在槽外監視槽內作業者是否發生危險並提供必要援助，此為下列何種安全系統？",["警告系統","偵測系統","互護系統","自護系統"],[2],115,2,2],["重複性傷害預防有五大步驟：(a)工程改善(b)確定改善目標(c)行政管理(d)改善績效評估(e)尋找累積性傷害的潛在危險因子；其預防步驟依序為下列何者？",["b→c→e→a→d","e→b→c→a→d","b→e→a→c→d","a→d→b→c→e"],[2],115,2,2],["張三在甲工廠工作，擔任吊升荷重2公噸之固定式起重機操作員及荷重2公噸之堆高機操作員，請問甲工廠雇主應對張三實施下列何者訓練？",["吊升荷重未滿3公噸之固定式起重機操作訓練","堆高機之操作訓練","不必訓練","吊升荷重未滿3公噸之固定式起重機操作訓練及堆高機之操作訓練"],[3],115,1,2],["從人因之角度，下列何種工作空間設計，屬於較適合站姿作業？",["所有零件、工具能就近取得之作業","作業時雙手抬起不超過15公分","以精密組裝或書寫為主的作業","處理物品重量大於4.5公斤"],[3],115,1,2],["鍋爐管線未有隔熱被覆而使勞工灼傷，屬於下列何項因素所引起之職業傷害？",["設備","政策","人為","成本"],[0],115,1,2],["工作場所有立即發生危險之虞時，何人應即令停止作業，並使勞工退避至安全場所？",["業主或雇主","部門主管或作業主管","工作場所負責人或部門主管","雇主或工作場所負責人"],[3],115,1,2],["下列何者不是以視覺感官方法設計之警告方式？",["夜間障礙物之紅色閃光燈","危險物運輸卡車上之易燃告示牌","高壓設備之請勿接近標示","以警鈴提示火警"],[3],115,1,2],["調查局限空間缺氧引起之職業災害，下列要因何者通常與缺氧原因無「直接關係」？",["化學性反應","動植物之生化作用","空氣溫濕度","氣體置換"],[2],115,1,2],["上下班的交通方式有很多種，其中包括：A.騎腳踏車；B.搭乘大眾交通工具；C.自行開車，請將前述幾種交通方式之單位排碳量由少至多之排列方式為何？",["ACB","ABC","BAC","CBA"],[1],115,1,2],["勞工因職業災害而致死亡，雇主應依勞動基準法規定給予罹災家屬幾個月之平均工資死亡補償？",["5","15","50","40"],[3],115,1,2],["下列何者非健康促進的項目？",["戒菸計畫","有氧運動","指認呼喚","八段錦"],[2],115,1,2],["為了滿足機能性安全需求，除了可在設計階段即採用複數(並聯)系統之外，在使用階段也應注意檢點與維修保養，此即下列何者？",["本質安全","失效安全","防呆措施","高可靠度技術"],[3],115,1,2],["依危害性化學品標示及通識規則規定，危害物質應標示事項，除危害圖式外，其內容需包括下列哪些？",["製造者、輸入者或供應者之名稱、地址及電話","消防機關電話、地址","危害警告訊息","名稱及危害成分"],[0,2,3],115,1,2],["對於營建用提升機，下列敘述何者正確？",["使用應不得超過積載荷重","如瞬間風速有超過每秒20公尺之虞時應增設拉索，以預防其倒塌","應於捲揚用鋼索上加註標識或設置警報裝置等，以預防鋼索過捲","雇主於中型營建用提升機設置完成時，應自行實施荷重試驗，試驗紀錄應保存3年"],[0,2,3],114,3,2],["依職業安全衛生設施規則規定，對於高壓氣體之貯存，下列敘述哪些為正確？",["可燃性氣體、毒性氣體及氧氣之鋼瓶，應分開貯存","盛裝容器和空容器應分區放置","劇毒性氣體不得貯存","容器應保持在攝氏40度以下"],[0,1,3],114,3,2],["下列何者是最佳的危害控制先後順序(A.從危害所及的路徑控制；B.從暴露勞工加以控制；C.控制危害源)？",["A→B→C","B→C→A","C→A→B","C→B→A"],[2],114,3,2],["下列何者非屬危險物儲存場所應採取之火災爆炸預防措施？",["使用工業用電風扇","裝設可燃性氣體偵測裝置","標示「嚴禁煙火」","使用防爆電氣設備"],[0],114,3,2],["下列何者是海洋受污染的現象？",["臭氧層破洞","溫室效應","形成紅潮","形成黑潮"],[2],114,3,2],["可燃性氣體偵測器是測定下列何者？",["二氧化碳濃度","含碳濃度","含氧濃度","燃燒(爆炸)下限百分比"],[3],114,3,2],["利用豬隻的排泄物當燃料發電，是屬於下列哪一種能源？",["太陽能","地熱能","核能","生質能"],[3],114,3,2],["對於固定式起重機設置之階梯，下列那些敘述符合固定式起重機安全檢查構造標準規定？",["對水平之傾斜度應在75度以下","階面之寬度應在10公分以上，且各階面應相等","每一階之高度應在30公分以下，且各階梯間距離應相等","設置之堅固扶手高度至少應在60公分以上"],[0,1,2],114,3,2],["依勞工健康保護規則規定，下列那些作業不適合罹患高血壓症者從事？",["高溫作業","重體力勞動作業","非游離輻射作業","起重機運轉作業"],[0,1],114,3,2],["進行槽內缺氧作業時，應穿戴何種呼吸防護器具？",["氧氣急救器","口罩","半面式防毒面罩","空氣呼吸器"],[3],114,3,2],["由有實務經驗的現場基層主管與現場作業人員共同討論獲致的一項安全作業程序，係指下列何者？",["工作分析","安全觀察","安全檢查","安全作業標準"],[3],114,3,2],["依經濟部能源署「指定能源用戶應遵行之節約能源規定」，在正常使用條件下，公眾出入之場所其室內冷氣溫度平均值不得低於攝氏幾度？",["24","26","22","25"],[1],114,3,2],["因沖床模具、鍛造機槌等造成之捲夾挫傷，屬於下列何種職業災害類型？",["被夾、被捲","被切、割、擦傷","衝撞","不當行為"],[0],114,3,2],["依職業安全衛生設施規則規定，勞工於良導體機器設備內從事檢修工作所用之手提式照明燈，其使用電壓不得超過多少伏特？",["12","6","24","28"],[2],114,1,2],["對於吹哨者保護規定，下列敘述何者有誤？",["事業單位不得對勞工申訴人終止勞動契約","勞動檢查機構受理勞工申訴必須保密","事業單位不得有不利勞工申訴人之處分","為實施勞動檢查，必要時得告知事業單位有關勞工申訴人身分"],[3],114,1,2],["為了取得良好的水資源，通常在河川的哪一段興建水庫？",["中游","上游","下游","下游出口"],[1],114,1,2],["辦理職業安全衛生教育訓練之規劃順序，下列何項最為優先？",["決定訓練之對象","決定訓練方法","成果之評價","訓練之實施"],[0],114,1,2],["暫時全失能之損失日數，應按受傷後所經過之損失總日數登記，此項總日數不包括下列何者？",["復工後由該次傷害所引起之其他全日不能工作之日數","經過之休假日","受傷當日","經過之星期日"],[2],114,1,2],["高壓氣體容器之定期檢查，依危險性機械及設備安全檢查規則規定，自構造檢查合格日起算未滿15年者，須每幾年檢查1次以上？",["3","5","2","1"],[1],114,1,2],["乙類危險性工作場所於審查後，勞動檢查機構應實施檢查之設施為何？",["墜落危害預防設施","火災爆炸危害預防設施","有害物洩漏及中毒危害預防設施","人員感電預防措施"],[1,2],114,1,2],["溫室氣體排放量：指自排放源排出之各種溫室氣體量乘以各該物質溫暖化潛勢所得之合計量，以",["氧化亞氮(N2O)","二氧化碳(CO2)","甲烷(CH4)","六氟化硫(SF6)當量表示"],[1],114,1,2],["以勞動檢查機構所發檢查結果通知書之全部內容公告者，應公告於那些場所之一？",["餐廳、宿舍及各作業場所之公告場所","事業單位管制勞工出勤之場所","與工會或勞工代表協商同意之場所","公告於最嚴重之違反規定場所之一"],[0,1,2],114,1,2],["依職業安全衛生設施規則規定，如一般工作場所平均每一勞工佔有10立方公尺，則該場所每分鐘每一勞工所需之新鮮空氣為多少立方公尺以上？",["0.4","0.6","0.3","0.14"],[0],114,1,2],["在故障樹分析中，因系統邊界或分析範圍之限制，未繼續分析下去之事件，或不再深究人為失誤的原因，稱之為何種事件？",["未發展事件","基本事件","中間事件","頂端事件"],[0],114,1,2],["高壓氣體類壓力容器1日之處理能力1000立方公尺之下列何種氣體之工作場所，不屬於勞動檢查法所稱之危險性工作場所？",["氮氣","可燃性氣體","氧氣","有毒氣體"],[0],113,2,2],["下列何者非屬使用合梯，應符合之規定？",["梯腳與地面之角度應在80度以上","有安全之防滑梯面","合梯應具有堅固之構造","合梯材質不得有顯著之損傷、腐蝕等"],[0],113,2,2],["依機械設備器具安全標準規定，衝剪機械安全裝置操作用電氣回路之電壓，應在多少伏特以下？",["160","50","100","200"],[0],113,2,2],["依職業安全衛生教育訓練規則規定，下列何項作業勞工，雇主無需對其實施特殊作業安全衛生教育訓練？",["小型鍋爐之操作","荷重在1公噸以上之堆高機操作","衝床作業","潛水作業"],[2],113,2,2],["依營造安全衛生設施標準規定，雇主對於高度在多少公尺以上之吊料平臺構築，應由專任工程人員事先以預期施工時之最大荷重，依結構力學原理妥為設計",["3","7","5","9"],[2],113,2,2],["依機械設備器具安全標準規定，下列何者為動力衝剪機械雙手操作式安全裝置？",["寸動行程","安全一行程","連續行程","一行程"],[1],113,2,2],["活線作業勞工應佩戴何種防護手套？",["棉紗手套","防振手套","絕緣手套","耐熱手套"],[2],113,2,2],["依職業安全衛生管理辦法規定，職業安全衛生委員會置委員7人以上，勞工代表應佔委員人數多少比例以上？",["1/4","1/5","1/3","1/2"],[2],113,2,2],["以乾粉滅火器進行滅火，係屬於下列何種控制方法？",["安全距離","隔離","壓力釋放口","冷卻"],[1],113,1,2],["損失控制實務中，鑑定事故的基本原因是要找出下列何者？",["不安全的方法","管理上的錯誤、疏漏","不安全的動作","危險的情況"],[1],113,1,2],["依職業安全衛生管理辦法規定，下列何種人員具有職業安全管理師之資格？",["具有職業衛生技師資格者","曾任勞動檢查員具有工作經驗2年以上者","國內專科以上學校工業安全衛生類科畢業者","領有職業安全管理甲級技術士證照者"],[3],113,1,2],["在燃燒界限範圍內，可燃性氣體蒸氣與空氣的混合濃度在靠近燃燒界限值附近時，反應速度為何？",["最小","不變","先變大後減小","最大"],[0],113,1,2],["依職業安全衛生管理辦法規定，職業安全衛生委員會設置之委員人數最少需要多少人？",["5","3","7","9"],[2],113,1,2],["財物損失事故費用涵蓋下列那些？",["醫療費用","機械費用","材料費用","看護費用"],[1,2],111,2,2],["下列對職業安全衛生標示之形狀種類說明之敘述那些正確？",["圓形用於禁止","正方形或長方形用於一般說明或提示","尖端向上之正三角形用於注意","尖端向下之正三角形用於警告"],[0,1],111,2,2],["依高壓氣體勞工安全規則規定，對高壓氣體之製造，於其生成、分離、精煉、反應、混合、加壓或減壓過程中，附設於安全閥或釋放閥之停止閥，應維持在何種狀態？",["全關閉","全開放","三分之一開放","半開放"],[1],111,2,2],["「垃圾強制分類」的主要目的為：A.減少垃圾清運量B.回收有用資源C.回收廚餘予以再利用D.變賣賺錢？",["ABC","BCD","ACD","ABCD"],[0],111,2,2],["檢舉人應以何種方式檢舉貪污瀆職始能核給獎金？",["匿名","以真實姓名檢舉","委託他人檢舉","以他人名義檢舉"],[1],111,2,2],["下列何項操作人員，雇主毋需使其受危險性設備操作人員安全訓練？",["高壓氣體容器","鍋爐(小型鍋爐除外)","吊升荷重未滿5公噸之固定式起重機","高壓氣體特定設備"],[2],111,2,2],["雇主架設之通道，有墜落之虞之場所，依職業安全衛生設施規則規定，應置備高度多少公分以上之堅固扶手？",["50","65","75","70"],[2],111,1,2],["勞工未切實遵行安全衛生工作守則，主管機關最高可處罰鍰新台幣多少元？",["1,000","3,000","6,000","9,000"],[1],111,1,2],["依職業安全衛生設施規則規定，室內工作場所自路面起算多少公尺高度範圍內，不得有障礙物？",["1.8","1.5","2","3"],[2],111,1,2],["下列何者非為粉塵雲之點火源？",["火花","明火","輻射熱","熱表面"],[2],111,1,2],["某工廠因為生產需要，將工作平台高度提升到三公尺高，為了防止人員發生墜落風險，下列何者不屬於工程改善事項？",["設置護欄或護蓋","使勞工配戴安全帶","使用起重吊掛作業","設置上下升降設備或防墜設施"],[1],111,1,2],["拒絕、規避或妨礙依職業安全衛生法規定之檢查者，可處下列何種處罰？",["新臺幣3萬元以上30萬元以下罰鍰","新臺幣3千元以下之罰鍰","新臺幣3萬元以上6萬元以下罰鍰","3年以下有期徒刑"],[0],111,1,2],["金屬鋰、鈉、鉀引起火災屬於下列何類火災？",["B類","C類","D類","A類"],[2],111,1,2],["公司訂定誠信經營守則時，不包括下列何者？",["禁止不誠信行為","禁止提供不法政治獻金","禁止行賄及收賄","禁止適當慈善捐助或贊助"],[3],111,1,2],["下列那種呼吸防護具於使用時，空氣中的有害物較易侵入面體內？",["正壓供氣式呼吸防護具","負壓呼吸防護具","自攜式呼吸器","輸氣管面具"],[1],111,1,2],["因踏穿而墜落致傷害時，應歸類為下列何種職業災害類型？",["墜落","衝撞","物體飛落","踏穿"],[0],111,1,2],["依職業安全衛生設施規則規定，雇主對於使用對地電壓超過多少伏特以上之移動式電動機具，應於該電動機具之連接電路上設置合適之漏電斷電器？",["150","125","50","110"],[0],110,3,2],["決定實施工作安全分析的工作項目時，下列那項應最優先選擇？",["經常性工作","臨時性工作","傷害頻率高的工作","新工作"],[2],110,3,2],["針對工作場所內可能造成之各種重大災害，以演繹法推導出造成失誤之各個因子之方法，屬於下列何者？",["危害與可操作分析","故障樹分析","檢核表(checklist)","如果－結果分析(what-if)"],[1],110,3,2],["下列何項危害評估技術之目的在於對不同程度之潛在災變事故狀況，作定性和定量分析，藉以判斷各種災變事故對廠內工作人員、周圍居民和環境影響之程度？",["影響分析","初步危害分析","危害與可操作性分析","故障樹分析"],[2],110,3,2],["家人洗澡時，一個接一個連續洗，也是一種有效的省水方式嗎？",["是，因為可以節省等熱水流出所流失的冷水","否，這跟省水沒什麼關係，不用這麼麻煩","否，因為等熱水時流出的水量不多","有可能省水也可能不省水，無法定論"],[0],110,3,2],["依營造安全衛生設施標準規定，雇主對於框式鋼管式施工架之構築，其最上層及每隔幾層應設置水平梁？",["5","4","3","6"],[0],110,3,2],["在安全改善之優先順序上，當由設計方法消除危害及設計安全防護裝置為不可行時，下列何者應優先採行？",["裝設警報裝置","辦理員工健康檢查","使用個人防護具","辦理人員安全訓練"],[0],110,3,2],["裝配鍋爐的佈置形式，以下列何者為適宜？",["混合式","製程式","固定式","功能式"],[2],110,3,2],["依職業安全衛生管理辦法規定，車輛系營建機械應多久實施整體定期檢查一次？",["3年","4年","2年","1年"],[3],110,3,2],["依勞工健康保護規則規定，勞工暴露工作日八小時日時量平均音壓級噪音在多少分貝以上之作業，為特別危害健康作業？",["95","90","80","85"],[3],110,2,2],["依高壓氣體勞工安全規則規定，氰化氫之灌氣容器，應於灌裝後靜置幾小時以上，確認無氣體之漏洩後，於其容器外面張貼載明有製造年月日之貼籤？",["10","24","48","15"],[1],110,2,2],["下列有關特殊健康檢查的描述，那些正確？",["將每位勞工健康檢查之詳細資料公佈在顯明而易見之場所","從事鉛中毒預防規則所稱鉛作業的勞工應實施特殊健康檢查","檢查紀錄至少保存30年","從事特別危害健康作業勞工，應於變更其作業時實施特殊健康檢查"],[1,3],110,2,2],["於亞硫酸氣體場所使用之防毒面具，其濾罐應選用下列何種較適宜？",["有機氣體用濾罐","二氧化硫用濾罐","消防用濾罐","酸性氣體用濾罐"],[1],110,2,2],["有關事業單位發生勞工死亡之職業災害後之處理，下列所述雇主之作為何者有誤？",["如已報告勞動檢查機構，則得免於當月職業災害統計月報表中陳報","非經許可不得移動或破壞現場","應實施調查、分析及作成紀錄","應於8小時內通報勞動檢查機構"],[0],110,2,2],["當作業場所中含有對眼睛具刺激、危害作用的物質時，使用之防護面具其面體應為下列何者？",["全面體","寬鬆面體","半面體","四分之一面體"],[0],110,2,2],["下列那些非化學暴露指數(CEI)所包括的外洩後果因子？",["工廠配置","製程參數","物質庫存量","立即毒性"],[1,3],110,2,2],["大氣層中臭氧層有何作用？",["造成光害","保持溫度","對流最旺盛的區域","吸收紫外線"],[3],110,2,2],["下列那項非為部門主管之安全職責？",["工作安全教導","安全觀察","安全政策制訂","安全教育訓練"],[2],110,2,2],["危害性化學品為混合物時，下列之敘述何者錯誤？",["未作整體測試者，對於燃燒、爆炸及反應性等物理性危害，視同具各該成分之燃燒、爆炸及反應性","混合物已作整體測試者，依整體測試結果，判定危害性","危害性化學品主要成分濃度重量百分比在百分之一以上者，應列出其化學名稱","未作整體測試者，其健康危害性，除具有科學資料佐證外，視同具各該成分之健康危害性"],[0],110,2,2],["使用於輕型懸吊式施工架上之懸吊鋼索，其安全係數應在多少以上？",["10","2.5","5","7.5"],[0],110,2,2],["依危害性化學品標示及通識規則之規定，危害性化學品標示圖式符號之背景為何種顏色？",["白色","紅色","黃色","橙色"],[0],110,2,2],["依職業安全衛生設施規則規定，雇主對研磨機於更換研磨輪後，應先檢驗有無裂痕，並應在防護罩下試轉多少分鐘以上？",["3","2","0.5","1"],[0],110,2,2],["依危險性機械及設備安全檢查規則規定，高壓氣體特定設備係指供高壓氣體之下列何種行為之設備及其支持構造物？",["供應","消費","運輸","製造"],[3],110,1,2],["依職業安全衛生設施規則規定，150伏特以下之低壓帶電體前方，可能有檢修、調整、維護之活線作業時，其最小工作空間不得小於多少公分？",["120","90","105","80"],[1],110,1,2],["某一勞工在工作桌上以圓鋸鋸斷木材，手指不慎被鋸傷，則該災害的媒介物為下列何者？",["圓鋸","傳動帶","木材","工作桌"],[0],110,1,2],["依危險性機械及設備安全檢查規則規定，下列何者非為固定式起重機所需之檢查？",["重新檢查","使用檢查","型式檢查","竣工檢查"],[1],110,1,2],["下列何者是室內空氣污染物之來源：A.使用殺蟲劑；B.使用雷射印表機；C.在室內抽煙；D.戶外的污染物飄進室內？",["BCD","ABCD","ACD","ABC"],[1],110,1,2],["火焰的傳播速度在亂流時比在層流時為何？",["慢","快","相同","不一定"],[1],110,1,2],["下列有關健康管理之敘述那些正確？",["定期之體格檢查有助於早期發現是否已受到危害因子之影響","健康管理係以保持或增進健康為目的","體格檢查可作為配工之參考，可篩選體質是否宜從事存在危害因子場所之作業","健康管理一般之主要手段為體格檢查及健康檢查"],[1,2,3],110,1,2],["依職業安全衛生設施規則規定，下列何者為氧化性物質？",["氯酸鉀","過氧化丁酮","過醋酸","三硝基苯"],[0],110,1,2],["以動力吊升貨物為目的，具有主柱、吊桿，另行裝置原動機，並以鋼索操作升降之機械裝置，為下列何者？",["移動式起重機","升降機","人字臂起重桿","簡易提升機"],[2],109,3,2],["依職業安全衛生設施規則規定，作業前應測定可燃性氣體或易燃性液體蒸氣，其濃度達爆炸下限值之多少百分比以上時，應即刻使勞工退避至安全場所？",["20","30","40","10"],[1],109,3,2],["勞工或雇主對於職業疾病經醫師診斷認有異議時，得檢附有關資料，向下列何者申請認定？",["中央衛生主管機關","直轄市、縣（市）主管機關","勞工保險監理委員會","該管勞動檢查機構"],[1],109,3,2],["下列哪些廢紙類不可以進行資源回收？",["紙尿褲","報紙","包裝紙","雜誌"],[0],109,3,2],["下列有關游離輻射之敘述那些正確？",["在工業上常使用者為α、β、γ、Ｘ射線及中子射線等，多用於破壞性檢測","游離輻射會對人體造血器官造成危害","長期暴露低劑量游離輻射可能造成細胞染色體突變或致癌","能使物質產生游離現象之輻射能稱為游離輻射"],[1,2,3],109,3,2],["依職業安全衛生設施規則規定，搬器地板與樓板相差多少距離以上時，應有使升降機門不能開啟之連鎖裝置？",["7.5公分","7.5公厘","15公厘","15公分"],[0],109,3,2],["依職業安全衛生法規定，勞工不參加雇主安排之安全衛生教育、訓練，下列敘述何者正確﹖",["主管機關得予處分罰鍰","法院得予判決徒刑","法院得予判決罰金","雇主得予處分罰鍰"],[0],109,3,2],["依職業安全衛生管理辦法規定，第一類事業單位勞工人數在幾人以上者，應參照中央主管機關所定之職業安全衛生管理系統指引，建置適合該事業單位之職業安全衛生管理系統？",["100","500","300","200"],[3],109,2,2],["因舉重而扭腰係由於身體動作不自然姿勢，動作之反彈，引起扭筋、扭腰及形成類似狀態造成職業災害，其災害類型為下列何者？",["不當方針","不當設備","不當動作","不當狀態"],[2],109,2,2],["事業單位與承攬人、再承攬人分別僱用勞工共同作業時，為防止職業災害，工作場所之連繫與調整之措施，屬下列何者之職責？",["承攬人","原事業單位","再承攬人","關係事業"],[1],109,2,2],["下列何者是職業安全衛生管理系統之主動式評鑑資料？",["安全衛生稽核","虛驚事故","附近居民抗議","主管機關的糾正"],[0],109,2,2],["依職業安全衛生教育訓練規則規定，下列何者不需接受有害作業主管安全衛生教育訓練？",["缺氧作業主管","粉塵作業主管","鉛作業主管","液化石油氣製造安全作業主管"],[3],109,2,2],["依職業安全衛生設施規則規定，室內工作場所主要人行道寬度不得小於幾公尺？",["0.8","1.2","1.5","1.0"],[3],109,1,2],["依職業安全衛生法施行細則規定，下列何者非屬特別危害健康之作業？",["會計作業","粉塵作業","游離輻射作業","噪音作業"],[0],109,1,2],["室內裝修業者承攬裝修工程，工程中所產生的廢棄物應該如何處理？",["河岸邊掩埋","委託合法清除機構清運","倒在偏遠山坡地","交給清潔隊垃圾車"],[1],109,1,2],["風險控制執行策略中，下列何者屬於工程控制法？",["修改操作方法","修改製程設計","修改操作條件","修改操作步驟"],[1],109,1,2],["依高壓氣體勞工安全規則規定，高壓氣體儲存能力在100立方公尺或1公噸以上之儲槽，應多久定期測定其沉陷狀況1次？",["1個月","9個月","6個月","1年"],[3],109,1,2],["下列經中央主管機關指定適用機械設備器具安全標準者為何？",["動力衝剪機械","推土機","動力堆高機","手推刨床"],[0,2,3],108,3,2],["若將可燃性混合氣體與著火源完全隔離狀態下予以加熱時，當達到某一溫度，就會著火燃燒，此時之溫度，稱為該物質之下列何者？",["沸點","閃火點","著火點","引火點"],[2],108,3,2],["下列那些為研磨機使用之正確敘述？",["研磨輪使用前無須作業前試運轉，僅需每週檢查1次即可","研磨輪更換時應先檢驗是否有無裂痕","研磨輪除側面使用外，不得使用側面進行研磨","研磨機之使用不得超過規定之最高使用圓周速度"],[1,2,3],108,3,2],["依機械類產品型式驗證實施及監督管理辦法規定，型式驗證合格證明書之有效期為多少年？",["5","3","10","15"],[1],108,2,2],["下列那些屬勞動檢查法第27條所稱之重大職業災害？",["發生災害罹災3人以上者","發生死亡災害者","發生光氣之洩漏，致1人以上罹災勞工需住院治療者","1人發生9等殘廢之災害"],[0,1,2],108,2,2],["依勞工健康保護規則規定，下列哪些是特別危害健康之作業？",["游離輻射作業","重體力勞動作業","粉塵作業","鉛作業"],[0,2,3],108,1,2],["事業單位發生職業安全衛生法第37條第2項規定之職業災害時，除必要之急救、搶救外，雇主非經下列何種機構或機關許可，不得移動或破壞現場？",["警察人員","勞動檢查機構","地方主管機關","司法機關"],[1,3],108,1,2],["依危險性工作場所審查及檢查辦法規定，從事石油產品之裂解反應，以製造石化基本原料之工作場所，應歸類為何種危險性工作場所？",["乙類","甲類","丙類","丁類"],[1],107,3,2],["依勞工健康保護規則規定，合格急救人員每一輪班次勞工人數未滿50人者設置1人，50人以上每滿多少人增設1人？",["100","200","150","50"],[3],107,3,2],["依勞動基準法規定，下列何者屬不定期契約？",["臨時性或短期性的工作","有繼續性的工作","季節性的工作","特定性的工作"],[1],107,2,2],["身體某部位經年累月，且頻率很高的不斷執行某種動作，此種特性屬於下列何者？",["重複性","漸進性","連續性","累積性"],[0],115,2,1],["下列哪種措施不能用來降低空氣污染？",["汰換老舊柴油車","汽機車加裝消音器","禁止露天燃燒稻草","汽機車強制定期排氣檢測"],[1],115,2,1],["我國移動污染源空氣污染防制費的徵收機制為何？",["依照排氣量徵收","依牌照徵收","依車輛里程數計費","隨油品銷售徵收"],[3],115,2,1],["下列何者為工業用機器人最常引起之職業災害類型？",["火災","切割","感電","被撞"],[3],115,2,1],["職業安全衛生法所稱有母性健康危害之虞之工作，係指對於具生育能力之女性勞工從事工作，可能會導致的一些影響。下列何者除外？",["哺乳期間之嬰兒健康","胚胎發育","經期紊亂","妊娠期間之母體健康"],[2],115,2,1],["下列何者非勞工健康管理計畫之目的？",["依勞工之身體及心理狀況，分配適當工作","早期偵知有害作業場所各種影響，評估安全衛生管理措施是否適當並提出改善措施","防止機械設備之捲夾危害","減少勞工因工傷病之缺工"],[2],115,2,1],["電氣設備裝設於有潮濕水氣的環境時，最應該優先檢查及確認的措施是？",["有無過載及過熱保護設備","有無可能傾倒及生鏽","電氣設備上有無安全保險絲","有無在線路上裝設漏電斷路器"],[3],115,2,1],["若勞工工作性質需與陌生人接觸、工作中需處理不可預期的突發事件或工作場所治安狀況較差，較容易遭遇下列何種危害？",["組織外部不法侵害","潛涵症","多發性神經病變","組織內部不法侵害"],[0],115,2,1],["依職業安全衛生設施規則規定，對於運轉中之化學設備或其附屬設備，為防止因爆炸、火災、洩漏等造成勞工之危害，下列哪些正確？",["保持溫度計、壓力計或其他計測裝置於正常操作功能","確定將閥或旋塞雙重關閉或設置盲板","保持安全閥、緊急遮斷裝置、自動警報裝置或其他安全裝置於異常狀態時之有效運轉","確定冷卻、加熱、攪拌及壓縮等裝置之正常操作"],[0,2,3],115,2,1],["下列何者非屬職業安全衛生法規定之勞工法定義務？",["參加安全衛生教育訓練","定期接受健康檢查","實施自動檢查","遵守安全衛生工作守則"],[2],115,1,1],["在火災學上，為了滅火之便，將火災分為A、B、C、D(或甲、乙、丙、丁)四類；下列何者為B類火災？",["普通火災","電氣火災","油類火災","金屬火災"],[2],115,1,1],["依職業安全衛生設施規則規定，下列何者為爆炸性物質？",["賽璐珞","硝化纖維","過氯酸鉀","汽油"],[1],115,1,1],["某工廠因為生產需要，將工作平台高度提升到3公尺高，為了防止人員發生墜落風險，下列何者不屬於工程改善事項？",["使用起重吊掛作業","設置上下升降設備或防墜設施","設置護欄或護蓋","使勞工配戴安全帶"],[3],115,1,1],["依職業安全衛生法規定，勞工不參加雇主安排之安全衛生教育、訓練，下列何者正確？",["雇主得予處分罰鍰","法院得予判決罰金","主管機關得予處分罰鍰","法院得予判決徒刑"],[2],115,1,1],["勞工體格檢查、特殊體格檢查之目的屬勞工衛生之下列何種原則？",["預防原則","保護原則","適應原則","治療復健原則"],[2],115,1,1],["分析災害原因時，下列何者係屬直接原因？",["警報系統不良","防護具未分發給勞工","高壓電","未使用個人防護具"],[2],115,1,1],["下列何者可作為測定作業場所之熱輻射效應用途？",["乾球溫度計","黑球溫度計","酒精溫度計","水銀溫度計"],[1],115,1,1],["洗碗、洗菜用何種方式可以達到清洗又省水的效果？",["把碗盤、菜等浸在水盆裡，再開水龍頭拼命沖水","對著水龍頭直接沖洗，且要盡量將水龍頭開大才能確保洗得乾淨","將適量的水放在盆槽內洗濯，以減少用水","用熱水及冷水大量交叉沖洗達到最佳清洗效果"],[2],115,1,1],["職業上危害因子所引起的勞工疾病，稱為何種疾病？",["遺傳性疾病","流行性疾病","職業疾病","法定傳染病"],[2],115,1,1],["下列何者屬神經方面的傷害？",["扳機指","腱鞘炎","肌腱炎","腕道症候群"],[3],115,1,1],["下列何者為意外事故原因分析之正確敘述？",["意外事故之直接原因為個人因素","不當管理為意外事故發生之潛在原因","不安全環境與不安全行為須同時存在時，意外事故方可產生","意外事故之間接原因為不安全環境與不安全行為"],[1,2,3],115,1,1],["依職業安全衛生管理辦法規定，僱用勞工人數在一千人以上之事業，擔任職業安全衛生業務主管未具有職業安全管理師或職業安全衛生管理員資格者，應接受何種職業安全衛生業務主管安全衛生教育訓練？",["丙","甲","乙","丁"],[1],114,3,1],["目前市面清潔劑均會強調「無磷」，是因為含磷的清潔劑使用後，若廢水排至河川或湖泊等水域會造成什麼影響？",["烏腳病","綠牡蠣","優養化","秘雕魚"],[2],114,3,1],["高效率燈具如果要降低眩光的不舒服，下列何者與降低刺眼眩光影響無關？",["光源下方加裝擴散板或擴散膜","採用間接照明","光源的色溫","燈具的遮光板"],[2],114,3,1],["依用戶用電設備裝置規則規定，高速型之漏電斷路器，在額定動作電流下，其動作時間需在多少秒以內？",["1.0","0.5","2.0","0.1"],[3],114,3,1],["下列有關職業安全衛生管理辦法之敘述，何者正確？",["領班應釐訂職業安全衛生計畫，並指導有關部門實施","事業單位應依勞工人數設置職業安全衛生人員","營造工程之原事業單位已設置職業安全衛生管理人員，其承攬人及再承攬人即可免重複設置","工地主任對事業雖無經營管理權限，但事業單位之職業安全衛生管理依法仍由工地主任綜理負責"],[1],114,3,1],["下列何者不是能源之類型？",["蒸汽","壓縮空氣","電力","熱傳"],[3],114,3,1],["下列何者是酸雨對環境的影響？",["增加水生動物種類","湖泊水質酸化","增加森林生長速度","土壤肥沃"],[1],114,3,1],["事業單位僱用勞工多少人以上者，應依勞動基準法規定訂立工作規則？",["30人","200人","100人","50人"],[0],114,3,1],["請問下列何者非為個人資料保護法第3條所規範之當事人權利？",["請求補充或更正","查詢或請求閱覽","請求刪除他人之資料","請求停止蒐集、處理或利用"],[2],114,3,1],["依職業安全衛生管理辦法之規定，事業單位所建置之職業安全衛生管理系統應包括那些安全衛生事項？",["評估及改善措施","營業項目及規模","政策及組織設計","規劃與實施"],[0,2,3],114,3,1],["職業病之危害因子認知基本程序包括：製程或作業調查、標示、檢點表及下列何者？",["異常狀況之了解","安全衛生工作守則","緊急應變計畫","教育訓練"],[0],114,1,1],["依機械設備器具安全標準規定，下列何者不是衝剪機械的安全防護裝置？",["警告標示","防護式安全裝置","感應式安全裝置","掃除式安全裝置"],[0],114,1,1],["安全資料表至少應每幾年檢討1次？",["3","1","4","2"],[0],114,1,1],["依機械設備器具安全資訊申報登錄辦法規定，申報者有因登錄產品瑕疵造成重大傷害或危害者，中央主管機關應對產品安全資訊登錄，採取下列何種處置？",["註銷","廢止","通知改善及補件","退回"],[1],114,1,1],["依營造安全衛生設施標準規定，輕型懸吊式施工架之工作台上作業人數，最多為幾人？",["2","3","1","4"],[0],114,1,1],["依職業安全衛生管理辦法規定，職業安全衛生委員會之任務為下列何者？",["執行定期或不定期巡視","協調、建議職業安全衛生管理計畫","釐訂職業安全衛生管理計畫","執行職業災害防止事項"],[1],114,1,1],["針對工作場所或系統內之設備失誤，以表格化方式，找出各種失效模式及可能造成影響之評估法屬於下列何者？",["故障樹分析","危害及可操作性分析","如果－結果分析","失誤模式及影響分析"],[3],114,1,1],["人體溼潤狀態，人體的一部分接觸金屬製電氣機械裝置或構造物時，安全電壓為多少伏特以下？",["35","25","55","45"],[1],114,1,1],["依鍋爐及壓力容器安全規則規定，鍋爐房應設至少幾個以上之出入口，但緊急時鍋爐操作人員可避難者，不在此限？",["2","4","1","3"],[0],114,1,1],["下列何者非為防範有害物食入之方法？",["穿工作服","常洗手、漱口","有害物與食物隔離","不在工作場所進食或飲水"],[0],114,1,1],["勞工修理混合機時，未將電源開關上鎖，而不知情之第三者將該開關打開，造成災害，此為沒有做好下列何者？",["阻卻","隔離","閉鎖","連鎖"],[2],114,1,1],["依危險性機械及設備安全檢查規則規定，第一種壓力容器經大修改致其胴體或集管器變動多少以上、或端板、管板之全部修改或頂蓋板、補強支撐等有變動者，所有人或雇主應向所在地檢查機構申請變更檢查？",["三分之一","二分之一","四分之一","五分之一"],[0],114,1,1],["安全帽承受巨大外力衝擊後，雖外觀良好，應採下列何種處理方式？",["繼續使用","油漆保護","廢棄","送修"],[2],114,1,1],["「酸雨」定義為雨水酸鹼值達多少以下時稱之？",["5.0","6.0","8.0","7.0"],[0],114,1,1],["依職業安全衛生設施規則規定，吊鏈斷面直徑減少百分之多少以上者，不得做為起重機及人字臂起重桿之吊掛用具？",["1","10","5","15"],[1],114,1,1],["依職業安全衛生管理辦法規定，小型鍋爐、小型壓力容器每年應實施定期檢查1次以上，由下列何者辦理？",["勞動檢查機構","代行檢查機構","雇主","製造廠"],[2],113,2,1],["依職業安全衛生管理辦法規定，營造工程之施工架每隔多少時間應定期實施自動檢查一次？",["每月","每年","每天","每週"],[3],113,2,1],["系統失誤發生時，可將系統維持在一安全操作狀態，直到狀況解除，此為下列何種失誤安全設計？",["調節式","功能式","主動式","被動式"],[2],113,2,1],["依職業安全衛生管理辦法規定，下列何種機械設備應實施重點檢查？",["衝壓機械","局部排氣裝置","車輛系營建機械","動力堆高機"],[1],113,2,1],["與公務機關有業務往來構成職務利害關係者，下列敘述何者「正確」？",["機關公務員藉子女婚宴廣邀業務往來廠商之行為，並無不妥","高級茶葉低價售予有利害關係之承辦公務員，有價購行為就不算違反法規","與公務機關承辦人飲宴應酬為增進基本關係的必要方法","將餽贈之財物請公務員父母代轉，該公務員亦已違反規定"],[3],113,2,1],["勞工因工作傷害而死亡，其損失日數依據國家標準(CNS)規定是幾日？",["4,000","6,000","8,000","2,000"],[1],113,2,1],["依營造安全衛生設施標準規定，獨立之施工架在該架最後拆除前，至少應有多少比例之踏腳桁不得移動，並使之與橫檔或立柱紮牢？",["1/5","1/3","1/4","1/2"],[1],113,2,1],["台灣電力公司電價表所指的夏月用電月份(電價比其他月份高)是為",["4/1~7/31","6/1~9/30","5/1~8/31","7/1~10/31"],[1],113,2,1],["依機械設備器具安全標準規定，下列何者不是衝剪機械？",["衝孔機","油壓衝床","動力衝床","橡膠滾輾機"],[3],113,2,1],["高壓氣體勞工安全規則所稱超低溫容器，係指可灌裝攝氏零下幾度以下之液化氣體，並使用絕熱材料被覆，使容器內氣體溫度不致上升至超過常用溫度之容器？",["50","100","150","30"],[0],113,2,1],["事業單位之勞工代表如何產生？",["由勞資雙方協議推派之","由企業工會推派之","由產業工會推派之","由勞工輪流擔任之"],[1],113,2,1],["預防職業病最根本的措施為何？",["實施作業環境改善","實施特殊健康檢查","實施定期健康檢查","實施僱用前體格檢查"],[0],113,2,1],["下列經中央主管機關指定適用機械設備器具安全標準者為那些？",["推土機","動力堆高機","動力衝剪機械","手推刨床"],[1,2,3],113,2,1],["可藉由下列何者改善河川水質且兼具提供動植物良好棲地環境？",["滯洪池","水庫","運動公園","人工溼地"],[3],113,1,1],["職業災害按失能傷害分類方式為下列何種？",["過失與無過失兩種","死亡、永久全失能、永久部分失能、暫時全失能四種","失能與非失能傷害兩種","重傷害與輕傷害兩種"],[1],113,1,1],["大樓電梯為了節能及生活便利需求，可設定部分控制功能，下列何者是錯誤或不正確的做法？",["電梯馬達加裝變頻控制","縮短每次開門/關門的時間","加感應開關，無人時自動關閉電燈與通風扇","電梯設定隔樓層停靠，減少頻繁啟動"],[1],113,1,1],["空氣中之可燃性氣體濃度較理論混合比為高時，將產生不完全燃燒，而生成CO等氣體，此時其燃燒速度將為何？",["變慢","變快","不變","無關"],[0],113,1,1],["依職業安全衛生法所處之罰鍰由下列何者執行？",["勞動檢查機構","司法機關","稅務機關","主管機關"],[3],113,1,1],["下列何者對飲用瓶裝水之形容是正確的：A.飲用後之寶特瓶容器為地球增加了一個廢棄物；B.運送瓶裝水時卡車會排放空氣污染物；C.瓶裝水一定比經煮沸之自來水安全衛生？",["ABC","BC","AB","AC"],[2],113,1,1],["石綿最可能引起下列何種疾病？",["心臟病","間皮細胞瘤","巴金森氏症","白指症"],[1],113,1,1],["依機械設備器具安全資訊申報登錄辦法規定，資訊申報登錄未符規定者，補正總日數不得超過幾日？",["45","60","30","15"],[2],113,1,1],["下列有關工作場所安全衛生之敘述何者有誤？",["事業單位應備置足夠的零食自動販賣機","對於勞工從事其身體或衣著有被污染之虞之特殊作業時，應備置該勞工洗眼、洗澡、漱口、更衣、洗濯等設備","事業單位應備置足夠急救藥品及器材","勞工應定期接受健康檢查"],[0],113,1,1],["某廠商之商標在我國已經獲准註冊，請問若希望將商品行銷販賣到國外，請問是否需在當地申請註冊才能主張商標權？",["是，因為商標權註冊採取屬地保護原則","不一定，需視商品希望行銷販賣的國家是否為WTO會員國","不一定，需視我國是否與商品希望行銷販賣的國家訂有相互商標承認之協定","否，因為我國申請註冊之商標權在國外也會受到承認"],[0],113,1,1],["再生能源一般是指可永續利用之能源，主要包括哪些：A.化石燃料B.風力C.太陽能D.水力？",["ABD","ABCD","BCD","ACD"],[2],113,1,1],["依職業安全衛生設施規則規定，行駛中之貨車搭載勞工時，下列敘述那些為正確？",["載貨台之物料高度超過駕駛室頂部者，勞工身體之最高部分不得超過該物料之高度","勞工身體之最高部分不得超過駕駛室之頂部高度","不得使勞工搭乘於因貨車之搖動致有墜落之虞之位置","駕駛室之頂部高度不得超過載貨台之物料高度"],[0,1,2],113,1,1],["依職業安全衛生設施規則規定，勞工從事刺激物、腐蝕性物質或毒性物質污染之工作場所，每多少人應設置一個冷熱水沖淋設備？",["15","10","5","30"],[0],111,2,1],["屋頂隔熱可有效降低空調用電，下列何項措施較不適當？",["於適當位置設置太陽能板發電同時加以隔熱","屋頂綠化","鋪設隔熱磚","屋頂儲水隔熱"],[3],111,2,1],["以下對於「例假」之敘述，何者有誤？",["須給假，不必給工資","出勤時，工資加倍及補休","每7日應休息1日","工資照給"],[0],111,2,1],["依職業安全衛生設施規則規定，吊掛之鋼索直徑減少達公稱直徑百分之多少以上者，不得作為起重機及人字臂起重桿之吊掛用具？",["9","7","3","5"],[1],111,2,1],["營業秘密可分為「技術機密」與「商業機密」，下列何者屬於「商業機密」？",["設計圖","程式","客戶名單","生產製程"],[2],111,2,1],["依職業安全衛生設施規則規定，其他可燃性氣體是指在一大氣壓力下，攝氏幾度時具可燃性之氣體？",["25","15","10","30"],[1],111,2,1],["因感電而跌倒致生傷害時，應歸類於下列何種職業災害類型？",["感電","墜落、滾落","不當行為","跌倒"],[0],111,2,1],["利用人類感官來設計安全警告裝置，其優先順序下列何者為正確？",["聽覺、視覺、嗅覺","視覺、嗅覺、聽覺","嗅覺、聽覺、視覺","視覺、聽覺、嗅覺"],[3],111,2,1],["冷凍食品該如何讓它退冰，才是既「節能」又「省水」？",["直接用水沖食物強迫退冰","使用微波爐解凍快速又方便","用熱水浸泡，每5分鐘更換一次","烹煮前盡早拿出來放置退冰"],[3],111,2,1],["電腦為現代作業場所不可或缺的工具，但長時間的使用電腦，易使工作者產生何種傷害？",["腕隧道症候群","腱鞘炎","白指症","網球肘"],[0],111,2,1],["依起重升降機具安全規則規定，營建用提升機，在瞬間風速超過多少時，應增設拉索，預防其倒塌？",["40公尺/秒","30公尺/秒","35公尺/秒","25公尺/秒"],[1],111,2,1],["依職業安全衛生設施規則規定，雇主對於架設之通道屬營建使用之階梯，其高度超過多少公尺以上時，每隔7公尺內設置平台一處？",["10","12","8","9"],[2],111,2,1],["依職業安全衛生管理辦法規定，應由何者訂定職業安全衛生管理計畫？",["雇主","勞工局","作業勞工","現場監督人員"],[0],111,2,1],["防止靜電危害對策，下列何者不正確？",["加濕或游離化","使用絕緣性之材料","接地疏導","抑制靜電產生"],[1],111,1,1],["依危險性機械及設備安全檢查規則規定，高壓氣體容器之定期檢查，自構造檢查合格日起算20年以上者，須每幾年實施內部檢查1次以上？",["1","3","2","5"],[0],111,1,1],["作業場所高頻率噪音較易導致下列何種症狀？",["肺部疾病","聽力損失","腕道症候群","失眠"],[1],111,1,1],["經勞動部核定公告為勞動基準法第84條之1規定之工作者，得由勞雇雙方另行約定之勞動條件，事業單位仍應報請下列何機關核備？",["法院公證處","勞動檢查機構","當地主管機關","勞動部"],[2],111,1,1],["下列何種方式沒有辦法降低洗衣機之使用水量，所以不建議採用？",["兩、三件衣服也丟洗衣機洗","選擇快洗行程","使用低水位清洗","選擇有自動調節水量的洗衣機，洗衣清洗前先脫水1次"],[0],111,1,1],["依危險性工作場所審查及檢查辦法規定，勞動檢查機構對申請審查及檢查之乙類危險性工作場所，應於受理申請後幾日內將審查之結果，以書面通知事業單位？",["20","30","60","45"],[3],111,1,1],["下列何者不是蚊蟲會傳染的疾病？",["痢疾","登革熱","瘧疾","日本腦炎"],[0],111,1,1],["台灣是屬缺水地區，每人每年實際分配到可利用水量是世界平均值的約多少？",["五分之一","六分之一","二分之一","四分之一"],[1],111,1,1],["眼內噴入化學物或其他異物，應立即使用下列何者沖洗眼睛？",["蘇打水","牛奶","稀釋的醋","清水"],[3],111,1,1],["損失控制五大功能中，何者為首要功能？",["量度","鑑定","標準","評估"],[1],111,1,1],["陳先生到機車行換機油時，發現機車行老闆將廢機油直接倒入路旁的排水溝，請問這樣的行為是違反了",["廢棄物清理法","職業安全衛生法","飲用水管理條例","道路交通管理處罰條例"],[0],111,1,1],["依職業安全衛生管理辦法規定，下列何項設備每月應定期實施自動檢查1次？",["第二種壓力容器","第一種壓力容器","小型壓力容器","小型鍋爐"],[1],111,1,1],["塑膠為海洋生態的殺手，所以環境部推動「無塑海洋」政策，下列何項不是減少塑膠危害海洋生態的重要措施？",["禁止製造、進口及販售含塑膠柔珠的清潔用品","淨灘、淨海","擴大禁止免費供應塑膠袋","定期進行海水水質監測"],[3],110,3,1],["某工廠二月份發生火災1件計2人受傷，物料倒塌災害2件計3人受傷，受傷者均治療3日後返回上班，則該廠二月份之失能傷害之人次數為幾次？",["6","3","8","5"],[3],110,3,1],["按照現行法律規定，侵害他人營業秘密，其法律責任為：",["僅需負刑事責任","刑事責任與民事損害賠償責任皆須負擔","刑事責任與民事損害賠償責任皆不須負擔","僅需負民事損害賠償責任"],[1],110,3,1],["依職業安全衛生設施規則規定，雇主對於架設之通道屬營建使用之階梯，其高度應在多少公尺以上時，每隔7公尺內設置平台一處？",["9","8","12","10"],[1],110,3,1],["依職業安全衛生設施規則規定，勞工噪音暴露工作日八小時內，任何時間不得暴露於超過115dBA之何種噪音？",["突發性","連續性","衝擊性","爆炸性"],[1],110,3,1],["勞動場所發生職業災害，災害搶救中第一要務為何？",["搶救材料減少損失","災害場所持續工作減少損失","搶救罹災勞工迅速送醫","24小時內通報勞動檢查機構"],[2],110,3,1],["目前市面清潔劑均會強調「無磷」，是因為含磷的清潔劑使用後，若廢水排至河川或湖泊等水域會造成甚麼影響？",["優養化","烏腳病","綠牡蠣","秘雕魚"],[0],110,3,1],["簡易接地電阻測定器因包含測定器之一端連接於低壓電源之迴路，其測定值包含下列何者，導致精確度較差？",["漏電電阻","設備接地電阻","系統接地電阻","絕緣電阻"],[2],110,3,1],["依營造安全衛生設施標準規定，使用重力錘拆除建築物時，所設置之安全區，其距離為距撞擊點多少倍建築物高度？",["1.5","1.0","2.5","2.0"],[0],110,3,1],["暫時全失能係指罹災者未死亡，亦未永久失能，但不能繼續其正常工作，損失工作時間達多久以上者？",["1星期","1小時","1日","1個月"],[2],110,3,1],["事業招人承攬時，其承攬人就承攬部分負雇主之責任，原事業單位就職業災害補償部分之責任為何？",["視職業災害原因判定是否補償","依承攬契約決定責任","仍應與承攬人負連帶責任","依工程性質決定責任"],[2],110,3,1],["為了避免漏電而危害生命安全，下列何者不是正確的做法？",["做好用電設備金屬外殼的接地","使用保險絲來防止漏電的危險性","加強定期的漏電檢查及維護","有濕氣的用電場合，線路加裝漏電斷路器"],[1],110,3,1],["木材加工用圓盤鋸防護通常不包括下列何者？",["鋼爪","光電連鎖裝置","撐縫片","護罩"],[1],110,3,1],["依起重升降機具安全規則規定，固定式起重機與建築物間設置之人行道寬度應在多少公尺以上？",["0.6","0.2","0.4","0.3"],[0],110,3,1],["小禎離開異鄉就業，來到小明的公司上班，小明是當地的人，他應該：",["不關他的事，自己管好就好","小禎是同單位的人，是個競爭對手，應該多加防範","多關心小禎的生活適應情況，如有困難加以協助","小禎非當地人，應該不容易相處，不要有太多接觸"],[2],110,3,1],["下列何者非屬勞工健康保護規則所稱特別危害健康作業？",["游離輻射作業","重體力勞動作業勞工保護措施標準所稱之重體力作業","粉塵危害預防標準所稱之粉塵作業","鉛中毒預防規則所稱之鉛作業"],[1],110,3,1],["依危害性化學品標示及通識規則規定，危害物質應標示事項，除危害圖式外，其內容需包括下列何項？",["名稱及危害成分","消防機關電話、地址","危害警告訊息","製造者、輸入者或供應者之名稱、地址及電話"],[0,2,3],110,3,1],["用電設備的線路保護用電力熔絲(保險絲)經常燒斷，造成停電的不便，下列何者不是正確的作法？",["重新設計線路，改較粗的導線或用兩迴路並聯","減少線路連接的電氣設備，降低用電量","提高用電設備的功率因數","換大一級或大兩級規格的保險絲或斷路器就不會燒斷了"],[3],110,2,1],["下列何者為消除操作機械時可能造成壓與夾危害之最好方法？",["訂定標準作業規範","增大相對運動機件間的間隙","設安全警告標示","加強維修保養與檢查"],[1],110,2,1],["故障樹分析的程序包括四個步驟，(a)定性分析(b)尋找基本事件失誤率(c)定量分析(d)相對重要性分析，則其正確順序為下列何者？",["d→a→b→c","a→b→c→d","b→c→a→d","c→a→b→d"],[1],110,2,1],["事業單位對勞動檢查機構所發檢查結果通知書有異議時，依勞動檢查法規定應於通知書送達之次日起多少日內，以書面敘明理由向勞動檢查機構提出？",["10","15","7","30"],[0],110,2,1],["如果發現有同事，利用公司的財產做私人的事，我們應該要",["不關我的事，我只要管好自己便可以","未經查證或勸阻立即向主管報告","應該告訴其他同事，讓大家來共同糾正與斥責他","應該立即勸阻，告知他這是不對的行為"],[3],110,2,1],["依職業安全衛生設施規則規定，固定梯之頂端應突出板面多少公分以上？",["60","10","30","90"],[0],110,2,1],["下列何者不是避免靜電危害之防護措施？",["穿戴安全眼鏡與手套","使用電荷中和器","接地與等電位連結","降低摩擦速率"],[0],110,2,1],["依職業安全衛生設施規則規定，雇主對勞工於石綿板、鐵皮板、瓦、木板、茅草、塑膠等易踏穿材料構築之屋頂及雨遮從事作業時，為防止勞工踏穿墜落，應於屋架上設置適當強度，且寬度在多少公分以上之踏板或裝設安全護網？",["50","40","30","60"],[2],110,2,1],["依營造安全衛生設施標準規定，鋼構組配作業時，最高永久性樓板層上不得有超過幾層樓以上之鋼構未鉚接、熔接或螺栓栓緊者？",["4","3","5","2"],[0],110,2,1],["依營造安全衛生設施標準規定，為防止模板支撐之支柱的水平移動，應設置下列何種構件？",["水平繫條","鋼製頂板","牽引板","螺栓"],[0],110,2,1],["依能源局「指定能源用戶應遵行之節約能源規定」，在正常使用條件下，公眾出入之場所其室內冷氣溫度平均值不得低於攝氏幾度？",["25","22","26","24"],[2],110,2,1],["事業單位依勞工健康保護規則設置之醫療衛生單位及人員，應填具醫療衛生單位及人員設置報備書向下列何單位報備？",["中央主管機關及當地勞動檢查機構","勞工保險局及中央衛生主管機關","當地勞動檢查機構及衛生主管機關","中央衛生主管機關及當地勞動檢查機構"],[2],110,2,1],["下列何者不是八大損失控制管理工具之一？",["安全檢查","實施健康檢查","工作安全分析","事故調查"],[1],110,2,1],["勞工若面臨長期工作負荷壓力及工作疲勞累積，沒有獲得適當休息及充足睡眠，便可能影響體能及精神狀態，甚而較易促發下列何種疾病？",["多發性神經病變","皮膚癌","肺水腫","腦心血管疾病"],[3],110,2,1],["下列何項是從事損失控制工作的第一步工作？",["事故的損失之減少","事故原因的鑑定","教育訓練","事故原因的控制"],[1],110,2,1],["將工作方法或程序分解為各細項或步驟，以了解可能具有之危害，並訂出安全作業的需求，係指下列何者？",["工作安全分析","自動檢查","損失控制","安全觀察"],[0],110,2,1],["若廢機油引起火災，最不應以下列何者滅火？",["厚棉被","水","砂土","乾粉滅火器"],[1],110,2,1],["職業安全衛生法之立法意旨為保障工作者安全與健康，防止下列何種災害？",["天然災害","職業災害","交通災害","公共災害"],[1],110,1,1],["對於職業災害之受領補償規定，下列敘述何者正確？",["勞工若離職將喪失受領補償","勞工得將受領補償權讓與、抵銷、扣押或擔保","受領補償權，自得受領之日起，因2年間不行使而消滅","須視雇主確有過失責任，勞工方具有受領補償權"],[2],110,1,1],["冷氣外洩會造成能源之消耗，下列何者最耗能？",["全開式有氣簾","全開式無氣簾","自動門無氣簾","自動門有氣簾"],[1],110,1,1],["下列何項不是照明節能改善需優先考量之因素？",["照明方式是否適當","照度是否適當","照明之品質是否適當","燈具之外型是否美觀"],[3],110,1,1],["在生物鏈越上端的物種其體內累積持久性有機污染物(POPs)濃度將越高，危害性也將越大，這是說明POPs具有下列何種特性？",["高毒性","生物累積性","半揮發性","持久性"],[1],110,1,1],["依高壓氣體勞工安全規則規定，加氣站液化石油氣之灌裝，應添加當液化石油氣漏洩於空氣中之含量達多少比例即可察覺臭味之臭劑？",["三千分之一","五千分之一","千分之一","二千分之一"],[2],110,1,1],["依機械設備器具安全標準規定，木材加工用圓盤鋸應設置何種安全裝置？",["圍柵","套胴","鋸齒接觸預防裝置","雙手按鈕開關"],[2],110,1,1],["依職業安全衛生設施規則規定，吊鏈延伸長度超過百分之多少以上者，不得做為起重升降機具之吊掛用具？",["1","3","5","7"],[2],110,1,1],["依職業安全衛生管理辦法之規定，僱用勞工人數多少人以上之事業單位，雇主除應依規模、特性訂出職業安全衛生管理計畫外，另應訂定職業安全衛生管理規章要求各級主管及管理、指揮、監督有關人員執行？",["200","30","100","50"],[2],110,1,1],["二手菸中包含多種危害人體的化學物質，甚至多種物質有致癌性，會危害到下列何者的健康？",["只對12歲以下孩童有影響","只對孕婦比較有影響","只有65歲以上之民眾有影響","全民皆有影響"],[3],110,1,1],["勞工在何種情況下，雇主得不經預告終止勞動契約？",["確定被法院判刑6個月以內並諭知緩刑超過1年以上者","不服指揮對雇主暴力相向者","非連續曠工但1個月內累計達3日以上者","經常遲到早退者"],[1],110,1,1],["下列有關生物偵測之敘述那些正確？",["生物偵測是透過測量體內劑量，來評估個人有害物之暴露程度","生物偵測可以是化學有害物本身或其代謝物在生物檢體中所呈現之量，也可以是化學物質對某標的器官產生可逆性生化改變之程度","美、日、法、德等國家已針對所有列管有害物全面要求實施生物偵測","生物偵測的主要功能是輔助作業環境測定、測試個人防護具之效率"],[0,1,3],110,1,1],["丁類危險性工作場所之施工安全評估報告書內容，除包含施工災害初步分析表、特有災害評估表、施工計畫之修改外，尚須包括那些？",["基本事項檢討評估表","報告簽認","製程修改安全計畫","製程安全評估表"],[0,1],110,1,1],["依危險性工作場所審查及檢查辦法規定，事業單位應於乙、丙類危險性工作場所使勞工工作幾日前，向當地勞動檢查機構申請審查及檢查？",["45","20","30","40"],[0],109,3,1],["防止噪音危害之治本對策為",["實施職業安全衛生教育訓練","消除發生源","使用耳塞、耳罩","實施特殊健康檢查"],[1],109,3,1],["在缺氧或立即致死濃度狀況下作業，應使用下列何種呼吸防護具？",["防毒面具","負壓呼吸防護具","防塵面具","輸氣管面罩"],[3],109,3,1],["職業災害勞工保護法之立法目的為保障職業災害勞工之權益，以加強下列何者之預防？",["環境汙染","職業災害","公害","交通事故"],[1],109,3,1],["依危險性機械及設備安全檢查規則規定，固定式起重機竣工檢查中之安定性試驗，係將相當於額定荷重多少倍之荷重置於吊具上，且使該起重機於前方操作之最不利安定之條件下實施，並停止其逸走防止裝置、軌夾裝置等之使用？",["1.3","1.2","1.25","1.27"],[3],109,3,1],["台灣是屬缺水地區，每人每年實際分配到可利用水量是世界平均值的多少？",["五分之一","四分之一","六分之一","二分之一"],[2],109,3,1],["下列何者非供氣式呼吸防護具之適用時機？",["佩戴會影響勞工作業績效","作業場所中混雜有各式毒性物質，濾毒罐無作用時","作業場所中氧氣濃度不足18％","作業環境中毒性物質濃度過高，濾毒罐無作用時"],[0],109,3,1],["依危險性工作場所審查及檢查辦法規定，有關事業單位甲類工作場所申請審查之程序，下列何者正確？",["使勞工作業30日前，向當地勞動檢查機構申請檢查","使勞工作業45日前，向當地勞動檢查機構申請審查及檢查","使勞工作業30日前，向當地勞動檢查機構申請審查","使勞工作業45日前，向當地勞動檢查機構申請審查"],[2],109,3,1],["依危險性工作場所審查及檢查辦法規定，甲類、乙類、丙類危險性工作場所經審查、檢查合格後，應於製程修改時或至少每幾年依當初申請審查、檢查檢附之資料重新評估1次？",["3","7","5","10"],[2],109,3,1],["依職業安全衛生設施規則規定，高壓活線作業時，作業人員對於活線接近作業，在距離頭上及身側及腳下幾公分以內，應於該電路設置絕緣用防護裝備？",["80","90","70","60"],[3],109,3,1],["下列那些為職業安全衛生法施行細則所稱具有危險性之機械？",["營建用升降機","鍋爐","挖土機","固定式起重機"],[0,3],109,3,1],["依職業安全衛生管理辦法規定，下列何種安全裝置非為固定式起重機每日應實施定期檢查之項目？",["過捲預防裝置","制動器","警報裝置","離合器"],[2],109,2,1],["當發現公司的產品可能會對顧客身體產生危害時，正確的作法或行動應是",["儘量隱瞞事實，協助掩飾問題","立即向主管或有關單位報告","若無其事，置之不理","透過管道告知媒體或競爭對手"],[1],109,2,1],["購買下列哪一種商品對環境比較友善？",["材質可以回收的商品","用過即丟的商品","過度包裝的商品","一次性的產品"],[0],109,2,1],["下列何者不是自來水消毒採用的方式？",["加入二氧化碳","加入臭氧","加入氯氣","紫外線消毒"],[0],109,2,1],["皮帶與帶輪間會產生下列何種傷害？",["鋸切","剪切","衝壓","捲夾"],[3],109,2,1],["電源插座堆積灰塵可能引起電氣意外火災，維護保養時的正確做法是？",["應先關閉電源總開關箱內控制該插座的分路開關","可以先用刷子刷去積塵","可以用金屬接點清潔劑噴在插座中去除銹蝕","直接用吹風機吹開灰塵就可以了"],[0],109,2,1],["保險絲因迴路開關電流過載時熔斷，使系統保持安全狀態，欲重新啟動需先將保險絲修復才能作業，此安全設計為下列何者？",["被動式失誤安全設計","功能式失誤安全設計","主動式失誤安全設計","調節式失誤安全設計"],[0],109,2,1],["依勞工健康保護規則規定，事業單位之同一工作場所，從事特別危害健康作業勞工總人數在多少人以上時，應聘專任護理人員1人以上？",["200","400","300","100"],[3],109,2,1],["下列何種因素非為選取風險管理稽核頻率之要素？",["法令需求","低度風險製程經驗","稽核成本","危害特性"],[2],109,2,1],["於營造工地潮濕場所中使用電動機具，為防止感電危害，應於該電路設置何種安全裝置？",["閉關箱","高容量保險絲","高感度高速型漏電斷路器","自動電擊防止裝置"],[2],109,2,1],["下列何者非屬防止搬運事故之一般原則？",["以機動車輛搬運","採取適當之搬運方法","儘量增加搬運距離","以機械代替人力"],[2],109,2,1],["人類行為複雜多變，其信賴遠不如機械，故防止職業傷害，應優先選擇下列何者？",["設備裝設防護具","本質安全化","作業自動化","採用個人防護具"],[1],109,2,1],["有關再生能源的使用限制，下列何者敘述有誤？",["不易受天氣影響","需較大的土地面積","設置成本較高","風力、太陽能屬間歇性能源，供應不穩定"],[0],109,2,1],["台北市周先生早晨在河濱公園散步時，發現有大面積的河面被染成紅色，岸邊還有許多死魚，此時周先生應該打電話給那個單位通報處理？",["警察局","環保局","衛生局","交通局"],[1],109,2,1],["依營造安全衛生設施標準之規定，安全帶或安全母索繫固之錨錠，至少應能承受每人多少公斤以上之拉力？",["2200","2300","1200","1300"],[1],109,2,1],["實施職業災害調查分析時，應以下列何者為著眼點？",["表示重視職業安全","如何應付勞動檢查機構","如何防止災害","何人應負災害責任"],[2],109,2,1],["下列何者是勞動檢查法規定的危險性工作場所？",["農藥包裝工作場所","製造、處置、使用氯氣之數量為1000公斤之工作場所","爆竹煙火工廠","設置冷涷能力1日為10公噸之高壓氣體類壓力容器之工作場所"],[2],109,2,1],["使用漏電測定器時，下列何者非屬應注意之事項？",["不可靠近強力磁場","避免振動及高溫","使用後不可置於毫安培(mA)之測量範圍","不可接近接地線"],[3],109,1,1],["依廢棄物清理法之規定，隨地吐檳榔汁、檳榔渣者，應接受幾小時之戒檳班講習？",["8小時","6小時","2小時","4小時"],[3],109,1,1],["為了節能與降低電費的需求，家電產品的正確選用應該如何？",["選用高功率的產品效率較高","優先選用取得節能標章的產品","設備沒有壞，還是堪用，繼續用，不會增加支出","選用能效分級數字較高的產品，效率較高，5級的比1級的電器產品更省電"],[1],109,1,1],["二個以上之要素各別獨立，並共同組合成災害發生的原因，此種災害發生之型態為下列何者？",["獨立型","複合型","並聯型","串聯型"],[2],109,1,1],["下列何者非安全工程技術「隔離」之應用？",["使用鉛隔離輻射","使用隔音裝置","設置防爆牆","使用接地以減少電荷積聚"],[3],109,1,1],["職業安全衛生設施規則為事業單位一般工作場所安全衛生設施之何種標準？",["特定標準","參考標準","最低標準","最高標準"],[2],109,1,1],["若發生瓦斯外洩之情形，下列處理方法何者錯誤？",["開啟電風扇，加強空氣流動","應先關閉瓦斯爐或熱水器等開關","緩慢地打開門窗，讓瓦斯自然飄散","在漏氣止住前，應保持警戒，嚴禁煙火"],[0],109,1,1],["下列何種行為對生態環境會造成較大的衝擊？",["引進外來物種","植種原生樹木","設立國家公園","設立自然保護區"],[0],109,1,1],["依營造安全衛生設施標準規定，雇主對於置放於高處，位能超過下列若干公斤‧公尺之物件有飛落之虞者，應予以固定之？",["12","16","14","18"],[0],109,1,1],["下列何者非屬電氣災害類型？",["靜電危害","電氣火災","電弧灼傷","雷電閃爍"],[3],109,1,1],["利用人類感官作為安全警告方式，下列何者應為最優先？",["嗅覺","聽覺","視覺","對振動及溫度之感覺"],[2],109,1,1],["任職於某公司的程式設計工程師，因職務所編寫之電腦程式，如果沒有特別以契約約定，則該電腦程式重製之權利歸屬下列何者？",["編寫程式之工程師","公司","公司與編寫程式之工程師共有","公司全體股東共有"],[1],109,1,1],["依勞動基準法規定，雇主應置備勞工工資清冊並應保存幾年？",["1年","5年","10年","2年"],[1],109,1,1],["Dow火災爆炸指數是由下列何種方式決定？",["單元危險因子與損壞因子乘積","損壞因子與物質因子乘積","單元危險因子與單元危險因子乘積","單元危險因子與物質因子乘積"],[3],109,1,1],["依職業安全衛生法施行細則規定，工作場所中為特定之工作目的所設之場所，稱為下列何種場所？",["作業場所","特別場所","勞動場所","工作場所"],[0],109,1,1],["下列何種開發行為若對環境有不良影響之虞者，應實施環境影響評估：A.開發科學園區；B.新建捷運工程；C.採礦。",["ABC","AB","AC","BC"],[0],109,1,1],["研磨作業時，研磨機砂輪破裂所造成之職業災害應屬下列那些災害類型？",["被撞","擦傷","物體飛落","爆炸"],[2],108,3,1],["過錳酸鉀與濃硫酸混合時可能產生下列何者？",["爆炸","生成不安定鉀鹽","混合著火","生成有機過氧化物"],[0],108,3,1],["利用垃圾焚化廠處理垃圾的最主要優點為何？",["減少空氣污染","去除垃圾中所有毒物","減少處理垃圾的程序","減少處理後的垃圾體積"],[3],108,3,1],["下列何項法規的立法目的為預防及減輕開發行為對環境造成不良影響，藉以達成環境保護之目的？",["環境教育法","公害糾紛處理法","環境影響評估法","環境基本法"],[2],108,3,1],["依營造安全衛生設施標準規定，雇主對於高度在多少公尺以上之施工架構築，應由專任工程人員事先以預期施工時之最大荷重，依結構力學原理妥為設計。",["3","9","7","5"],[3],108,3,1],["一般而言，螢光燈的發光效率與長度有關嗎？",["有關，越長的螢光燈管，發光效率越高","有關，越長的螢光燈管，發光效率越低","無關，發光效率只與燈管直徑有關","無關，發光效率只與色溫有關"],[0],108,3,1],["外食自備餐具是落實綠色消費的哪一項表現？",["降低成本","回收再生","重複使用","環保選購"],[2],108,3,1],["事業單位勞動場所發生死亡職業災害時，雇主應於多少小時內通報勞動檢查機構？",["12","48","24","8"],[3],108,3,1],["有效而正確的節能從選購產品開始，就一般而言，下列的因素中，何者是選購電氣設備的最優先考量項目？",["安全第一，一定要通過安規檢驗合格","名人或演藝明星推薦，應該口碑較好","用電量消耗電功率是多少瓦攸關電費支出，用電量小的優先","採購價格比較，便宜優先"],[0],108,3,1],["下列何者非屬雇主應執行之職業安全衛生事項？",["評估安全衛生績效","定期檢查、重點檢查、作業檢點及現場巡視","決定作業成本","勞工健康檢查、健康管理及健康促進事項"],[2],108,3,1],["依營造安全衛生設施標準規定，對於從事鋼筋混凝土之作業時，下列敘述何者不正確？",["鋼筋不得散放於施工架上","禁止使用鋼筋作為拉索支持物、工作架或起重支持架","不得使用吊車或索道運送鋼筋","使從事搬運鋼筋作業之勞工戴用手套"],[2],108,3,1],["下列何者屬於系統安全危害辨識的定量方法？",["檢核表(checklist)","危害與可操作性分析(HAZOP)","初步危害分析(PHA)","事件樹分析(ETA)"],[3],108,3,1],["依職業安全衛生管理辦法規定，雇主對升降機之終點極限開關，應多久實施定期檢查一次？",["每月","每日","每年","每週"],[0],108,3,1],["危險性機械或設備之操作人員，雇主僱用未經中央主管機關認可之訓練或經技能檢定合格人員充任時，依職業安全衛生法規定，可處以下列何種行政處分？",["罰金","罰鍰","有期徒刑","拘役"],[1],108,3,1],["下列何者不是採用檢核表分析的限制？",["無法進行事故模擬與事故頻率分析","品質受限於撰寫人經驗與專業知識","在設備設計階段較難運用此表","分析方法複雜"],[3],108,3,1],["下列何者是造成臺灣雨水酸鹼(pH)值下降的主要原因？",["工業排放廢氣","國外火山噴發","降雨量減少","森林減少。複選題："],[0],108,3,1],["安全資料表應包含下列那些資訊？",["成本資料","容許暴露濃度","腐蝕性資料","化學製程的描述"],[1,2],108,3,1],["下列那些屬損失控制八大項目？",["安全口號","安全觀察","安全政策","安全檢查"],[1,3],108,3,1],["職業安全衛生法上所稱之工作者為何？",["其他受工作場所負責人指揮或監督從事勞動之人員","事業之經營負責人","勞工","自營作業者"],[0,2,3],108,3,1],["危險性機械及設備安全檢查規則中所適用之高壓氣體容器，係指供灌裝高壓氣體之容器中，相對於地面可移動，其內容積在幾公升以上者？",["600","500","400","300"],[1],108,2,1],["有關高風險或高負荷、夜間工作之安排或防護措施，下列何者不恰當？",["參照醫師之適性配工建議","若受威脅或加害時，在加害人離開前觸動警報系統，激怒加害人，使對方抓狂","獨自作業，宜考量潛在危害，如性暴力","考量人力或性別之適任性"],[1],108,2,1],["苯為危害性化學品標示及通識規則中所稱之有害物及下列何種危險物？",["自燃物質","易燃液體","爆炸性物質","禁水性物質"],[1],108,2,1],["每個人日常生活皆會產生垃圾，下列何種處理垃圾的觀念與方式是不正確的？",["可燃性垃圾經焚化燃燒可有效減少垃圾體積","垃圾分類，使資源回收再利用","廚餘回收堆肥後製成肥料","所有垃圾皆掩埋處理，垃圾將會自然分解"],[3],108,2,1],["使用防爆型電氣開關，使在可燃性氣體之中作業不致發生火花逸出，此為下列何種安全設計？",["隔離","弱連結","閉鎖","連鎖"],[0],108,2,1],["下列何種省水馬桶的使用觀念與方式是錯誤的？",["如果家裡的馬桶是傳統舊式，可以加裝二段式沖水配件","省水馬桶因為水量較小，會有沖不乾淨的問題，所以應該多沖幾次","因為馬桶是家裡用水的大宗，所以應該儘量採用省水馬桶來節約用水","選用衛浴設備時最好能採用省水標章馬桶"],[1],108,2,1],["下列哪一項的能源效率標示級數較省電？",["4","2","3","1"],[3],108,2,1],["安全衛生工作守則之製作，下列何者不符要求？",["合理可實施原則","規定程序可修訂","法令基本原則","責任由勞工負責"],[3],108,2,1],["反撥預防裝置係使用在下列何種機械上？",["帶鋸","木材加工用圓盤鋸","手推刨床","立軸機"],[1],108,2,1],["下列何者燈泡發光效率最高？",["鹵素燈泡","省電燈泡","LED燈泡","白熾燈泡"],[2],108,2,1],["依職業安全衛生設施規則規定，起重升降機具所使用之吊鉤或鉤環及附屬零件，其斷裂荷重與所承受之最大荷重比之安全係數，應在多少以上？",["4","5","2","3"],[0],108,2,1],["風險管理執行程序包括5個步驟，(a)風險辨識(b)確認環境狀態(c)風險處理(d)風險評量(e)風險分析，其正確順序為下列何者？",["a→b→c→e→d","b→a→d→e→c","a→b→c→d→e","b→a→e→d→c"],[3],108,2,1],["依危害性化學品標示及通識規則規定，應依實際狀況檢討安全資料表內容正確性，並適時更新，其更新紀錄應保存多少年？",["6","5","3","7"],[2],108,2,1],["下列何者不是造成臺灣水資源減少的主要因素？",["超抽地下水","濫用水資源","雨水酸化","水庫淤積"],[2],108,2,1],["危險性機械及設備安全檢查規則中所適用之第一種壓力容器，如以「每平方公分之公斤數」單位所表示之最高使用壓力數值與以「立方公尺」單位所表示之內容積數值，兩者乘積值多少以上？",["0.6","0.2","0.4","1.0"],[1],108,2,1],["下列何者非屬電氣之絕緣材料？",["空氣","氟氯烷","漂白水","絕緣油"],[2],108,2,1],["下列那些為使用道路作業之工作場所，為防止車輛突入等引起之危害，應辦理之事項？",["不得造成大眾通行之障礙","與作業無關之車輛禁止停入作業場所","不得於夜間作業","作業人員應戴安全帽、穿著顏色鮮明之施工背心"],[0,1,3],108,2,1],["職業安全衛生顧問機構之服務類別包括那些？",["勞工健康顧問服務","工業通風技術顧問服務","企業經營管理顧問服務","暴露評估技術顧問服務"],[0,1,3],108,2,1],["依職業安全衛生設施規則規定，下列有關升降機之安全設施，下列敘述那些為正確？",["升降路各樓出入口，應裝置構造堅固平滑之門","升降機在開動中任一門開啟時，能停止上下","升降搬器及升降路出入口之任一門開啟時，升降機不能開動","搬器地板與樓板相差10公分以上時，升降路出入口門不能開啟"],[0,1,2],108,2,1],["公司為國際傳輸個人資料，而有何種下列情形之一，中央目的事業主管機關得限制之？",["公司員工未受任何個人資料保護之教育訓練","公司負責人有違反個人資料保護法前科","公司未建立任何個人資料保護管理制度","接受之他國公司對於個人資料之保護未有完善之法規，致有損當事人權益之虞"],[3],107,3,1],["下列何者屬不安全的行為？",["未使用防護具","有缺陷的設備","不適當之支撐或防護","不適當之警告裝置"],[0],107,3,1],["依危險性機械及設備安全檢查規則規定，高壓氣體容器在下列何種檢查合格後，即可發檢查合格證供勞工使用？",["型式檢查","使用檢查","熔接檢查","構造檢查"],[3],107,3,1],["使勞工認知危害物質必要安全衛生注意事項，以促使其遵守安全衛生操作程序之制度，係指下列何者？",["危害通識制度","自護制度","自動檢查制度","標準作業程序"],[0],107,3,1],["解決台灣水荒(缺水)問題的無效對策是",["全面節約用水","興建水庫、蓄洪(豐)濟枯","水資源重複利用，海水淡化…等","積極推動全民運動"],[3],107,3,1],["因業務上往來之廠商係自己親友時，應如何處理？",["可安心收受該親友業務上之回扣","依公司制度秉公處理不徇私","可不經公司同意給予較優惠之價格","告知公司應保密之營運內情予該親友"],[1],107,3,1],["下列何者之工資日數得列入計算平均工資？",["職災醫療期間","請事假期間","發生計算事由之前6個月","放無薪假期間"],[2],107,3,1],["下列何者「不是」室內空氣污染源？",["建材","廢紙回收箱","辦公室事務機","油漆及塗料"],[1],107,3,1],["臺灣在一年中什麼時期會比較缺水(即枯水期)？",["臺灣全年不缺水","9月至12月","11月至次年4月","6月至9月"],[2],107,3,1],["依危害性化學品標示及通識規則規定，危害性化學品標示之危害圖式符號，應使用何種顏色？",["綠色","藍色","黑色","黃色"],[2],107,3,1],["依職業安全衛生設施規則規定，雇主對勞工於石綿板、鐵皮板、瓦、木板、茅草、塑膠等材料構築之屋頂從事作業時，為防止勞工踏穿墜落，應於屋架上設置適當強度，且寬度在多少公分以上之踏板或裝設安全護網？",["50","40","60","30"],[3],107,3,1],["一氧化碳為危害性化學品標示及通識規則中所稱之下列何種危害物質？",["著火性物質","有害物","氧化性物質","爆炸性物質"],[1],107,3,1],["從事專業性工作，在服務顧客時應有的態度是",["選擇工時較長、獲利較多的方法服務客戶","選擇最安全、經濟及有效的方法完成工作","為了降低成本，可以降低安全標準","力求專業表現，不必顧及雇主和顧客的立場"],[1],107,3,1],["下列何者係屬不安全狀況？",["在工作中開玩笑","警報系統不良","酗酒","以不正確的方式裝載機具或物料"],[1],107,3,1],["企業內部之營業秘密，可以概分為「商業性營業秘密」及「技術性營業秘密」二大類型，請問下列何者屬於「商業性營業秘密」？",["產品配方","成本分析","專利技術","先進製程"],[1],107,3,1],["下列何種事業單位依職業安全衛生管理辦法規定，僱用勞工人數在100人以上需要設置職業安全衛生管理單位？",["郵政業","紡織業","新聞業","醫院"],[1],107,3,1],["2015年巴黎協議之目的為何？",["避免臭氧層破壞","減少持久性污染物排放","生物多樣性保育","遏阻全球暖化趨勢"],[3],107,3,1],["依高壓氣體勞工安全規則規定，W(公斤)＝V2(公升)/C(指數)係為下列何種能力？",["冷凍設備之冷凍能力","液化氣體儲存設備之儲存能力","高壓氣體之處理能力","液化氣體容器之儲存能力"],[3],107,3,1],["下列何者不是全球暖化帶來的影響？",["旱災","熱浪","地震","洪水"],[2],107,3,1],["電力公司為降低尖峰負載時段超載停電風險，將尖峰時段電價費率(每度電單價)提高，離峰時段的費率降低，引導用戶轉移部分負載至離峰時段，這種電能管理策略稱為",["可停電力","需量競價","表燈用戶彈性電價","時間電價"],[3],107,3,1],["解決重複性骨骼肌肉病變應依下列何者順序為之？",["評估→認知→改善","改善→認知→評估","評估→改善→認知","認知→評估→改善"],[3],107,3,1],["依危險性機械及設備安全檢查規則規定，額定荷重300公噸之固定式起重機，竣工檢查實施荷重試驗時，需將相當於若干額定荷重置於吊具上實施各項動作試驗？",["381公噸","375公噸","350公噸","300公噸"],[2],107,3,1],["事業單位向勞動檢查機構申請審查甲類危險性工作場所時，應檢附之資料有哪些?",["製程安全評估報告書","安全衛生管理基本資料","緊急應變計畫","施工計畫書"],[0,1,2],107,3,1],["下列有關可燃性氣體或其混合蒸氣場所之電氣防爆對策，何者正確？",["應用防爆型電風扇","使用行動電話是不影響安全的","盡量避免使用電氣機具，而以空氣驅動之機械取代電動機具","電氣機具之金屬外箱、機架、保護罩、導線管應確實接地"],[0,2,3],107,3,1],["事件樹分析較適用於製程的那一個階段？",["細部設計","包裝","試車","基本設計"],[0,2],107,3,1],["下列何者為電氣接地之目的？",["防止因絕緣不良感電","在配電線接地故障時使繼電器不動作","避雷","避免高低壓混觸高壓經接地回路而危害人畜"],[0,2,3],107,3,1],["依危害性化學品標示及通識規則規定，下列何者可免標示？",["危害物質僅供實驗室實驗、研究之用","勞工使用可攜帶容器，其危害物質取自有標示之容器","內部容器未標示，由外部無法見到標示之外部容器","外部容器已標示，僅供內襯且不再取出之內容器"],[1,3],107,3,1],["依勞工作業場所容許暴露標準規定，下列敘述何者不正確？",["暴露濃度未超過容許濃度者即表示一定安全","容許濃度表註有皮字者表示該物質對勞工會引起皮膚炎及敏感等特性","容許濃度不得作為工作場所以外之空氣污染指標","任何時間均不得超過短時間時量平均容許濃度"],[0,1,3],107,3,1],["下列何者屬反撥預防裝置？",["反撥防止爪","反撥防止滾輪","撐縫片","護罩"],[0,1,2],107,3,1],["下列何者屬物理性危害？",["異常氣壓","振動","噪音","有機溶劑中毒"],[0,1,2],107,3,1],["下列敘述何者正確？",["在一次工作中損失一隻眼睛與一隻手指，屬於永久全失能","一隻眼睛失能稱為永久全失能","可治好之骨骼、肌肉傷害不屬於永久全失能","勞工因工作傷害而死亡，其損失日數為600日"],[0,2],107,3,1],["每日工作結束之後，應該將所有的工具歸位，並將環境清潔乾淨，是為什麼？",["避免被公司罰錢","公司有比賽，可以拿到獎金","可以提前早點休息，將時間用來打掃，消耗時間","讓下一位使用者，能夠更方便找的工具，也有舒適環境工作"],[3],107,2,1],["查局限空間缺氧引起之職業災害，下列要因何者通常與缺氧原因無「直接關係」？",["化學性反應","氣體置換","動植物之生化作用","空氣溫濕度"],[3],107,2,1],["事業單位新購3部沖剪機械以增加產量，為了防止人員發生壓夾風險，下列何者屬於本質安全設計？",["加強作業主管的監督管理","維修保養使用掛牌上鎖","自動化進出料","危害告知"],[2],107,2,1],["依勞動檢查法之規定，中央主管機關公告宣導勞動檢查方針之時機，為年度開始前幾個月為之？",["4","6","5","3"],[1],107,2,1],["專利權又可區分為發明、新型與新式樣3種專利權，其中，發明專利權是否有保護期限？期限為何？",["有，5年","無期限，只要申請後就永久歸申請人所有","有，20年","有，50年"],[2],107,2,1],["關於侵占罪之概念，下列何者錯誤？",["員工私自將公司答謝客戶之禮盒留下供己使用，即會構成","員工將公司財物由持有變成據為己有之時即已構成","員工不能將向客戶收取之貨款先行用於支付自己親屬之醫藥費","事後返還侵占物可免除責任"],[3],107,2,1],["臺灣嘉南沿海一帶發生的烏腳病可能為哪一種重金屬引起？",["汞","砷","鉛","鎘"],[1],107,2,1],["下列何者之傳播速度比聲速稍低？",["火災","爆轟","爆炸","爆燃"],[3],107,2,1],["電腦機房使用時間長、耗電量大，下列何項措施對電腦機房之用電管理較不適當？",["設置冷熱通道","機房設定較低之溫度","使用新型高效能電腦設備","使用較高效率之空調設備"],[1],107,2,1],["職業安全衛生管理辦法規定，下列何種安全裝置非為固定式起重機每日應實施定期檢查之項目？",["警報裝置","制動器","過捲預防裝置","離合器"],[0],107,2,1],["為減少日照所增加空調負載，下列何種處理方式是錯誤的？",["將窗戶或門開啟，讓屋內外空氣自然對流","屋頂加裝隔熱材、高反射率塗料或噴水","窗戶裝設窗簾或貼隔熱紙","於屋頂進行薄層綠化"],[0],107,2,1],["「勞工於職場上遭受主管或同事利用職務或地位上的優勢予以不當之對待，及遭受顧客、服務對象或其他相關人士之肢體攻擊、言語侮辱、恐嚇、威脅等霸凌或暴力事件，致發生精神或身體上的傷害」此等危害可歸類於下列何種職業危害？",["化學性","生物性","物理性","社會心理性"],[3],107,2,1],["洗菜水、洗碗水、洗衣水、洗澡水等的清洗水，不可直接利用來做什麼用途？",["飲用水","澆花","洗地板","沖馬桶"],[0],107,2,1],["依高壓氣體勞工安全規則規定，W(公斤)＝V(公升)/C(指數)係為下列何種能力？",["液化氣體儲存設備之儲存能力","液化氣體容器之儲存能力","高壓氣體之處理能力","冷凍設備之冷凍能力"],[1],107,2,1],["依機械設備器具安全標準規定，動力衝剪機械使用安全模在上死點時，上模與下模之間隙應在幾公厘以下？",["6","5","8","7"],[2],107,2,1],["小明於隨地亂丟垃圾之現場遇依廢棄物清理法執行稽查人員要求提示身分證明，如小明無故拒絕提供，將受何處分？",["處新臺幣6百元以上3千元以下罰鍰","移送警察局","勸導改善","接受環境講習"],[0],107,2,1],["依職業安全衛生設施規則規定，高壓活線作業時，作業人員對於活線接近作業，在距離頭上及身側及腳下幾公分以內，應於該電路設置絕線用防護裝備？",["60","70","90","80"],[0],107,2,1],["下列何種作業會較易發生手部神經及血管造成傷害，發生手指蒼白、麻痺、疼痛、骨質疏鬆等症狀之白指病？",["局部振動","游離輻射","低溫","異常氣壓"],[0],107,2,1],["依職業安全衛生管理辦法規定，事業單位勞工人數在多少人以上，設職業安全衛生管理單位或置管理人員時，應填具「職業安全衛生管理單位（人員）設置（變更）報備書」陳報勞動檢查機構備查？",["20","100","30","10"],[2],107,2,1],["哪一種氣體造成臭氧層被嚴重的破壞？",["氮氧化合物","二氧化碳","氟氯碳化物","二氧化硫"],[2],107,2,1],["長時間電腦終端機作業較不易產生下列何狀況？",["眼睛乾澀","頸肩部僵硬不適","腕道症候群","體溫、心跳和血壓之變化幅度比較大"],[3],107,2,1],["逛夜市時常有攤位在販賣滅蟑藥，下列何者正確？",["滅蟑藥是藥，中央主管機關為衛生福利部","滅蟑藥之包裝上不用標示有效期限","只要批貨，人人皆可販賣滅蟑藥，不須領得許可執照","滅蟑藥是環境衛生用藥，中央主管機關是環境保護署"],[3],107,2,1],["苯為危害性化學品標示及通識規則中所稱之有害物及下列何種危害物質？",["爆炸性物質","自燃物質","禁水性物質","易燃液體"],[3],107,2,1],["雇主使勞工從事局限空間作業，應先訂定危害防止計畫，該計畫應包含下列哪些要項？",["通風換氣之實施方式","作業勞工之健康檢查","局限空間危害之確認","作業安全及安全管制方法"],[0,2,3],107,2,1],["下列何者是勞工於同平面跌倒之要因？",["樓板開口","地板有適當照明","人的鞋底滑","地板上有滑溜物"],[2,3],107,2,1],["在相同爆炸下限,爆炸範圍愈大之可燃性氣體或蒸氣,其爆炸危險性為何?",["愈低","愈高","相同","無相關性"],[1],106,1,1],["依職業安全衛生法規定,有關事業單位訂定安全衛生工作守則之規定,下列何者正確?",["應報經縣、市主管機關備查","事業單位組織工會者,由雇主自行訂定","得依事業單位之實際需要,會同勞工代表訂定適用於全部或一部分事業之工作守則並報經勞動檢查機構備查後,公告實施","報經備查之工作守則,不需公告即可實施"],[2],106,1,1],["依機械設備器具安全標準規定,撐縫片之厚度應為圓鋸片厚度之幾倍以上?",["1","1.1","1.2","1.3"],[1],106,1,1],["易燃性液體的蒸氣壓不受下列何者影響?",["溫度","壓力","添加物","開口容器的形狀"],[3],106,1,1],["下列何者是安全衛生管理系統之主動式評鑑資料?",["虛驚事故","附近居民抗議","安全衛生稽核","主管機關的糾正"],[2],106,1,1],["擬決定實施工作安全分析的工作項目時,下列那項應最優先選擇?",["傷害頻率高的工作","新工作","臨時性工作","經常性工作"],[0],106,1,1],["災害類型分類項目中「與有害物等接觸」不包括下列何種?",["三氯甲烷","受帶電體電擊","一氧化碳中毒","缺氧"],[2,3],106,1,1]];
+  var QUIZ_PER_ROUND = 20;
+  var quizOrder = [];
+  var quizPos = 0;
+  var quizScore = 0;
+  var quizPoints = 0;
+  var quizMaxPoints = 0;
+  var quizAnswered = false;
+  var quizSelected = [];
+  function quizEsc(text) {
+    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function quizIsMulti(item) { return item[2].length > 1; }
+  function quizShuffle() {
+    var idx = [], i;
+    for (i = 0; i < QUIZ.length; i += 1) { idx.push(i); }
+    for (i = idx.length - 1; i > 0; i -= 1) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+    }
+    quizOrder = idx.slice(0, QUIZ_PER_ROUND);
+    quizMaxPoints = 0;
+    for (i = 0; i < quizOrder.length; i += 1) {
+      quizMaxPoints += quizIsMulti(QUIZ[quizOrder[i]]) ? 2 : 1;
+    }
+  }
+  function quizProgressText() {
+    return "第 <b>" + (quizPos + 1) + " / " + quizOrder.length + " 題</b>　目前答對 <b>" +
+      quizScore + " 題</b>　得分 <b>" + quizPoints + " / " + quizMaxPoints + " 分</b>";
+  }
+  function quizExplainText(item) {
+    var ansTexts = [], i;
+    for (i = 0; i < item[2].length; i += 1) { ansTexts.push("「" + item[1][item[2][i]] + "」"); }
+    var text;
+    if (quizIsMulti(item)) {
+      text = "複選題要全部選對才給分。正確的是：" + ansTexts.join("、") + "。";
+    } else if (/錯誤|不是|非屬|除外|不正確|何者非|下列何者不/.test(item[0])) {
+      text = "這題問的是錯的那個，正確答案是" + ansTexts[0] + "；其他三個都是對的說法。";
+    } else {
+      text = "正確答案是" + ansTexts[0] + "，把這個答案記牢。";
+    }
+    var law = item[0].match(/依(.{2,24}?(?:法|規則|辦法|標準|條例))規定/);
+    if (law) {
+      text += "這是《" + law[1] + "》的規定，考場常考這種數字和名詞。";
+    }
+    if (item[5] >= 3) {
+      text += "這題近十年出現過 " + item[5] + " 次，是常考題。";
+    }
+    return text;
+  }
+  function quizRender() {
+    var item = QUIZ[quizOrder[quizPos]];
+    quizAnswered = false;
+    quizSelected = [];
+    document.getElementById("quizProgress").innerHTML = quizProgressText();
+    document.getElementById("quizSource").innerHTML =
+      "來源：" + item[3] + " 年第 " + item[4] + " 梯次學科試題" +
+      (quizIsMulti(item) ? "　·　複選題（2 分，選完按「確定答案」）" : "　·　單選題（1 分）");
+    document.getElementById("quizQuestion").innerHTML = quizEsc(item[0]);
+    var html = "", i;
+    var marks = ["①", "②", "③", "④"];
+    for (i = 0; i < item[1].length; i += 1) {
+      html += '<button type="button" class="quiz-opt" data-opt="' + i + '">' + marks[i] + " " + quizEsc(item[1][i]) + "</button>";
+    }
+    var box = document.getElementById("quizOptions");
+    box.innerHTML = html;
+    var btns = box.getElementsByTagName("button");
+    for (i = 0; i < btns.length; i += 1) {
+      btns[i].onclick = (function (idx) {
+        return function () { quizPick(idx); };
+      })(i);
+    }
+    var ex = document.getElementById("quizExplain");
+    ex.className = "";
+    ex.innerHTML = "";
+    document.getElementById("quizNextBtn").style.display = "none";
+    document.getElementById("quizRestartBtn").style.display = "none";
+    document.getElementById("quizConfirmBtn").style.display = quizIsMulti(item) ? "inline-block" : "none";
+    document.getElementById("quizOverlay").scrollTop = 0;
+  }
+  function quizPick(idx) {
+    if (quizAnswered) { return; }
+    var item = QUIZ[quizOrder[quizPos]];
+    if (!quizIsMulti(item)) { quizAnswer([idx]); return; }
+    var pos = quizSelected.indexOf(idx);
+    if (pos >= 0) { quizSelected.splice(pos, 1); } else { quizSelected.push(idx); }
+    var btns = document.getElementById("quizOptions").getElementsByTagName("button");
+    var i;
+    for (i = 0; i < btns.length; i += 1) {
+      btns[i].className = quizSelected.indexOf(i) >= 0 ? "quiz-opt selected" : "quiz-opt";
+    }
+  }
+  function quizAnswer(picked) {
+    if (quizAnswered) { return; }
+    quizAnswered = true;
+    var item = QUIZ[quizOrder[quizPos]];
+    var right = picked.length === item[2].length;
+    var i;
+    if (right) {
+      for (i = 0; i < picked.length; i += 1) {
+        if (item[2].indexOf(picked[i]) < 0) { right = false; }
+      }
+    }
+    if (right) {
+      quizScore += 1;
+      quizPoints += quizIsMulti(item) ? 2 : 1;
+    }
+    var btns = document.getElementById("quizOptions").getElementsByTagName("button");
+    for (i = 0; i < btns.length; i += 1) {
+      if (item[2].indexOf(i) >= 0) { btns[i].className = "quiz-opt right"; }
+      else if (picked.indexOf(i) >= 0) { btns[i].className = "quiz-opt wrong"; }
+      else { btns[i].className = "quiz-opt dim"; }
+    }
+    document.getElementById("quizProgress").innerHTML = quizProgressText();
+    var ex = document.getElementById("quizExplain");
+    ex.innerHTML = '<span class="quiz-verdict ' + (right ? "ok" : "no") + '">' +
+      (right ? "✓ 答對了！" : "✕ 答錯了，正確答案是綠色那個。") + "</span><br>" + quizEsc(quizExplainText(item));
+    ex.className = "show";
+    document.getElementById("quizConfirmBtn").style.display = "none";
+    var nextBtn = document.getElementById("quizNextBtn");
+    nextBtn.innerHTML = (quizPos + 1 >= quizOrder.length) ? "看成績 ▶" : "下一題 ▶";
+    nextBtn.style.display = "inline-block";
+  }
+  function quizFinish() {
+    document.getElementById("quizProgress").innerHTML = "做完了！";
+    document.getElementById("quizSource").innerHTML = "";
+    document.getElementById("quizQuestion").innerHTML =
+      "你答對 " + quizScore + " / " + quizOrder.length + " 題，得分 " + quizPoints + " / " + quizMaxPoints + " 分";
+    document.getElementById("quizOptions").innerHTML = "";
+    var ratio = quizMaxPoints ? quizPoints / quizMaxPoints : 0;
+    var msg;
+    if (ratio >= 0.9) { msg = "太厲害了，歷屆考題幾乎全對，保持這個狀態，考試沒問題。"; }
+    else if (ratio >= 0.6) { msg = "及格水準了（學科 60 分及格）。把剛才錯的題目記下來，再抽 20 題練一次。"; }
+    else if (ratio >= 0.4) { msg = "接近一半了。錯的題目多半是法規數字和名詞，回去看法規閃卡和完整法規，再回來做。"; }
+    else { msg = "沒關係，歷屆考題本來就比練習題難。先看法規閃卡打底，再回來抽題慢慢練。"; }
+    var ex = document.getElementById("quizExplain");
+    ex.innerHTML = msg;
+    ex.className = "show";
+    document.getElementById("quizNextBtn").style.display = "none";
+    document.getElementById("quizConfirmBtn").style.display = "none";
+    document.getElementById("quizRestartBtn").style.display = "inline-block";
+    document.getElementById("quizCardStatus").innerHTML =
+      "上次成績：答對 <b>" + quizScore + " / " + quizOrder.length + " 題</b>（" + quizPoints + " / " + quizMaxPoints +
+      " 分）。題庫共 <b>" + QUIZ.length + " 題</b>，再做一次會換題。";
+    document.getElementById("quizOverlay").scrollTop = 0;
+  }
+  function quizStart() {
+    quizShuffle();
+    quizPos = 0;
+    quizScore = 0;
+    quizPoints = 0;
+    quizRender();
+  }
+  document.getElementById("quizOpenBtn").onclick = function () {
+    document.getElementById("quizOverlay").className = "quiz-overlay open";
+    quizStart();
+  };
+  document.getElementById("quizCloseBtn").onclick = function () {
+    document.getElementById("quizOverlay").className = "quiz-overlay";
+  };
+  document.getElementById("quizConfirmBtn").onclick = function () {
+    if (!quizSelected.length) {
+      document.getElementById("quizSource").innerHTML = "先點選你認為正確的答案（可以選多個），再按「確定答案」。";
+      return;
+    }
+    quizAnswer(quizSelected.slice(0));
+  };
+  document.getElementById("quizNextBtn").onclick = function () {
+    if (quizPos + 1 >= quizOrder.length) { quizFinish(); }
+    else { quizPos += 1; quizRender(); }
+  };
+  document.getElementById("quizRestartBtn").onclick = quizStart;
+
+  /* ===== 夜間變暗（22:00-06:00 自動，底部按鈕可手動切換） ===== */
+  var nightMode = "auto";
+  try {
+    var savedNight = window.localStorage.getItem("ipad-night-mode");
+    if (savedNight === "on" || savedNight === "off" || savedNight === "auto") { nightMode = savedNight; }
+  } catch (e) { /* 用自動 */ }
+  function updateNight() {
+    var h = new Date().getHours();
+    var dim = nightMode === "on" || (nightMode === "auto" && (h >= 22 || h < 6));
+    document.body.className = dim ? "night" : "";
+    var label = nightMode === "auto" ? "🌙 夜間變暗：自動（22:00–06:00）" :
+      (nightMode === "on" ? "🌙 夜間變暗：開（點一下改自動關閉）" : "🌙 夜間變暗：關（點一下改自動）");
+    document.getElementById("nightBtn").innerHTML = label;
+  }
+  document.getElementById("nightBtn").onclick = function () {
+    nightMode = nightMode === "auto" ? "on" : (nightMode === "on" ? "off" : "auto");
+    try { window.localStorage.setItem("ipad-night-mode", nightMode); } catch (e) {}
+    updateNight();
+  };
+  updateNight();
+
+  /* ===== 完整法規（本法＋施行細則全文內嵌，離線可查） ===== */
+  var LAW_MAIN = [["c","第一章總則"],["a","第 1 條",["為防止職業災害，保障工作者安全及健康，特制定本法；其他法律有特別規定者，從其規定。"]],["a","第 2 條",["本法用詞，定義如下：","一、工作者：指勞工、自營作業者及其他受工作場所負責人指揮或監督從事勞動之人員。","二、勞工：指受僱從事工作獲致工資者。","三、雇主：指事業主或事業之經營負責人。","四、事業單位：指本法適用範圍內僱用勞工從事工作之機構。","五、職業災害：指因勞動場所之建築物、機械、設備、原料、材料、化學品、氣體、蒸氣、粉塵等或作業活動及其他職業上原因引起之工作者疾病、傷害、失能或死亡。","六、勞動場所：指於勞動契約存續中，由雇主所提示，使勞工履行契約提供勞務之場所；自營作業者實際從事勞動之場所；及其他受工作場所負責人指揮或監督從事勞動之人員，實際從事勞動之場所。","七、工作場所：指勞動場所中，接受雇主或代理雇主指示處理有關勞工事務之人所能支配、管理之場所。","八、作業場所：指工作場所中，從事特定工作目的之場所。"]],["a","第 3 條",["本法所稱主管機關：在中央為勞動部；在直轄市為直轄市政府；在縣（市）為縣（市）政府。","本法有關衛生事項，中央主管機關應會商中央衛生主管機關辦理。"]],["a","第 4 條",["本法適用於各業。但因事業規模、性質及風險等因素，中央主管機關得指定公告其適用本法之部分規定。"]],["a","第 5 條",["雇主使勞工從事工作，應在合理可行範圍內，採取必要之預防設備或措施，使勞工免於發生職業災害。","機械、設備、器具、原料、材料等物件之設計、製造或輸入者及工程之設計或施工者，應於設計、製造、輸入或施工規劃階段實施風險評估，致力防止此等物件於使用或工程施工時，發生職業災害。"]],["c","第二章安全衛生設施"],["a","第 6 條",["雇主對下列事項應有符合規定之必要安全衛生設備及措施：","一、防止機械、設備或器具等引起之危害。","二、防止爆炸性或發火性等物質引起之危害。","三、防止電、熱或其他之能引起之危害。","四、防止採石、採掘、裝卸、搬運、堆積或採伐等作業中引起之危害。","五、防止有墜落、物體飛落或崩塌等之虞之作業場所引起之危害。","六、防止高壓氣體引起之危害。","七、防止原料、材料、氣體、蒸氣、粉塵、溶劑、化學品、含毒性物質或缺氧空氣等引起之危害。","八、防止輻射、高溫、低溫、超音波、噪音、振動或異常氣壓等引起之危害。","九、防止監視儀表或精密作業等引起之危害。","十、防止廢氣、廢液或殘渣等廢棄物引起之危害。","十一、防止水患、風災或火災等引起之危害。","十二、防止動物、植物或微生物等引起之危害。","十三、防止通道、地板或階梯等引起之危害。","十四、防止未採取充足通風、採光、照明、保溫或防濕等引起之危害。","雇主對下列事項，應妥為規劃及採取必要之安全衛生措施：","一、重複性作業等促發肌肉骨骼疾病之預防。","二、輪班、夜間工作、長時間工作等異常工作負荷促發疾病之預防。","三、執行職務因他人行為遭受身體或精神不法侵害之預防，並建立申訴、調查及處理程序。","四、避難、急救、休息或其他為保護勞工身心健康之事項。","前二項必要之安全衛生設備與措施之標準及規則，由中央主管機關定之。"]],["a","第 7 條",["製造者、輸入者、供應者或雇主，對於中央主管機關指定之機械、設備或器具，其構造、性能及防護非符合安全標準者，不得產製運出廠場、輸入、租賃、供應或設置。","前項之安全標準，由中央主管機關定之。","製造者或輸入者對於第一項指定之機械、設備或器具，符合前項安全標準者，應於中央主管機關指定之資訊申報網站登錄，並於其產製或輸入之產品明顯處張貼安全標示，以供識別。但屬於公告列入型式驗證之產品，應依第八條及第九條規定辦理。","前項資訊登錄方式、標示及其他應遵行事項之辦法，由中央主管機關定之。"]],["a","第 8 條",["製造者或輸入者對於中央主管機關公告列入型式驗證之機械、設備或器具，非經中央主管機關認可之驗證機構實施型式驗證合格及張貼合格標章，不得產製運出廠場或輸入。","前項應實施型式驗證之機械、設備或器具，有下列情形之一者，得免驗證，不受前項規定之限制：","一、依第十六條或其他法律規定實施檢查、檢驗、驗證或認可。","二、供國防軍事用途使用，並有國防部或其直屬機關出具證明。","三、限量製造或輸入僅供科技研發、測試用途之專用機型，並經中央主管機關核准。","四、非供實際使用或作業用途之商業樣品或展覽品，並經中央主管機關核准。","五、其他特殊情形，有免驗證之必要，並經中央主管機關核准。","第一項之驗證，因產品構造規格特殊致驗證有困難者，報驗義務人得檢附產品安全評估報告，向中央主管機關申請核准採用適當檢驗方式為之。","輸入者對於第一項之驗證，因驗證之需求，得向中央主管機關申請先行放行，經核准後，於產品之設置地點實施驗證。","前四項之型式驗證實施程序、項目、標準、報驗義務人、驗證機構資格條件、認可、撤銷與廢止、合格標章、標示方法、先行放行條件、申請免驗、安全評估報告、監督管理及其他應遵行事項之辦法，由中央主管機關定之。"]],["a","第 9 條",["製造者、輸入者、供應者或雇主，對於有下列情事之產品，不得使用安全標示、驗證合格標章、易生混淆之類似標示或標章揭示於產品：","一、未完成資訊申報網站登錄。","二、未取得型式驗證合格。","三、資訊申報網站登錄逾期或型式驗證逾期。","製造者或輸入者對於完成資訊申報網站登錄或取得型式驗證合格之產品，應建立及保存產銷資料。","中央主管機關或勞動檢查機構，得對前項產品進行抽驗及市場查驗，業者不得規避、妨礙或拒絕。","第二項產銷資料應包括之內容、保存年限與其他相關事項，及前項產品抽驗、市場查驗及其他相關事項之辦法，由中央主管機關定之。"]],["a","第 10 條",["雇主對於具有危害性之化學品，應予標示、製備清單及揭示安全資料表，並採取必要之通識措施。","製造者、輸入者或供應者，提供前項化學品與事業單位或自營作業者前，應予標示及提供安全資料表；資料異動時，亦同。","前二項化學品之範圍、標示、清單格式、安全資料表、揭示、通識措施及其他應遵行事項之規則，由中央主管機關定之。"]],["a","第 11 條",["雇主對於前條之化學品，應依其健康危害、散布狀況及使用量等情形，評估風險等級，並採取分級管理措施。","前項之評估方法、分級管理程序與採行措施及其他應遵行事項之辦法，由中央主管機關定之。"]],["a","第 12 條",["雇主對於中央主管機關定有容許暴露標準之作業場所，應確保勞工之危害暴露低於標準值。","前項之容許暴露標準，由中央主管機關定之。","雇主對於經中央主管機關指定之作業場所，應訂定作業環境監測計畫，並設置或委託由中央主管機關認可之作業環境監測機構實施監測。但中央主管機關指定免經監測機構分析之監測項目，得僱用合格監測人員辦理之。","雇主對於前項監測計畫及監測結果，應公開揭示，並通報中央主管機關。中央主管機關或勞動檢查機構得實施查核。","前二項之作業場所指定、監測計畫與監測結果揭示、通報、監測機構與監測人員資格條件、認可、撤銷與廢止、查核方式及其他應遵行事項之辦法，由中央主管機關定之。"]],["a","第 13 條",["製造者或輸入者對於中央主管機關公告之化學物質清單以外之新化學物質，未向中央主管機關繳交化學物質安全評估報告，並經核准登記前，不得製造或輸入含有該物質之化學品。但其他法律已規定或經中央主管機關公告不適用者，不在此限。","前項評估報告，中央主管機關為防止危害工作者安全及健康，於審查後得予公開。","前二項化學物質清單之公告、新化學物質之登記、評估報告內容、審查程序、資訊公開及其他應遵行事項之辦法，由中央主管機關定之。"]],["a","第 14 條",["製造者、輸入者、供應者或雇主，對於經中央主管機關指定之管制性化學品，不得製造、輸入、供應或供工作者處置、使用。但經中央主管機關許可者，不在此限。","製造者、輸入者、供應者或雇主，對於中央主管機關指定之優先管理化學品，應將相關運作資料報請中央主管機關備查。","前二項化學品之指定、許可條件、期間、廢止或撤銷許可、運作資料內容及其他應遵行事項之辦法，由中央主管機關定之。"]],["a","第 15 條",["有下列情事之一之工作場所，事業單位應依中央主管機關規定之期限，定期實施製程安全評估，並製作製程安全評估報告及採取必要之預防措施；製程修改時，亦同：","一、從事石油裂解之石化工業。","二、從事製造、處置或使用危害性之化學品數量達中央主管機關規定量以上。","前項製程安全評估報告，事業單位應報請勞動檢查機構備查。","前二項危害性之化學品數量、製程安全評估方法、評估報告內容要項、報請備查之期限、項目、方式及其他應遵行事項之辦法，由中央主管機關定之。"]],["a","第 15-1 條",["事業單位將一定規模以上之工程交付規劃、設計時，應依其工程特性，分析潛在施工危害，編製安全衛生圖說及規範，量化編列安全衛生費用，並製作工程規劃設計安全分析報告。","事業單位將前項工程交付施工時，應使該施工者於事前依工程規劃設計安全分析報告，評估施工風險，採取必要之預防設備及措施，納入施工計畫書，並確實執行。","事業單位應使前項施工者依施工計畫書確實執行，並指派人員或委託專業機構監督及查證。","前三項一定規模以上工程範圍、分析與評估方法、安全衛生圖說與規範之內容、工程規劃設計安全分析報告與施工計畫書內容要項、人員或專業機構之資格條件、監督與查證內容及其他相關事項之辦法，由中央主管機關定之。"]],["a","第 16 條",["雇主對於經中央主管機關指定具有危險性之機械或設備，非經勞動檢查機構或中央主管機關指定之代行檢查機構檢查合格，不得使用；其使用超過規定期間者，非經再檢查合格，不得繼續使用。","代行檢查機構應依本法及本法所發布之命令執行職務。","檢查費收費標準及代行檢查機構之資格條件與所負責任，由中央主管機關定之。","第一項所稱危險性機械或設備之種類、應具之容量與其製程、竣工、使用、變更或其他檢查之程序、項目、標準及檢查合格許可有效使用期限等事項之規則，由中央主管機關定之。"]],["a","第 17 條",["勞工工作場所之建築物，應由依法登記開業之建築師依建築法規及本法有關安全衛生之規定設計。"]],["a","第 18 條",["工作場所有立即發生危險之虞時，雇主或工作場所負責人應即令停止作業，並使勞工退避至安全場所。","勞工執行職務發現有立即發生危險之虞時，得在不危及其他工作者安全情形下，自行停止作業及退避至安全場所，並立即向直屬主管報告。","雇主不得對前項勞工予以解僱、調職、不給付停止作業期間工資或其他不利之處分。但雇主證明勞工濫用停止作業權，經報主管機關認定，並符合勞動法令規定者，不在此限。"]],["a","第 19 條",["在高溫場所工作之勞工，雇主不得使其每日工作時間超過六小時；異常氣壓作業、高架作業、精密作業、重體力勞動或其他對於勞工具有特殊危害之作業，亦應規定減少勞工工作時間，並在工作時間中予以適當之休息。","前項高溫度、異常氣壓、高架、精密、重體力勞動及對於勞工具有特殊危害等作業之減少工作時間與休息時間之標準，由中央主管機關會同有關機關定之。"]],["a","第 20 條",["雇主於僱用勞工時，應施行體格檢查；對在職勞工應施行下列健康檢查：","一、一般健康檢查。","二、從事特別危害健康作業者之特殊健康檢查。","三、經中央主管機關指定為特定對象及特定項目之健康檢查。","前項檢查應由中央主管機關會商中央衛生主管機關認可之醫療機構之醫師為之；檢查紀錄雇主應予保存，並負擔健康檢查費用；實施特殊健康檢查時，雇主應提供勞工作業內容及暴露情形等作業經歷資料予醫療機構。","前二項檢查之對象及其作業經歷、項目、期間、健康管理分級、檢查紀錄與保存期限及其他應遵行事項之規則，由中央主管機關定之。","醫療機構對於健康檢查之結果，應通報中央主管機關備查，以作為工作相關疾病預防之必要應用。但一般健康檢查結果之通報，以指定項目發現異常者為限。","第二項醫療機構之認可條件、管理、檢查醫師資格與前項檢查結果之通報內容、方式、期限及其他應遵行事項之辦法，由中央主管機關定之。","勞工對於第一項之檢查，有接受之義務。"]],["a","第 21 條",["雇主依前條體格檢查發現應僱勞工不適於從事某種工作，不得僱用其從事該項工作。健康檢查發現勞工有異常情形者，應由醫護人員提供其健康指導；其經醫師健康評估結果，不能適應原有工作者，應參採醫師之建議，變更其作業場所、更換工作或縮短工作時間，並採取健康管理措施。","雇主應依前條檢查結果及個人健康注意事項，彙編成健康檢查手冊，發給勞工，並不得作為健康管理目的以外之用途。","前二項有關健康管理措施、檢查手冊內容及其他應遵行事項之規則，由中央主管機關定之。"]],["a","第 22 條",["事業單位勞工人數在五十人以上者，應置勞工健康服務人員或委託勞工健康服務專業機構，辦理健康管理、職業病與工作相關疾病之預防及健康促進等勞工健康保護事項。","前項職業病及工作相關疾病預防事項，應配合第二十三條之安全衛生人員辦理之。","第一項勞工健康服務人員、專業機構之資格與管理、勞工健康保護及其他應遵行事項之規則，由中央主管機關定之。"]],["c","第二章之一職場霸凌之防治"],["a","第 22-1 條",["本法所稱職場霸凌，指勞工於勞動場所執行職務，因其事業單位人員利用職務或權勢等關係，逾越業務上必要且合理範圍，持續以冒犯、威脅、冷落、孤立、侮辱或其他不當之言詞或行為，致其身心健康遭受危害。但情節重大者，不以持續發生為必要。","雇主應採取必要之措施，防治職場霸凌之發生；其僱用勞工人數達下列規模者，並依各款規定辦理：","一、勞工人數在十人以上者，應訂定職場霸凌申訴管道，並在工作場所公開揭示。","二、勞工人數在三十人以上者，應訂定職場霸凌防治措施、申訴及懲處規範，並在工作場所公開揭示。"]],["a","第 22-2 條",["雇主於知悉勞工遭受職場霸凌時，應採取下列立即有效之適當措施：","一、雇主因接獲被霸凌勞工申訴而知悉時：","（一）採行避免申訴人受職場霸凌情形再度發生之措施。","（二）視申訴人需求及事件情節，提供相關諮詢或必要之協助及保護措施。","（三）對申訴事件進行調查；申訴人有意願者，得予協調，如協調不成立時，應續行調查。","（四）對行為人為適當之懲戒或處理。","二、雇主非因前款情形而知悉時：","（一）就相關事實進行必要之釐清。","（二）依被霸凌勞工意願，協助其協調或提起申訴。","（三）適度調整工作內容或工作場所。","（四）依被霸凌勞工意願，提供相關諮詢或必要之協助及保護措施。","雇主對於職場霸凌事件之調查或協調，應秉持客觀、公正、公平原則；於調查時，除給予當事人充分陳述意見及答辯機會外，並應遵守利益迴避規定。雇主僱用勞工人數達一定規模者，應組成調查小組；其調查小組外聘成員比例不得少於二分之一。","雇主接獲被霸凌勞工申訴時，應於中央主管機關指定之網站登錄；事件之處理結果，亦應於該網站登錄之。","雇主依前三項所為之適當措施、調查處理與申復原則、一定規模之認定、資訊登錄方式，與前條第二項各款應訂定之防治措施、申訴及懲處規範，內容應包括職場霸凌之樣態、預防事項、教育訓練、申訴管道、調查、處理與申復程序、調查人員資格與調查小組之組成、利益迴避事項、懲戒處理及其他相關措施；其準則，由中央主管機關定之。","雇主所為職場霸凌事件之調查結果，經認定違反前項所定準則之規定，且調查程序有重大瑕疵者，主管機關或勞動檢查機構得要求重新調查，雇主不得拒絕。"]],["a","第 22-3 條",["勞工遭受職場霸凌，應向雇主提起申訴。但被申訴人為最高負責人時，得逕向直轄市或縣（市）主管機關提起申訴。","勞工依前項但書規定，向直轄市或縣（市）主管機關提起申訴之期限，應依下列規定辦理：","一、自職場霸凌行為終了時起，逾三年者，不予受理。","二、職場霸凌事件發生時勞工在職者，其得於離職之日起一年內申訴。但依前款規定有較長申訴期限者，從其規定。","直轄市或縣（市）主管機關為調查第一項申訴案件，得請專業人士或民間團體協助辦理。","直轄市或縣（市）主管機關依本法規定進行調查時，申訴人、被申訴人、受邀協助調查之個人或單位應予配合，並提供相關資料。被申訴人不得規避、妨礙或拒絕。","前四項有關直轄市或縣（市）主管機關受理職場霸凌申訴與最高負責人之範圍、處理程序、調查方式及其他相關事項之辦法，由中央主管機關定之。"]],["c","第三章安全衛生管理"],["a","第 23 條",["雇主應依其事業單位之規模、性質，設置安全衛生組織、人員；並訂定職業安全衛生管理計畫，實施安全衛生管理及自動檢查。","前項之事業單位達一定規模或有第十五條第一項所定之工作場所者，應建置職業安全衛生管理系統。","中央主管機關對前項職業安全衛生管理系統得實施訪查，其管理績效良好得公開表揚之。","第一項及第二項所定安全衛生管理，應由雇主、雇主代理人或工作場所負責人綜理，並由事業單位各級主管依其職責指揮、監督所屬人員執行。","前四項之事業單位規模、性質、安全衛生組織、人員、職責、管理、自動檢查、職業安全衛生管理系統建置及其他相關事項之辦法，由中央主管機關定之。"]],["a","第 24 條",["第十六條第一項所定具有危險性機械或設備，及其他特定機械之操作人員，雇主應僱用經中央主管機關認可之教育訓練或經技能檢定之合格人員充任之。","前項其他特定機械之種類及應具之容量，由中央主管機關公告之。","第一項操作人員作業時，應依第六條第一項、第二項及第三項授權訂定之安全衛生設備與措施之標準及規則執行職務。"]],["a","第 25 條",["事業單位以其事業招人承攬時，其承攬人就承攬部分負本法所定雇主之責任；原事業單位就職業災害補償仍應與承攬人負連帶責任。再承攬者亦同。","原事業單位違反本法或有關安全衛生規定，致承攬人所僱勞工發生職業災害時，與承攬人負連帶賠償責任。再承攬者亦同。"]],["a","第 26 條",["事業單位以其事業交付承攬時，應於事前就交付承攬之事業實施風險評估，將有關工作環境、危害因素與應採取之安全衛生設備及措施等評估結果告知該承攬人，並於承攬期間使承攬人依評估結果確實執行。","承攬人、再承攬人就其承攬部分交付再承攬時，應依前項規定辦理。","事業單位將其工作場所、設備出租或出借他人使用時，應於事前告知其場所、設備危害因素及安全衛生相關注意事項。"]],["a","第 27 條",["事業單位以其事業交付承攬，並與承攬人、再承攬人之工作者共同作業時，原事業單位應採取下列必要措施：","一、設置協議組織，並指定工作場所負責人，擔任指揮、監督及協調之工作。","二、工作之連繫及調整。","三、工作場所之巡視。","四、相關承攬人安全衛生教育訓練之指導及協助。","五、機械、設備、器具及人員之進場管制。","六、其他為防止職業災害之必要事項。","事業單位分別交付二個以上承攬人共同作業而未參與共同作業時，應指定承攬人之一負前項原事業單位之責任。","承攬人、再承攬人就其承攬部分交付再承攬時，亦應依第一項第二款至第六款規定辦理。","承攬人、再承攬人應配合辦理第一項所定原事業單位採取之必要措施。"]],["a","第 27-1 條",["事業單位將符合第十五條之一第一項所定一定規模以上之工程交付二個以上施工者施工時，應指定施工者之一負整體工程安全衛生統合管理責任。","前項經指定之施工者，應執行整體工程安全衛生統合管理事項。","前二項施工者之指定、整體工程安全衛生統合管理及其他相關事項之辦法，由中央主管機關定之。"]],["a","第 28 條",["二個以上之事業單位分別出資共同承攬工程時，應互推一人為代表人；該代表人視為該工程之事業雇主，負本法雇主防止職業災害之責任。"]],["a","第 29 條",["雇主不得使未滿十八歲者從事下列危險性或有害性工作：","一、坑內工作。","二、處理爆炸性、易燃性等物質之工作。","三、鉛、汞、鉻、砷、黃磷、氯氣、氰化氫、苯胺等有害物散布場所之工作。","四、有害輻射散布場所之工作。","五、有害粉塵散布場所之工作。","六、運轉中機器或動力傳導裝置危險部分之掃除、上油、檢查、修理或上卸皮帶、繩索等工作。","七、超過二百二十伏特電力線之銜接。","八、已熔礦物或礦渣之處理。","九、鍋爐之燒火及操作。","十、鑿岩機及其他有顯著振動之工作。","十一、一定重量以上之重物處理工作。","十二、起重機、人字臂起重桿之運轉工作。","十三、動力捲揚機、動力運搬機及索道之運轉工作。","十四、橡膠化合物及合成樹脂之滾輾工作。","十五、其他經中央主管機關規定之危險性或有害性之工作。","前項危險性或有害性工作之認定標準，由中央主管機關定之。","未滿十八歲者從事第一項以外之工作，經第二十條或第二十二條之醫師評估結果，不能適應原有工作者，雇主應參採醫師之建議，變更其作業場所、更換工作或縮短工作時間，並採取健康管理措施。"]],["a","第 30 條",["雇主不得使妊娠中之女性勞工從事下列危險性或有害性工作：","一、礦坑工作。","二、鉛及其化合物散布場所之工作。","三、異常氣壓之工作。","四、處理或暴露於弓形蟲、德國麻疹等影響胎兒健康之工作。","五、處理或暴露於二硫化碳、三氯乙烯、環氧乙烷、丙烯醯胺、次乙亞胺、砷及其化合物、汞及其無機化合物等經中央主管機關規定之危害性化學品之工作。","六、鑿岩機及其他有顯著振動之工作。","七、一定重量以上之重物處理工作。","八、有害輻射散布場所之工作。","九、已熔礦物或礦渣之處理工作。","十、起重機、人字臂起重桿之運轉工作。","十一、動力捲揚機、動力運搬機及索道之運轉工作。","十二、橡膠化合物及合成樹脂之滾輾工作。","十三、處理或暴露於經中央主管機關規定具有致病或致死之微生物感染風險之工作。","十四、其他經中央主管機關規定之危險性或有害性之工作。","雇主不得使分娩後未滿一年之女性勞工從事下列危險性或有害性工作：","一、礦坑工作。","二、鉛及其化合物散布場所之工作。","三、鑿岩機及其他有顯著振動之工作。","四、一定重量以上之重物處理工作。","五、其他經中央主管機關規定之危險性或有害性之工作。","第一項第五款至第十四款及前項第三款至第五款所定之工作，雇主依第三十一條採取母性健康保護措施，經當事人書面同意者，不在此限。","第一項及第二項危險性或有害性工作之認定標準，由中央主管機關定之。","雇主未經當事人告知妊娠或分娩事實而違反第一項或第二項規定者，得免予處罰。但雇主明知或可得而知者，不在此限。"]],["a","第 31 條",["中央主管機關指定之事業，雇主應對有母性健康危害之虞之工作，採取危害評估、控制及分級管理措施；對於妊娠中或分娩後未滿一年之女性勞工，應依醫師適性評估建議，採取工作調整或更換等健康保護措施，並留存紀錄。","前項勞工於保護期間，因工作條件、作業程序變更、當事人健康異常或有不適反應，經醫師評估確認不適原有工作者，雇主應依前項規定重新辦理之。","第一項事業之指定、有母性健康危害之虞之工作項目、危害評估程序與控制、分級管理方法、適性評估原則、工作調整或更換、醫師資格與評估報告之文件格式、紀錄保存及其他應遵行事項之辦法，由中央主管機關定之。","雇主未經當事人告知妊娠或分娩事實而違反第一項或第二項規定者，得免予處罰。但雇主明知或可得而知者，不在此限。"]],["a","第 32 條",["雇主對勞工應施以從事工作及預防災變所必要之安全衛生教育訓練。","前項安全衛生教育訓練，應由雇主自行辦理或交由中央主管機關認可之機關（構）、學校、團體等訓練單位辦理。","前二項之安全衛生教育訓練、訓練單位之資格條件與管理、查核、認可、評鑑及其他應遵行事項之規則，由中央主管機關定之。","勞工對於第一項之安全衛生教育訓練，有接受之義務。"]],["a","第 33 條",["雇主應負責宣導本法及有關安全衛生之規定，使勞工周知。"]],["a","第 34 條",["雇主應依本法及有關規定會同勞工代表訂定適合其需要之安全衛生工作守則，報經勞動檢查機構備查後，公告實施。","勞工對於前項安全衛生工作守則，應切實遵行。"]],["c","第四章監督與檢查"],["a","第 35 條",["中央主管機關得聘請勞方、資方、政府機關代表、學者專家及職業災害勞工團體，召開職業安全衛生諮詢會，研議國家職業安全衛生政策，並提出建議；其成員之任一性別不得少於三分之一。"]],["a","第 36 條",["中央主管機關及勞動檢查機構對於各事業單位勞動場所得實施檢查。其有不合規定者，應告知違反法令條款，並通知限期改善；屆期未改善或已發生職業災害，或有發生職業災害之虞時，得通知其部分或全部停工。勞工於停工期間應由雇主照給工資。","事業單位對於前項之改善，於必要時，得請中央主管機關協助或洽請認可之顧問服務機構提供專業技術輔導。","前項顧問服務機構之種類、條件、服務範圍、顧問人員之資格與職責、認可程序、撤銷、廢止、管理及其他應遵行事項之規則，由中央主管機關定之。"]],["a","第 37 條",["事業單位工作場所發生職業災害，雇主應即採取必要之急救、搶救等措施，並會同勞工代表實施調查、分析及作成紀錄。","事業單位勞動場所發生下列職業災害之一者，雇主應於八小時內通報勞動檢查機構：","一、發生死亡災害。","二、發生災害之罹災人數在三人以上。","三、發生災害之罹災人數在一人以上，且需住院治療。","四、其他經中央主管機關指定公告之災害。","勞動檢查機構接獲前項報告後，應就工作場所發生死亡或重傷之災害派員檢查。","事業單位發生第二項之災害，除必要之急救、搶救外，雇主非經司法機關或勞動檢查機構許可，不得移動或破壞現場。"]],["a","第 38 條",["中央主管機關指定之事業，雇主應依規定填載職業災害內容及統計，按月報請勞動檢查機構備查，並公布於工作場所。"]],["a","第 39 條",["工作者發現下列情形之一者，得向雇主、主管機關或勞動檢查機構申訴：","一、事業單位違反本法或有關安全衛生之規定。","二、疑似罹患職業病。","三、身體或精神遭受侵害。","主管機關或勞動檢查機構為確認前項雇主所採取之預防及處置措施，得實施調查。","前項之調查，必要時得通知當事人或有關人員參與，並得請專業人士或民間團體協助辦理。","雇主不得對依本法提起申訴或協助他人申訴之工作者，予以解僱、降調、減薪、損害其依法令、契約或習慣上所應享有之權益，或其他不利之處分。","雇主為前項不利處分者，無效。","工作者因第四項規定之行為受有不利處分者，雇主對於該不利處分與第四項規定行為無關之事實，負舉證責任。"]],["c","第五章罰則"],["a","第 40 條",["違反第六條第一項或第十六條第一項之規定，致發生第三十七條第二項第一款之災害者，處五年以下有期徒刑、拘役或科或併科新臺幣一百五十萬元以下罰金。","法人犯前項之罪者，除處罰其負責人外，對該法人亦科以前項之罰金。"]],["a","第 41 條",["有下列情形之一者，處三年以下有期徒刑、拘役或科或併科新臺幣一百萬元以下罰金：","一、違反第六條第一項或第十六條第一項之規定，致發生第三十七條第二項第二款之災害。","二、違反第十八條第一項、第二十九條第一項或第三十條第一項、第二項之規定。","三、違反中央主管機關或勞動檢查機構依第三十六條第一項所發停工之通知。","四、故意違反第三十七條第四項規定，未經許可而移動或破壞現場。","法人犯前項之罪者，除處罰其負責人外，對該法人亦科以前項之罰金。"]],["a","第 42 條",["違反第十五條第一項、第二項之規定，其危害性化學品洩漏或引起火災、爆炸致發生第三十七條第二項之職業災害者，處新臺幣三十萬元以上三百萬元以下罰鍰；經通知限期改善，屆期未改善，並得按次處罰。","雇主依第十二條第四項規定通報之監測資料，經中央主管機關查核有虛偽不實者，處新臺幣三十萬元以上一百萬元以下罰鍰。"]],["a","第 43 條",["有下列情形之一者，處新臺幣五萬元以上三百萬元以下罰鍰：","一、違反第十條第一項、第十一條第一項、第二十三條第二項之規定，經通知限期改善，屆期未改善。","二、違反第六條第一項、第十二條第一項、第三項、第十四條第二項、第十六條第一項、第十九條第一項、第二十四條第一項、第三十一條第一項、第二項或第三十七條第一項、第二項、第四項之規定。","三、違反第六條第二項、第二十二條之一第二項後段或第二十二條之二第一項規定，致發生職業病或工作相關疾病。","四、違反第十五條之一第一項至第三項、第二十三條第一項、第二十六條、第二十七條、第二十七條之一第一項、第二項、第二十八條或第三十二條第一項規定致發生第三十七條第二項之災害。","五、違反第十五條第一項、第二項之規定，按次處罰。","六、規避、妨礙或拒絕本法規定之檢查、調查、抽驗、市場查驗或查核。","有前項規定情形之一者，主管機關得依事業規模、性質或違反情節，加重其罰鍰至法定罰鍰最高額二分之一。"]],["a","第 44 條",["未依第七條第三項規定登錄或違反第九條第二項、第十條第二項之規定者，處新臺幣三萬元以上十五萬元以下罰鍰；經通知限期改善，屆期未改善者，按次處罰。","違反第七條第一項、第八條第一項、第十三條第一項或第十四條第一項規定者，處新臺幣二十萬元以上二百萬元以下罰鍰，並得限期停止輸入、產製、製造或供應；屆期不停止者，按次處罰。","未依第七條第三項規定標示或違反第九條第一項之規定者，處新臺幣三萬元以上三十萬元以下罰鍰，並得令限期回收或改正。","未依前項規定限期回收或改正者，處新臺幣十萬元以上一百萬元以下罰鍰，按次處罰。","違反第七條第一項、第八條第一項、第九條第一項規定之產品，或第十四條第一項規定之化學品者，得沒入、銷燬或採取其他必要措施，其執行所需之費用，由行為人負擔。"]],["a","第 45 條",["有下列情形之一者，處新臺幣三萬元以上七十五萬元以下罰鍰：","一、違反第六條第二項、第十二條第四項、第二十條第一項、第二項、第二十一條第一項、第二項、第二十二條第一項、第二十二條之一第二項後段、第二十二條之二第一項第二款、第三項、第二十三條第一項、第三十二條第一項、第三十四條第一項或第三十八條之規定，經通知限期改善，屆期未改善。","二、違反第十五條之一第一項至第三項、第十七條、第十八條第三項、第二十二條之二第一項第一款、第二項、第五項、第二十六條、第二十七條、第二十七條之一第一項、第二項、第二十八條、第二十九條第三項、第三十三條或第三十九條第四項之規定。","三、依第三十六條第一項之規定，應給付工資而不給付。","有前項規定情形之一者，主管機關得依事業規模、性質或違反情節，加重其罰鍰至法定罰鍰最高額二分之一。"]],["a","第 46 條",["最高負責人經認定有職場霸凌之行為者，處新臺幣一萬元以上一百萬元以下罰鍰。","違反第二十四條第三項規定，致發生第三十七條第二項之災害者，處新臺幣一萬元以上二十萬元以下罰鍰，並應接受中央主管機關指定之講習；拒不接受講習者，按次處罰。","前項情形，操作人員係因雇主指示作業所致者，不予處罰。","違反第二十條第六項、第三十二條第四項或第三十四條第二項之規定者，處新臺幣三千元以下罰鍰。","第一項裁處權時效，自直轄市或縣（市）主管機關收受申訴人依第二十二條之三第一項但書規定提起申訴之日起算。"]],["a","第 47 條",["代行檢查機構執行職務，違反本法或依本法所發布之命令者，處新臺幣六萬元以上三十萬元以下罰鍰；其情節重大者，中央主管機關並得予以暫停代行檢查職務或撤銷指定代行檢查職務之處分。"]],["a","第 48 條",["有下列情形之一者，予以警告或處新臺幣六萬元以上三十萬元以下罰鍰，並得限期令其改正；屆期未改正或情節重大者，得撤銷或廢止其認可，或定期停止其業務之全部或一部：","一、驗證機構違反中央主管機關依第八條第五項規定所定之辦法。","二、監測機構違反中央主管機關依第十二條第五項規定所定之辦法。","三、醫療機構違反第二十條第四項及中央主管機關依第二十條第五項規定所定之辦法。","四、勞工健康服務專業機構違反中央主管機關依第二十二條第三項規定所定之規則。","五、訓練單位違反中央主管機關依第三十二條第三項規定所定之規則。","六、顧問服務機構違反中央主管機關依第三十六條第三項規定所定之規則。"]],["a","第 49 條",["有下列情形之一者，應公布其事業單位、雇主、代行檢查機構、驗證機構、監測機構、醫療機構、勞工健康服務專業機構、訓練單位或顧問服務機構之名稱、負責人姓名；其經主管機關處以罰鍰者，應公布該罰鍰處分之處分期日、違反條文及罰鍰金額：","一、發生第三十七條第二項之災害。","二、有第四十條至第四十五條、第四十七條或第四十八條之情形。","三、發生職業病。","符合前項第一款或第二款情形，並應公布職業災害之發生日期、發生地及罹災人數。"]],["c","第六章附則"],["a","第 50 條",["為提升雇主及工作者之職業安全衛生知識，促進職業安全衛生文化之發展，中央主管機關得訂定獎勵或補助辦法，鼓勵事業單位及有關團體辦理之。","直轄市與縣（市）主管機關及各目的事業主管機關應積極推動職業安全衛生業務；中央主管機關得訂定績效評核及獎勵辦法。"]],["a","第 51 條",["自營作業者獨立作業或以其作業交付承攬時，適用第五條至第七條、第九條、第十條、第十四條、第十六條、第二十四條、第二十六條、第二十七條、第二十八條及其罰則規定。","第二條第一款所定受工作場所負責人指揮或監督從事勞動之人員，於事業單位工作場所從事勞動，比照該事業單位之勞工，適用本法之規定。但第二十條之體格檢查及在職勞工健康檢查之規定，不在此限。"]],["a","第 51-1 條",["事業單位以數位方式經營商品交易或運送，且交付無僱傭關係之個人親自履行外送作業時，適用第五條第一項、第六條、第三十二條第一項、第三十三條、第三十七條第二項及其罰則規定。"]],["a","第 52 條",["中央主管機關得將第八條驗證機構管理、第九條抽驗與市場查驗、第十二條作業環境監測機構之管理、查核與監測結果之通報、第十三條新化學物質之登記與報告之審查、第十四條管制性化學品之許可與優先管理化學品之運作資料之備查、第二十條認可之醫療機構管理及健康檢查結果之通報、第二十三條第三項職業安全衛生管理系統之訪查與績效認可、第三十二條第二項訓練單位之管理及第三十九條第二項疑似職業病調查等業務，委託相關專業團體辦理。"]],["a","第 53 條",["主管機關辦理本法所定之認可、審查、許可、驗證、檢查及指定等業務，應收規費；其收費標準由中央主管機關定之。"]],["a","第 54 條",["本法施行細則，由中央主管機關定之。"]],["a","第 55 條",["本法施行日期，由行政院定之。"]]];
+  var LAW_RULES = [["c","第一章總則"],["a","第 1 條",["本細則依職業安全衛生法（以下簡稱本法）第五十四條規定訂定之。"]],["a","第 2 條",["本法第二條第一款、第六款、第十條第二項及第五十一條第一項所稱自營作業者，指獨立從事勞動或技藝工作，獲致報酬，且未僱用有酬人員幫同工作者。","本法第二條第一款及第六款所稱其他受工作場所負責人指揮或監督從事勞動之人員，指與事業單位無僱傭關係，於其工作場所從事勞動或以學習技能、接受職業訓練為目的從事勞動之工作者。"]],["a","第 3 條",["本法第二條第一款、第六款、第十八條第一項、第二十三條第四項、第二十七條第一項第一款及第五十一條第二項所稱工作場所負責人，指雇主或於該工作場所代表雇主從事管理、指揮或監督工作者從事勞動之人。"]],["a","第 4 條",["本法第二條第二款、第十八條第三項及第三十六條第一項所稱工資，指勞工因工作而獲得之報酬，包括工資、薪金及按計時、計日、計月、計件以現金或實物等方式給付之獎金、津貼及其他任何名義之經常性給與均屬之。"]],["a","第 5 條",["（刪除）"]],["a","第 6 條",["本法第二條第五款所稱職業上原因，指隨作業活動所衍生，於勞動上一切必要行為及其附隨行為而具有相當因果關係者。"]],["a","第 7 條",["本法第四條所稱各業，適用中華民國行業標準分類之規定。"]],["a","第 8 條",["本法第五條第一項所稱合理可行範圍，指依本法及有關安全衛生法令、指引、實務規範或一般社會通念，雇主明知或可得而知勞工所從事之工作，有致其生命、身體及健康受危害之虞，並可採取必要之預防設備或措施者。","本法第五條第二項及第二十六條第一項所稱風險評估，指辨識、分析及評量風險之程序。"]],["c","第二章安全衛生設施"],["a","第 9 條",["（刪除）"]],["a","第 10 條",["（刪除）"]],["a","第 11 條",["本法第六條第二項第三款所定執行職務因他人行為遭受身體或精神不法侵害之預防，雇主應依相關法令規定採取必要之安全衛生措施，包括辦理內部調查及為一定之處置；其涉及民事、刑事或行政責任者，由各該主管機關或司法機關依規定調查或認定。"]],["a","第 12 條",["本法第七條第一項所稱中央主管機關指定之機械、設備或器具如下：","一、動力衝剪機械。","二、手推刨床。","三、木材加工用圓盤鋸。","四、動力堆高機。","五、研磨機。","六、研磨輪。","七、防爆電氣設備。","八、動力衝剪機械之光電式安全裝置。","九、手推刨床之刃部接觸預防裝置。","十、木材加工用圓盤鋸之反撥預防裝置及鋸齒接觸預防裝置。","十一、其他經中央主管機關指定公告者。"]],["a","第 13 條",["本法第七條至第九條所稱型式驗證，指由驗證機構對某一型式之機械、設備或器具等產品，審驗符合安全標準之程序。"]],["a","第 14 條",["本法第十條第一項所稱具有危害性之化學品，指下列之危險物或有害物：","一、危險物：符合國家標準CNS15030分類，具有物理性危害者。","二、有害物：符合國家標準CNS15030分類，具有健康危害者。"]],["a","第 15 條",["本法第十條第一項所稱危害性化學品之清單，指記載化學品名稱、製造商或供應商基本資料、使用及貯存量等項目之清冊或表單。"]],["a","第 16 條",["本法第十條第一項所稱危害性化學品之安全資料表，指記載化學品名稱、製造商或供應商基本資料、危害特性、緊急處理及危害預防措施等項目之表單。"]],["a","第 17 條",["本法第十二條第三項所稱作業環境監測，指為掌握勞工作業環境實態與評估勞工暴露狀況，所採取之規劃、採樣、測定、分析及評估。","本法第十二條第三項規定應訂定作業環境監測計畫及實施監測之作業場所如下：","一、設置有中央管理方式之空氣調節設備之建築物室內作業場所。","二、坑內作業場所。","三、顯著發生噪音之作業場所。","四、下列作業場所，經中央主管機關指定者：","（一）高溫作業場所。","（二）粉塵作業場所。","（三）鉛作業場所。","（四）四烷基鉛作業場所。","（五）有機溶劑作業場所。","（六）特定化學物質作業場所。","五、其他經中央主管機關指定公告之作業場所。"]],["a","第 18 條",["中央主管機關依本法第十三條第二項，審查化學物質安全評估報告後，得予公開之資訊如下：","一、新化學物質編碼。","二、危害分類及標示。","三、物理及化學特性資訊。","四、毒理資訊。","五、安全使用資訊。","六、為因應緊急措施或維護工作者安全健康，有必要揭露予特定人員之資訊。","前項第六款之資訊範圍如下：","一、新化學物質名稱及基本辨識資訊。","二、製造或輸入新化學物質之數量。","三、新化學物質於混合物之組成。","四、新化學物質之製造、用途及暴露資訊。"]],["a","第 19 條",["本法第十四條第一項所定管制性化學品如下：","一、第二十條所定優先管理化學品中，依國家標準CNS 15030分類，屬致癌物質第一級、生殖細胞致突變性物質第一級或生殖毒性物質第一級，且經中央主管機關評估具高度暴露風險者。","二、其他經中央主管機關指定公告者。"]],["a","第 20 條",["本法第十四條第二項所稱優先管理化學品如下：","一、本法第二十九條第一項第三款及第三十條第一項第五款規定所列之危害性化學品。","二、依國家標準 CNS15030 分類，屬致癌物質第一級、生殖細胞致突變性物質第一級或生殖毒性物質第一級者。","三、依國家標準 CNS15030 分類，具有物理性危害或健康危害，其化學品運作量達中央主管機關規定者。","四、其他經中央主管機關指定公告者。"]],["a","第 21 條",["本法第十五條第一項第一款所稱從事石油裂解之石化工業，指勞動檢查法第二十六條第一項第一款所定從事石油產品之裂解反應，以製造石化基本原料者。","本法第十五條第一項第二款所稱從事製造、處置或使用危害性之化學品，數量達中央主管機關規定量以上者，指勞動檢查法第二十六條第一項第五款所定之製造、處置或使用危險物及有害物，達中央主管機關規定之數量。"]],["a","第 22 條",["本法第十六條第一項所稱具有危險性之機械，指符合中央主管機關所定一定容量以上之下列機械：","一、固定式起重機。","二、移動式起重機。","三、人字臂起重桿。","四、營建用升降機。","五、營建用提升機。","六、吊籠。","七、其他經中央主管機關指定公告具有危險性之機械。"]],["a","第 23 條",["本法第十六條第一項所稱具有危險性之設備，指符合中央主管機關所定一定容量以上之下列設備：","一、鍋爐。","二、壓力容器。","三、高壓氣體特定設備。","四、高壓氣體容器。","五、其他經中央主管機關指定公告具有危險性之設備。"]],["a","第 24 條",["本法第十六條第一項規定之檢查，由中央主管機關依機械、設備之種類、特性，就下列檢查項目分別定之：","一、熔接檢查。","二、構造檢查。","三、竣工檢查。","四、定期檢查。","五、重新檢查。","六、型式檢查。","七、使用檢查。","八、變更檢查。"]],["a","第 25 條",["本法第十八條第一項及第二項所稱有立即發生危險之虞時，指勞工處於需採取緊急應變或立即避難之下列情形之一：","一、自設備洩漏大量危害性化學品，致有發生爆炸、火災或中毒等危險之虞時。","二、從事河川工程、河堤、海堤或圍堰等作業，因強風、大雨或地震，致有發生危險之虞時。","三、從事隧道等營建工程或管溝、沉箱、沉筒、井筒等之開挖作業，因落磐、出水、崩塌或流砂侵入等，致有發生危險之虞時。","四、於作業場所有易燃液體之蒸氣或可燃性氣體滯留，達爆炸下限值之百分之三十以上，致有發生爆炸、火災危險之虞時。","五、於儲槽等內部或通風不充分之室內作業場所，致有發生中毒或窒息危險之虞時。","六、從事缺氧危險作業，致有發生缺氧危險之虞時。","七、於高度二公尺以上作業，未設置防墜設施及未使勞工使用適當之個人防護具，致有發生墜落危險之虞時。","八、於道路或鄰接道路從事作業，未採取管制措施及未設置安全防護設施，致有發生危險之虞時。","九、其他經中央主管機關指定公告有發生危險之虞時之情形。"]],["a","第 26 條",["本法第十八條第三項及第三十九條第四項所稱其他不利之處分，指直接或間接損害勞工依法令、契約或習慣上所應享有權益之措施。"]],["a","第 27 條",["本法第二十條第一項所稱體格檢查，指於僱用勞工時，為識別勞工工作適性，考量其是否有不適合作業之疾病所實施之身體檢查。","本法第二十條第一項所稱在職勞工應施行之健康檢查如下：","一、一般健康檢查：指雇主對在職勞工，為發現健康有無異常，以提供適當健康指導、適性配工等健康管理措施，依其年齡於一定期間或變更其工作時所實施者。","二、特殊健康檢查：指對從事特別危害健康作業之勞工，為發現健康有無異常，以提供適當健康指導、適性配工及實施分級管理等健康管理措施，依其作業危害性，於一定期間或變更其工作時所實施者。","三、特定對象及特定項目之健康檢查：指對可能為罹患職業病之高風險群勞工，或基於疑似職業病及本土流行病學調查之需要，經中央主管機關指定公告，要求其雇主對特定勞工施行必要項目之臨時性檢查。"]],["a","第 28 條",["（刪除）"]],["a","第 29 條",["本法第二十條第六項所稱勞工有接受檢查之義務，指勞工應依雇主安排於符合本法規定之醫療機構接受體格及健康檢查。","勞工自行於其他符合規定之醫療機構接受相當種類及項目之檢查，並將檢查結果提供予雇主者，視為已接受本法第二十條第一項之檢查。"]],["a","第 30 條",["（刪除）"]],["c","第三章安全衛生管理"],["a","第 31 條",["（刪除）"]],["a","第 32 條",["本法第二十三條第一項所定安全衛生組織，包括下列組織：","一、職業安全衛生管理單位：為事業單位內擬訂、規劃、推動及督導職業安全衛生有關業務之組織。","二、職業安全衛生委員會：為事業單位內審議、協調、考核及建議職業安全衛生有關業務之組織。"]],["a","第 33 條",["本法第二十三條第一項所稱安全衛生人員，指事業單位內擬訂、規劃及推動安全衛生管理業務者，包括下列人員：","一、職業安全衛生業務主管。","二、職業安全管理師。","三、職業衛生管理師。","四、職業安全衛生管理員。"]],["a","第 34 條",["（刪除）"]],["a","第 35 條",["本法第二十三條第二項所稱職業安全衛生管理系統，指事業單位依其規模、性質，建立包括規劃、實施、評估及改善措施之系統化管理體制。"]],["a","第 36 條",["本法第二十六條第一項所定事前告知，事業單位應依下列方式之一辦理：","一、於交付承攬時，提供書面或電子文件。","二、召開協商會議，並作成紀錄。"]],["a","第 36-1 條",["本法第二十六條第三項所稱工作場所或設備，指建築物、屋頂、機械、器具、車輛或其他職業安全衛生法令所定之設備。","本法第二十六條第三項所定事前告知，事業單位應於出租或出借前，以書面或電子文件為之；其告知危害因素及安全衛生注意事項之內容，應包括可能引起之危害及依職業安全衛生法令所應採取之措施。"]],["a","第 37 條",["本法第二十七條第一項及第二項所稱共同作業，指事業單位與承攬人、再承攬人之工作者，於同一期間、同一工作場所從事工作。"]],["a","第 38 條",["本法第二十七條第一項第一款規定之協議組織，應由原事業單位召集承攬人、再承攬人之工作場所負責人，就下列事項進行協議：","一、安全衛生管理之實施及配合。","二、勞工作業安全衛生及健康管理規範。","三、從事動火、高架、開挖、爆破、高壓電活線等危險作業之管制。","四、對進入局限空間、危險物及有害物作業等作業環境之作業管制。","五、對引進或修改製程、作業程序、材料及設備等事項之變更管理。","六、劃一危險性機械之操作信號、工作場所標識（示）、有害物空容器放置、警報、緊急避難方法及訓練等。","七、使用打樁機、拔樁機、電動機械、電動器具、軌道裝置、乙炔熔接裝置、氧乙炔熔接裝置、電弧熔接裝置、換氣裝置及沉箱、架設通道、上下設備、施工架、工作架台等機械、設備或構造物時，應協調使用上之安全措施。","八、於高、低氣溫或其他不利氣候條件作業所衍生風險之預防措施。","九、其他認有必要之協調事項。"]],["a","第 39 條",["本法第三十一條第一項所稱有母性健康危害之虞之工作，指其從事可能影響胚胎發育、妊娠或哺乳期間之母體及幼兒健康之下列工作：","一、工作暴露於具有依國家標準 CNS15030 分類，屬生殖毒性物質、生殖細胞致突變性物質或其他對哺乳功能有不良影響之化學品者。","二、勞工個人工作型態易造成妊娠或分娩後哺乳期間，產生健康危害影響之工作，包括勞工作業姿勢、人力提舉、搬運、推拉重物、輪班及工作負荷等工作型態，致產生健康危害影響者。","三、其他經中央主管機關指定公告者。"]],["a","第 40 條",["雇主依本法第三十三條規定宣導本法及有關安全衛生規定時，得以教育、公告、分發印刷品、集會報告、電子郵件、網際網路或其他足使勞工周知之方式為之。"]],["a","第 41 條",["本法第三十四條第一項所定安全衛生工作守則之內容，依下列事項定之：","一、事業之安全衛生管理及各級之權責。","二、機械、設備或器具之操作規範與作業程序、維護及檢查。","三、工作安全衛生標準。","四、教育訓練。","五、健康指導及管理措施。","六、急救及搶救。","七、防護設備之準備、維持及使用。","八、個人防護具之維護及使用。","九、事故通報及報告。","十、其他有關安全衛生事項。"]],["a","第 42 條",["前條之安全衛生工作守則，得依事業單位之實際需要，訂定適用於全部或一部分事業，並得依工作性質、規模分別訂定，報請勞動檢查機構備查。","事業單位訂定之安全衛生工作守則，其適用區域跨二以上勞動檢查機構轄區時，應報請中央主管機關指定之勞動檢查機構備查。"]],["a","第 43 條",["本法第三十四條第一項、第三十七條第一項所定之勞工代表，事業單位設有工會者，由工會推派之；無工會組織而有勞資會議者，由勞方代表推選之；無工會組織且無勞資會議者，由勞工共同推選之。"]],["c","第四章監督及檢查"],["a","第 44 條",["中央主管機關或勞動檢查機構為執行職業安全衛生監督及檢查，於必要時，得要求代行檢查機構或代行檢查人員，提出相關報告、紀錄、帳冊、文件或說明。"]],["a","第 45 條",["本法第三十五條所定職業安全衛生諮詢會，置委員九人至十五人，任期二年，由中央主管機關就勞工團體、雇主團體、職業災害勞工團體、有關機關代表及安全衛生學者專家遴聘之。"]],["a","第 46 條",["勞動檢查機構依本法第三十六條第一項規定實施安全衛生檢查、通知限期改善或停工之程序，應依勞動檢查法相關規定辦理。"]],["a","第 46-1 條",["本法第三十七條第一項所定雇主應即採取必要之急救、搶救等措施，包括下列事項：","一、使有立即發生危險之虞之工作者，退避至安全場所。","二、對發生職業災害之工作場所進行人員清點，及管制現場，禁止其他工作者進入。","三、提供緊急應變作業人員必要之個人防護具與設備及規劃緊急撤離機制。","四、其他為確保工作場所所有工作者安全之必要緊急應變措施。"]],["a","第 47 條",["本法第三十七條第二項規定雇主應於八小時內通報勞動檢查機構，所稱雇主，指罹災勞工之雇主或受工作場所負責人指揮監督從事勞動之罹災工作者工作場所之雇主；所稱應於八小時內通報勞動檢查機構，指事業單位明知或可得而知已發生規定之職業災害事實起八小時內，應向其事業單位所在轄區之勞動檢查機構通報。","雇主因緊急應變或災害搶救而委託其他雇主或自然人，依規定向其所在轄區之勞動檢查機構通報者，視為已依本法第三十七條第二項規定通報。"]],["a","第 48 條",["本法第三十七條第二項第二款所稱發生災害之罹災人數在三人以上者，指於勞動場所同一災害發生工作者永久全失能、永久部分失能及暫時全失能之總人數達三人以上者。","本法第三十七條第二項第三款所稱發生災害之罹災人數在一人以上，且需住院治療者，指於勞動場所發生工作者罹災在一人以上，且經醫療機構診斷需住院治療者。"]],["a","第 49 條",["勞動檢查機構應依本法第三十七條第三項規定，派員對事業單位工作場所發生死亡或重傷之災害，實施檢查，並調查災害原因及責任歸屬。但其他法律已有火災、爆炸、礦災、空難、海難、震災、毒性化學物質災害、輻射事故及陸上交通事故之相關檢查、調查或鑑定機制者，不在此限。","前項所稱重傷之災害，指造成罹災者肢體或器官嚴重受損，危及生命或造成其身體機能嚴重喪失，且須住院治療連續達二十四小時以上之災害者。"]],["a","第 50 條",["本法第三十七條第四項所稱雇主，指災害發生現場所有事業單位之雇主；所稱現場，指造成災害之機械、設備、器具、原料、材料等相關物件及其作業場所。"]],["a","第 51 條",["本法第三十八條所定中央主管機關指定之事業如下：","一、勞工人數在三十人以上之事業。","二、勞工人數未滿三十人之事業，經中央主管機關指定者。","雇主依本法第三十八條規定填載職業災害內容與統計之格式，及報請備查之方式，由中央主管機關定之。"]],["a","第 52 條",["勞工因雇主違反本法規定致發生職業災害所提起之訴訟，得向中央主管機關申請扶助。","前項扶助業務，中央主管機關得委託民間團體辦理。"]],["a","第 53 條",["本法第五十條第二項所定直轄市與縣（市）主管機關及各目的事業主管機關應依有關法令規定，配合國家職業安全衛生政策，積極辦理包括下列事項之職業安全衛生業務：","一、策略及規劃。","二、法規及制度。","三、推動及實施。","四、督導及成效評估。","五、檢討及持續改善。","六、其他安全衛生促進活動。"]],["c","第五章附則"],["a","第 54 條",["本細則自中華民國一百零三年七月三日施行。","本細則中華民國一百零九年二月二十七日修正發布之條文，自一百零九年三月一日施行；一百十五年六月二十六日修正發布之條文，自一百十五年七月一日施行。"]]];
+
+  var lawRendered = false;
+  var lawRenderToken = 0;
+  function lawEsc(text) {
+    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function lawHighlight(text, keyword) {
+    var safe = lawEsc(text);
+    if (!keyword) { return safe; }
+    var safeKey = lawEsc(keyword);
+    return safe.split(safeKey).join("<mark>" + safeKey + "</mark>");
+  }
+  function lawArticleHtml(bookName, item, keyword) {
+    var html = '<div class="law-article"><p class="law-art-no">' +
+      lawEsc(bookName) + " " + lawEsc(item[1]) + "</p>";
+    var i;
+    for (i = 0; i < item[2].length; i += 1) {
+      html += '<p class="law-line">' + lawHighlight(item[2][i], keyword) + "</p>";
+    }
+    return html + "</div>";
+  }
+  function lawChapterId(bookKey, idx) { return "law-" + bookKey + "-ch" + idx; }
+  function lawBuildToc() {
+    var toc = document.getElementById("lawToc");
+    var html = "";
+    var books = [
+      { key: "main", name: "本法", data: LAW_MAIN },
+      { key: "rules", name: "施行細則", data: LAW_RULES }
+    ];
+    var b, i, chIdx;
+    for (b = 0; b < books.length; b += 1) {
+      chIdx = 0;
+      for (i = 0; i < books[b].data.length; i += 1) {
+        if (books[b].data[i][0] === "c") {
+          html += '<button type="button" class="law-toc-btn" data-target="' +
+            lawChapterId(books[b].key, chIdx) + '">' +
+            lawEsc(books[b].name + " " + books[b].data[i][1]) + "</button>";
+          chIdx += 1;
+        }
+      }
+    }
+    toc.innerHTML = html;
+    var btns = toc.getElementsByTagName("button");
+    for (i = 0; i < btns.length; i += 1) {
+      btns[i].onclick = (function (btn) {
+        return function () {
+          var target = document.getElementById(btn.getAttribute("data-target"));
+          if (target) {
+            var overlay = document.getElementById("lawOverlay");
+            overlay.scrollTop += target.getBoundingClientRect().top - 96;
+          }
+          else if (!target) {
+            document.getElementById("lawMsg").innerHTML = "條文還在載入，或目前是搜尋結果；先按「看全部」，等載入完再點目錄。";
+          }
+        };
+      })(btns[i]);
+    }
+  }
+  /* 分段渲染，避免舊 iPad 一次畫 117 條卡住 */
+  function lawRenderAll() {
+    lawRenderToken += 1;
+    var token = lawRenderToken;
+    var body = document.getElementById("lawBody");
+    var books = [
+      { key: "main", title: "《職業安全衛生法》本法全文",
+        sub: "民國 114 年 12 月 19 日修正公布，115 年 7 月 1 日施行，共 61 條。", data: LAW_MAIN },
+      { key: "rules", title: "《職業安全衛生法施行細則》全文",
+        sub: "民國 115 年 6 月 26 日修正發布，115 年 7 月 1 日施行，共 56 條。", data: LAW_RULES }
+    ];
+    var queue = [];
+    var b, i, chIdx;
+    for (b = 0; b < books.length; b += 1) {
+      queue.push('<p class="law-book-title">' + lawEsc(books[b].title) + "</p>" +
+        '<p class="law-book-sub">' + lawEsc(books[b].sub) + "</p>");
+      chIdx = 0;
+      for (i = 0; i < books[b].data.length; i += 1) {
+        if (books[b].data[i][0] === "c") {
+          queue.push('<p class="law-chapter" id="' + lawChapterId(books[b].key, chIdx) + '">' +
+            lawEsc(books[b].data[i][1]) + "</p>");
+          chIdx += 1;
+        } else {
+          queue.push(lawArticleHtml(books[b].key === "main" ? "本法" : "施行細則", books[b].data[i], ""));
+        }
+      }
+    }
+    body.innerHTML = "";
+    var pos = 0;
+    document.getElementById("lawMsg").innerHTML = "條文載入中…";
+    function step() {
+      if (token !== lawRenderToken) { return; }
+      var chunk = "";
+      var n = 0;
+      while (pos < queue.length && n < 18) { chunk += queue[pos]; pos += 1; n += 1; }
+      var holder = document.createElement("div");
+      holder.innerHTML = chunk;
+      while (holder.firstChild) { body.appendChild(holder.firstChild); }
+      if (pos < queue.length) { setTimeout(step, 30); }
+      else {
+        lawRendered = true;
+        document.getElementById("lawMsg").innerHTML =
+          "本法 61 條＋施行細則 56 條，全部載入完成。點上面目錄可跳章節，輸入關鍵字可搜尋。";
+      }
+    }
+    step();
+  }
+  function lawSearch() {
+    var keyword = document.getElementById("lawSearch").value.replace(/^\s+|\s+$/g, "");
+    if (!keyword) {
+      document.getElementById("lawMsg").innerHTML = "先輸入關鍵字再按搜尋，或按「看全部」看完整條文。";
+      return;
+    }
+    lawRenderToken += 1;
+    var books = [
+      { name: "本法", data: LAW_MAIN },
+      { name: "施行細則", data: LAW_RULES }
+    ];
+    var html = "", count = 0, b, i;
+    for (b = 0; b < books.length; b += 1) {
+      for (i = 0; i < books[b].data.length; i += 1) {
+        var item = books[b].data[i];
+        if (item[0] !== "a") { continue; }
+        if (item[1].indexOf(keyword) >= 0 || item[2].join("\n").indexOf(keyword) >= 0) {
+          html += lawArticleHtml(books[b].name, item, keyword);
+          count += 1;
+        }
+      }
+    }
+    document.getElementById("lawBody").innerHTML = count ?
+      html : '<p class="law-line">找不到含「' + lawEsc(keyword) + '」的條文，換個關鍵字試試，或按「看全部」。</p>';
+    document.getElementById("lawMsg").innerHTML = count ?
+      "搜尋「" + lawEsc(keyword) + "」：找到 " + count + " 條（符合處已標示）。按「看全部」回到完整條文。" :
+      "搜尋「" + lawEsc(keyword) + "」：沒有符合的條文。";
+    document.getElementById("lawOverlay").scrollTop = 0;
+  }
+  function lawOpen() {
+    document.getElementById("lawOverlay").className = "law-overlay open";
+    document.getElementById("lawOverlay").scrollTop = 0;
+    if (!lawRendered) { lawBuildToc(); lawRenderAll(); }
+  }
+  function lawClose() { document.getElementById("lawOverlay").className = "law-overlay"; }
+  document.getElementById("lawOpenBtn").onclick = lawOpen;
+  document.getElementById("lawCloseBtn").onclick = lawClose;
+  document.getElementById("lawCloseBtn2").onclick = lawClose;
+  document.getElementById("lawSearchBtn").onclick = lawSearch;
+  document.getElementById("lawSearch").onkeydown = function (e) {
+    if ((e && e.keyCode === 13) || (window.event && window.event.keyCode === 13)) { lawSearch(); }
+  };
+  document.getElementById("lawClearSearchBtn").onclick = function () {
+    document.getElementById("lawSearch").value = "";
+    lawRenderAll();
+    document.getElementById("lawOverlay").scrollTop = 0;
+  };
+  document.getElementById("lawTopBtn").onclick = function () {
+    document.getElementById("lawOverlay").scrollTop = 0;
+  };
+  document.getElementById("lawTopBtn2").onclick = function () {
+    document.getElementById("lawOverlay").scrollTop = 0;
+  };
+  function lawSetFont(px) { document.getElementById("lawBody").style.fontSize = px + "px"; }
+  document.getElementById("lawFontSmallBtn").onclick = function () { lawSetFont(17); };
+  document.getElementById("lawFontMidBtn").onclick = function () { lawSetFont(19); };
+  document.getElementById("lawFontBigBtn").onclick = function () { lawSetFont(22); };
+  document.getElementById("lawFontHugeBtn").onclick = function () { lawSetFont(26); };
+
+  updateClock();
+  updateCountdown();
+  updateLunar();
+  wxShowCached();
+  loadWeather();
+
+  setInterval(updateClock, 1000);
+  setInterval(updateCountdown, 60000);
+  setInterval(updateLunar, 60000);
+  setInterval(updateNight, 60000);
+  setInterval(loadWeather, 30 * 60 * 1000);
+  /* 定時重新整理，避免舊 Safari 長時間開著卡住 */
+  setTimeout(function () { window.location.reload(); }, 3 * 60 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
