@@ -171,14 +171,71 @@
   .ex-toolbar .ex-save { background: #222222; color: #f5b942; border: 2px solid #f5b942; }
   #exMsg { font-size: 17px; color: #d4d4d4; text-align: center; min-height: 26px; margin-top: 4px; line-height: 1.5; }
 
-  /* YouTube */
-  .yt-btn {
-    display: block; text-align: center; text-decoration: none;
-    background: #2b2b2b; color: #ffffff;
-    font-size: 30px; font-weight: 700;
-    padding: 26px 6px; border-radius: 12px; margin-top: 8px;
+  /* YouTube mini window: the player is embedded in this page (not a jump
+     to youtube.com), so shrinking it, or opening the quiz / regulations
+     over the home page, keeps the sound going like the radio.
+     Small by default, as asked; 放大 makes the player controls easy to tap. */
+  .hero-btn.yt.playing { background: #404040; color: #ffffff; border-color: #ff6b6b; }
+  .yt-mini {
+    display: none; position: fixed; right: 10px; bottom: 10px;
+    bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    width: 136px; max-width: calc(100vw - 20px); z-index: 80;
+    background: #161616; border: 2px solid #ff6b6b; border-radius: 12px;
+    overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.65);
   }
-  .yt-btn:active { background: #1c1c1c; }
+  .yt-mini.open { display: block; }
+  .yt-mini.big { width: 240px; }
+  .yt-mini-head { display: table; width: 100%; table-layout: fixed; background: #222222; }
+  .yt-mini-title {
+    display: table-cell; vertical-align: middle; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+    padding: 5px 2px 5px 8px; font-size: 12px; font-weight: 700; color: #ffb3b3;
+  }
+  .yt-mini-head-btns {
+    display: table-cell; vertical-align: middle; text-align: right; width: 78px;
+    white-space: nowrap; padding: 4px 5px 4px 0;
+  }
+  .yt-mini-head .small-btn { padding: 5px 6px; font-size: 12px; margin-left: 4px; }
+  .yt-mini-video { position: relative; height: 0; padding-top: 56.25%; background: #000000; }
+  .yt-mini-video.empty { height: 44px; padding-top: 0; }
+  .yt-mini-video iframe {
+    display: none; position: absolute; left: 0; top: 0;
+    width: 100%; height: 100%; border: 0;
+  }
+  .yt-mini-video.has-video iframe { display: block; }
+  .yt-mini-video.has-video #ytPlaceholder { display: none; }
+  #ytPlaceholder {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0; text-align: center;
+    color: #d4d4d4; font-size: 13px; line-height: 1.4; padding: 12px 6px 0 6px;
+  }
+  .yt-mini-tools { padding: 6px; }
+  #ytLinkInput {
+    width: 100%; background: #000000; color: #ffffff;
+    border: 2px solid #4d4d4d; border-radius: 8px;
+    font-size: 16px; font-family: inherit; padding: 7px 8px;
+  }
+  .yt-mini-row { margin-top: 6px; }
+  .yt-mini-row:after { content: ""; display: table; clear: both; }
+  .yt-mini-play, .yt-mini-find {
+    display: block; text-align: center; cursor: pointer;
+    background: #2b2b2b; color: #ffffff; border: 2px solid #d4d4d4;
+    font-size: 14px; font-weight: 700; font-family: inherit;
+    padding: 8px 2px; border-radius: 8px; line-height: 1.3; white-space: nowrap;
+  }
+  .yt-mini-play { float: left; width: calc(42% - 3px); background: #222222; color: #ffd7d7; border-color: #ff6b6b; }
+  .yt-mini-find { float: right; width: calc(58% - 3px); }
+  .yt-mini-play:active, .yt-mini-find:active { background: #383838; }
+  /* No standing notes under the window; this line only appears if a
+     pasted link cannot be understood, so the button never looks dead. */
+  #ytStatus { display: none; font-size: 13px; color: #ffb3b3; line-height: 1.45; margin-top: 6px; }
+  #ytChangeBtn {
+    display: none; width: 100%; text-align: center; cursor: pointer;
+    background: #222222; color: #e6e6e6; border: 0; border-top: 1px solid #333333;
+    font-size: 14px; font-weight: 700; font-family: inherit; padding: 7px 2px;
+  }
+  #ytChangeBtn:active { background: #383838; }
+  /* While the mini window is open, quiz / regulations can scroll clear of it */
+  body.yt-open .quiz-inner, body.yt-open .law-inner { padding-bottom: 220px; }
   .note { font-size: 17px; color: #c9c9c9; line-height: 1.55; margin-top: 12px; }
 
   /* Photo frame + flashcards */
@@ -558,7 +615,8 @@
     .fc-nav { margin-top: 4px; }
     .fc-nav .small-btn { padding: 8px 10px; font-size: 15px; min-width: 96px; }
     .law-open-btn { padding: 10px 6px; font-size: 19px; margin-top: 8px; }
-    .yt-btn { font-size: 23px; padding: 13px 6px; }
+    .yt-mini { width: 124px; }
+    .yt-mini.big { width: 220px; }
     .note { font-size: 13.5px; margin-top: 6px; }
     #searchInput { font-size: 19px; padding: 8px 11px; }
     .search-btn { font-size: 19px; padding: 8px 0; }
@@ -635,7 +693,8 @@
     .exam-hint { font-size: 15px; }
     .ex-input { font-size: 22px; }
     .ex-toolbar .small-btn { min-width: 118px; }
-    .yt-btn { font-size: 29px; padding: 18px 8px; }
+    .yt-mini { width: calc(50vw - 10px); }
+    .yt-mini.big { width: calc(100vw - 20px); }
     .note { font-size: 16px; }
     .radio-overlay .radio-btn { font-size: 24px; padding: 20px 4px; }
     .radio-overlay .radio-stop-btn { font-size: 23px; padding: 15px 6px; }
@@ -720,7 +779,7 @@
       </div>
     </div>
     <div class="hero-btn-row">
-      <button type="button" class="hero-btn" id="frameOpenBtn">🖼 電子相框</button><button type="button" class="hero-btn" id="nbOpenBtn">✎ 課堂筆記本</button><a class="hero-btn yt" href="https://m.youtube.com" target="_blank" rel="noopener">▶ YouTube</a><button type="button" class="hero-btn radio" id="radioOpenBtn">📻 網路廣播</button>
+      <button type="button" class="hero-btn" id="frameOpenBtn">🖼 電子相框</button><button type="button" class="hero-btn" id="nbOpenBtn">✎ 課堂筆記本</button><button type="button" class="hero-btn yt" id="ytOpenBtn">▶ YouTube</button><button type="button" class="hero-btn radio" id="radioOpenBtn">📻 網路廣播</button>
     </div>
   </div>
 
@@ -865,6 +924,27 @@
       <button type="button" class="small-btn quiz-next" id="quizRestartBtn" style="display:none;">再<br>做<br>一<br>次</button>
     </div>
   </div>
+</div>
+
+<!-- YouTube 小視窗（播放器嵌在這一頁右下角，縮小、做題、看法規時聲音繼續，像廣播） -->
+<div class="yt-mini" id="ytMini">
+  <div class="yt-mini-head">
+    <div class="yt-mini-title">▶ YouTube</div>
+    <div class="yt-mini-head-btns"><button type="button" class="small-btn" id="ytSizeBtn">放大</button><button type="button" class="small-btn" id="ytCloseBtn">✕</button></div>
+  </div>
+  <div class="yt-mini-video empty" id="ytVideoWrap">
+    <div id="ytPlaceholder">貼連結按播放</div>
+    <iframe id="ytFrame" title="YouTube 播放器" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <div class="yt-mini-tools" id="ytTools">
+    <input type="text" id="ytLinkInput" placeholder="貼上影片連結" autocomplete="off">
+    <div class="yt-mini-row">
+      <button type="button" class="yt-mini-play" id="ytPlayBtn">▶ 播放</button>
+      <button type="button" class="yt-mini-find" id="ytFindBtn">去找影片</button>
+    </div>
+    <div id="ytStatus"></div>
+  </div>
+  <button type="button" id="ytChangeBtn">換影片</button>
 </div>
 
 <!-- 網路廣播選台（全螢幕；關閉回首頁，廣播繼續播） -->
@@ -2032,6 +2112,136 @@
     };
   })();
 
+  /* ===== YouTube 小視窗（右下角小窗，縮小繼續播，像廣播） =====
+     播放器用 YouTube 官方 embed 嵌在這一頁，不是跳去 youtube.com，
+     所以縮小、開考題/法規蓋住首頁時，影片還在同一頁繼續播。
+     YouTube 不准把它的首頁/搜尋頁嵌進來，所以選影片是貼連結：
+     「去找影片」開新分頁找（上面打了字就直接搜那個字），
+     找到後複製連結回來貼上播放。最後播的影片記在這台 iPad
+     （localStorage，跟天氣城市同方式），下次打開小視窗直接載好，
+     不自動播，點播放器上的 ▶ 就繼續。關閉小視窗＝停止播放。 */
+  var ytHasVideo = false;
+  (function ytWire() {
+    var mini = document.getElementById("ytMini");
+    var frame = document.getElementById("ytFrame");
+    var wrap = document.getElementById("ytVideoWrap");
+    var tools = document.getElementById("ytTools");
+    var input = document.getElementById("ytLinkInput");
+    var status = document.getElementById("ytStatus");
+    var changeBtn = document.getElementById("ytChangeBtn");
+    var sizeBtn = document.getElementById("ytSizeBtn");
+    var heroBtn = document.getElementById("ytOpenBtn");
+    function ytStatus(msg) {
+      status.innerHTML = msg || "";
+      status.style.display = msg ? "block" : "none";
+    }
+    function ytMarkHero() {
+      if (ytHasVideo) {
+        heroBtn.className = "hero-btn yt playing";
+        heroBtn.innerHTML = "▶ 影片播放中";
+      } else {
+        heroBtn.className = "hero-btn yt";
+        heroBtn.innerHTML = "▶ YouTube";
+      }
+    }
+    function ytShowTools(show) {
+      tools.style.display = show ? "block" : "none";
+      changeBtn.style.display = (!show && ytHasVideo) ? "block" : "none";
+    }
+    function ytParse(text) {
+      var t = String(text || "").replace(/^\s+|\s+$/g, "");
+      var id = null, list = null, m;
+      if (/^[A-Za-z0-9_-]{11}$/.test(t)) { id = t; }
+      if (!id) {
+        m = t.match(/[?&]v=([A-Za-z0-9_-]{11})/) ||
+            t.match(/youtu\.be\/([A-Za-z0-9_-]{11})/) ||
+            t.match(/\/(?:shorts|live|embed|v)\/([A-Za-z0-9_-]{11})/);
+        if (m) { id = m[1]; }
+      }
+      m = t.match(/[?&]list=([A-Za-z0-9_-]+)/);
+      if (m) { list = m[1]; }
+      if (!id && !list) { return null; }
+      return { id: id, list: list };
+    }
+    function ytLoad(parsed, autoplay) {
+      var src;
+      if (parsed.id) {
+        src = "https://www.youtube.com/embed/" + parsed.id + "?rel=0&playsinline=1";
+        if (parsed.list) { src += "&list=" + parsed.list; }
+      } else {
+        src = "https://www.youtube.com/embed/videoseries?list=" + parsed.list + "&rel=0&playsinline=1";
+      }
+      if (autoplay) { src += "&autoplay=1"; }
+      frame.src = src;
+      ytHasVideo = true;
+      wrap.className = "yt-mini-video has-video";
+      ytMarkHero();
+      try { window.localStorage.setItem("ipad-youtube-last", JSON.stringify(parsed)); } catch (e) {}
+    }
+    function ytPlayFromInput() {
+      var parsed = ytParse(input.value);
+      if (!parsed) {
+        ytStatus("連結看不懂，請整串貼上再按播放。");
+        return;
+      }
+      ytStatus("");
+      ytLoad(parsed, true);
+      ytShowTools(false);
+    }
+    heroBtn.onclick = function () {
+      if (mini.className.indexOf("open") >= 0) {
+        /* 小視窗已開著：放大，播放器按鈕比較好點 */
+        if (mini.className.indexOf("big") < 0) { sizeBtn.onclick(); }
+        return;
+      }
+      mini.className = "yt-mini open";
+      document.body.className = "yt-open";
+      sizeBtn.innerHTML = "放大";
+      if (!ytHasVideo) {
+        var last = null;
+        try { last = JSON.parse(window.localStorage.getItem("ipad-youtube-last") || "null"); } catch (e) { last = null; }
+        if (last && (last.id || last.list)) {
+          ytLoad(last, false);
+          ytShowTools(false);
+        } else {
+          ytShowTools(true);
+        }
+      }
+    };
+    sizeBtn.onclick = function () {
+      var big = mini.className.indexOf("big") >= 0;
+      mini.className = "yt-mini open" + (big ? "" : " big");
+      sizeBtn.innerHTML = big ? "放大" : "縮小";
+    };
+    document.getElementById("ytCloseBtn").onclick = function () {
+      mini.className = "yt-mini";
+      document.body.className = "";
+      frame.removeAttribute("src");
+      ytHasVideo = false;
+      wrap.className = "yt-mini-video empty";
+      sizeBtn.innerHTML = "放大";
+      ytStatus("");
+      ytShowTools(true);
+      ytMarkHero();
+    };
+    document.getElementById("ytPlayBtn").onclick = ytPlayFromInput;
+    input.onkeydown = function (e) {
+      if ((e && e.keyCode === 13) || (window.event && window.event.keyCode === 13)) { ytPlayFromInput(); }
+    };
+    document.getElementById("ytFindBtn").onclick = function () {
+      var t = input.value.replace(/^\s+|\s+$/g, "");
+      var url = "https://m.youtube.com";
+      if (t && !ytParse(t)) {
+        url = "https://m.youtube.com/results?search_query=" + encodeURIComponent(t);
+      }
+      window.open(url, "_blank");
+    };
+    changeBtn.onclick = function () {
+      ytStatus("");
+      ytShowTools(true);
+    };
+  })();
+
   /* ===== 考題測試（職業安全管理甲級近十年歷屆學科考題） =====
      題目取自 106-115 年各梯次學科試題（112 年試卷未取得、部分梯次缺漏，
      未收錄）；正確答案逐題與勞動部勞動力發展署技能檢定中心公告之
@@ -2388,8 +2598,13 @@
   setInterval(updateCountdown, 60000);
   setInterval(updateLunar, 60000);
   setInterval(loadWeather, 30 * 60 * 1000);
-  /* 定時重新整理，避免舊 Safari 長時間開著卡住 */
-  setTimeout(function () { window.location.reload(); }, 3 * 60 * 60 * 1000);
+  /* 定時重新整理，避免舊 Safari 長時間開著卡住；
+     YouTube 小視窗有影片時先不重整，免得播到一半被切掉，半小時後再檢查 */
+  function ytReloadGuard() {
+    if (ytHasVideo) { setTimeout(ytReloadGuard, 30 * 60 * 1000); return; }
+    window.location.reload();
+  }
+  setTimeout(ytReloadGuard, 3 * 60 * 60 * 1000);
 })();
 </script>
 </body>
